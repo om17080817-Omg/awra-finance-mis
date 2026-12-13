@@ -554,7 +554,6 @@
       settings: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="12" r="3.5" fill="#fef3c7" stroke="#b45309"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
 
-    /* Standard Ethiopian Government Chart of Accounts / Public Body Codes */
     const WOREDA_OFFICES = [
       { code: "111-01-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office" },
       { code: "112-01-01", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office" },
@@ -602,7 +601,7 @@
       { code: "CF-07", am: "ሌላ ካለ", en: "Other" }
     ];
 
-    const STORAGE_KEY = "awra_woreda_finance_mis_v4";
+    const STORAGE_KEY = "awra_woreda_finance_mis_v5";
 
     function buildDefaultState() {
       const cfBudgets = {};
@@ -900,8 +899,9 @@
 
     /* =========================================================================
        PAYROLL TAX & PENSION ENGINE
-       - 11% pension added to Gross only; NEVER deducted from Net Pay
-       - Pension deduction uses 18% (basic * 0.18)
+       - 11% pension added to Gross ONLY; NEVER deducted from Net Pay
+       - Deductions (Tax + 18% Pension + 1% Afar + 1% HIV + 1% Sport + Extra)
+         subtracted from earned Basic ONLY (11% is strictly excluded)
        ========================================================================= */
     function calcTax(d8) {
       const amount = Math.max(0, Number(d8) || 0);
@@ -918,7 +918,7 @@
       const days = Math.min(31, Math.max(1, Number(emp.workingDays) || 30));
       const basic = (baseSalary / 30) * days;
       const extra = Math.max(0, Number(emp.extraDeduction) || 0);
-      const pension11 = basic * 0.11; // Added to Gross only; NEVER deducted from Net Pay
+      const pension11 = basic * 0.11; // Gross only — NEVER deducted from Net Pay
       const gross = basic + pension11;
       const tax = Math.max(0, calcTax(basic));
       const pension18 = basic * 0.18;
@@ -1725,7 +1725,7 @@
               <div>
                 <h2 class="text-base font-extrabold text-emerald-950">ደመወዝ / Payroll</h2>
                 <p class="text-xs text-slate-600">
-                  <strong>11% ጡረታ ከተጣራ ደመወዝ (Net Pay) አይቀነስም</strong> — ለጠቅላላ ደመወዝ (Gross) ብቻ ይደመራል። ግብር (Tax)፣ <strong>18% ጡረታ</strong>፣ 1% አፋር፣ 1% HIV፣ 1% Sport እና ተጨማሪ ቁርጥ ከመነሻ ደመወዝ ብቻ ይቀነሳሉ።
+                  <strong>11% ጡረታ ከተጣራ ደመወዝ (Net Pay) በፍጹም አይቀነስም</strong> — ወደ ጠቅላላ ደመወዝ (Gross) ብቻ ይደመራል። ግብር (Tax)፣ <strong>18% ጡረታ</strong>፣ 1% አፋር፣ 1% HIV፣ 1% Sport እና ተጨማሪ ቁርጥ ብቻ ከመነሻ ደመወዝ ይቀነሳሉ።
                 </p>
               </div>
               <div class="flex flex-wrap gap-2">
