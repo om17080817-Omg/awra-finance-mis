@@ -289,7 +289,11 @@
     @media print {
       @page {
         size: A4 landscape;
-        margin: 10mm;
+        margin: 8mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       body {
         background: #ffffff !important;
@@ -313,7 +317,9 @@
       .card {
         box-shadow: none !important;
         border: 1px solid #94a3b8 !important;
-        break-inside: avoid;
+        break-inside: auto;
+        padding: 8px !important;
+        margin-bottom: 10px !important;
       }
       .print-banner {
         display: flex !important;
@@ -321,7 +327,19 @@
         justify-content: space-between;
         border-bottom: 2px solid #064e3b;
         padding-bottom: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
+      }
+      body.print-payroll-only .data-table {
+        font-size: 7.6pt !important;
+      }
+      body.print-payroll-only .data-table th,
+      body.print-payroll-only .data-table td {
+        padding: 4px 5px !important;
+        white-space: normal !important;
+      }
+      body.print-payroll-only .payroll-signoffs-print {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
   </style>
@@ -459,7 +477,7 @@
           <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">
             🌐 <span id="tb-lang-text">EN / አማ</span>
           </button>
-          <button type="button" onclick="window.print()" class="btn-gold text-xs">
+          <button type="button" onclick="triggerPrint()" class="btn-gold text-xs">
             🖨️ Print (A4 Landscape)
           </button>
         </div>
@@ -536,41 +554,42 @@
       settings: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="12" r="3.5" fill="#fef3c7" stroke="#b45309"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
 
+    /* Standard Ethiopian Government Chart of Accounts / Public Body Codes */
     const WOREDA_OFFICES = [
-      { code: "BC-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office", budgetCode: "111-01-01" },
-      { code: "BC-02", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office", budgetCode: "112-01-01" },
-      { code: "BC-03", am: "የወረዳ ፋይናንስ፣ ኢኮኖሚና ልማት ፅ/ቤት", en: "Woreda Finance & Econ. Dev. Office", budgetCode: "152-01-01" },
-      { code: "BC-04", am: "የወረዳ ገቢዎች ባለስልጣን ፅ/ቤት", en: "Woreda Revenues Authority Office", budgetCode: "153-01-01" },
-      { code: "BC-05", am: "የወረዳ ሲቪል ሰርቪስና ሰው ሀብት ልማት ፅ/ቤት", en: "Woreda Civil Service & HR Dev. Office", budgetCode: "132-01-01" },
-      { code: "BC-06", am: "የወረዳ ፍትህ ፅ/ቤት", en: "Woreda Justice Office", budgetCode: "121-01-01" },
-      { code: "BC-07", am: "የወረዳ ፖሊስ ፅ/ቤት", en: "Woreda Police Office", budgetCode: "127-01-01" },
-      { code: "BC-08", am: "የወረዳ የመጀመሪያ ደረጃ ፍ/ቤት", en: "Woreda First Instance Court", budgetCode: "122-01-01" },
-      { code: "BC-09", am: "የወረዳ ሰላምና ፀጥታ አስተዳደር ፅ/ቤት", en: "Woreda Peace & Security Office", budgetCode: "128-01-01" },
-      { code: "BC-10", am: "የወረዳ ግብርና ፅ/ቤት", en: "Woreda Agriculture Office", budgetCode: "211-01-01" },
-      { code: "BC-11", am: "የወረዳ እንስሳትና ዓሣ ሀብት ልማት ፅ/ቤት", en: "Woreda Livestock & Fishery Dev. Office", budgetCode: "213-01-01" },
-      { code: "BC-12", am: "የወረዳ የውሃና ኢነርጂ ልማት ፅ/ቤት", en: "Woreda Water & Energy Dev. Office", budgetCode: "221-01-01" },
-      { code: "BC-13", am: "የወረዳ ትምህርት ፅ/ቤት", en: "Woreda Education Office", budgetCode: "311-01-01" },
-      { code: "BC-14", am: "የወረዳ ጤና ፅ/ቤት", en: "Woreda Health Office", budgetCode: "341-01-01" },
-      { code: "BC-15", am: "የወረዳ ሴቶች፣ ህፃናትና ማህበራዊ ጉዳይ ፅ/ቤት", en: "Woreda Women, Children & Social Affairs", budgetCode: "351-01-01" },
-      { code: "BC-16", am: "የወረዳ ወጣቶችና ስፖርት ፅ/ቤት", en: "Woreda Youth & Sports Office", budgetCode: "331-01-01" },
-      { code: "BC-17", am: "የወረዳ ንግድና ገበያ ልማት ፅ/ቤት", en: "Woreda Trade & Market Dev. Office", budgetCode: "231-01-01" },
-      { code: "BC-18", am: "የወረዳ ኢንዱስትሪና ኢንቨስትመንት ፅ/ቤት", en: "Woreda Industry & Investment Office", budgetCode: "251-01-01" },
-      { code: "BC-19", am: "የወረዳ ባህልና ቱሪዝም ፅ/ቤት", en: "Woreda Culture & Tourism Office", budgetCode: "332-01-01" },
-      { code: "BC-20", am: "የወረዳ መንገዶችና ትራንስፖርት ፅ/ቤት", en: "Woreda Roads & Transport Office", budgetCode: "232-01-01" },
-      { code: "BC-21", am: "የወረዳ ማዘጋጃ ቤት / ከተማ ልማት", en: "Woreda Municipality / Urban Dev.", budgetCode: "241-01-01" },
-      { code: "BC-22", am: "የወረዳ መሬት አስተዳደርና አጠቃቀም ፅ/ቤት", en: "Woreda Land Admin & Use Office", budgetCode: "212-01-01" },
-      { code: "BC-23", am: "የወረዳ አካባቢ ጥበቃና ደን ልማት ፅ/ቤት", en: "Woreda Environment & Forest Dev. Office", budgetCode: "214-01-01" },
-      { code: "BC-24", am: "የወረዳ የመንግስት ኮሙኒኬሽን ጉዳዮች ፅ/ቤት", en: "Woreda Gov. Communication Office", budgetCode: "141-01-01" },
-      { code: "BC-25", am: "የወረዳ ህብረት ስራ ማህበራት ማስፋፊያ ፅ/ቤት", en: "Woreda Cooperative Promotion Office", budgetCode: "215-01-01" },
-      { code: "BC-26", am: "የወረዳ ቴክኒክና ሙያ ትምህርት ፅ/ቤት", en: "Woreda TVET Office", budgetCode: "312-01-01" },
-      { code: "BC-27", am: "የወረዳ አደጋ መከላከልና ምግብ ዋስትና ፅ/ቤት", en: "Woreda Disaster Prevention & Food Security", budgetCode: "216-01-01" },
-      { code: "BC-28", am: "የወረዳ ሚሊሻ ፅ/ቤት", en: "Woreda Militia Office", budgetCode: "129-01-01" },
-      { code: "BC-29", am: "የወረዳ ፕላንና ልማት ክትትል ፅ/ቤት", en: "Woreda Planning & Dev. Monitoring", budgetCode: "151-01-01" },
-      { code: "BC-30", am: "የወረዳ የውስጥ ኦዲት ፅ/ቤት", en: "Woreda Internal Audit Office", budgetCode: "154-01-01" },
-      { code: "BC-31", am: "የወረዳ ጤና ጣቢያ (ማዕከል)", en: "Woreda Health Center", budgetCode: "342-01-01" },
-      { code: "BC-32", am: "የወረዳ አጠቃላይ ሪፈራል ጣቢያ", en: "Woreda Primary Hospital / Clinic", budgetCode: "343-01-01" },
-      { code: "BC-33", am: "የወረዳ ቀበሌዎች አስተዳደር ቅንጅት", en: "Woreda Kebele Admin Coordination", budgetCode: "131-01-01" },
-      { code: "BC-34", am: "የወረዳ ካዝናና ግዥ ንብረት ዳይሬክቶሬት", en: "Woreda Treasury & Procurement", budgetCode: "155-01-01" }
+      { code: "111-01-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office" },
+      { code: "112-01-01", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office" },
+      { code: "152-01-01", am: "የወረዳ ፋይናንስ፣ ኢኮኖሚና ልማት ፅ/ቤት", en: "Woreda Finance & Econ. Dev. Office" },
+      { code: "153-01-01", am: "የወረዳ ገቢዎች ባለስልጣን ፅ/ቤት", en: "Woreda Revenues Authority Office" },
+      { code: "132-01-01", am: "የወረዳ ሲቪል ሰርቪስና ሰው ሀብት ልማት ፅ/ቤት", en: "Woreda Civil Service & HR Dev. Office" },
+      { code: "121-01-01", am: "የወረዳ ፍትህ ፅ/ቤት", en: "Woreda Justice Office" },
+      { code: "127-01-01", am: "የወረዳ ፖሊስ ፅ/ቤት", en: "Woreda Police Office" },
+      { code: "122-01-01", am: "የወረዳ የመጀመሪያ ደረጃ ፍ/ቤት", en: "Woreda First Instance Court" },
+      { code: "128-01-01", am: "የወረዳ ሰላምና ፀጥታ አስተዳደር ፅ/ቤት", en: "Woreda Peace & Security Office" },
+      { code: "211-01-01", am: "የወረዳ ግብርና ፅ/ቤት", en: "Woreda Agriculture Office" },
+      { code: "213-01-01", am: "የወረዳ እንስሳትና ዓሣ ሀብት ልማት ፅ/ቤት", en: "Woreda Livestock & Fishery Dev. Office" },
+      { code: "221-01-01", am: "የወረዳ የውሃና ኢነርጂ ልማት ፅ/ቤት", en: "Woreda Water & Energy Dev. Office" },
+      { code: "311-01-01", am: "የወረዳ ትምህርት ፅ/ቤት", en: "Woreda Education Office" },
+      { code: "341-01-01", am: "የወረዳ ጤና ፅ/ቤት", en: "Woreda Health Office" },
+      { code: "351-01-01", am: "የወረዳ ሴቶች፣ ህፃናትና ማህበራዊ ጉዳይ ፅ/ቤት", en: "Woreda Women, Children & Social Affairs" },
+      { code: "331-01-01", am: "የወረዳ ወጣቶችና ስፖርት ፅ/ቤት", en: "Woreda Youth & Sports Office" },
+      { code: "231-01-01", am: "የወረዳ ንግድና ገበያ ልማት ፅ/ቤት", en: "Woreda Trade & Market Dev. Office" },
+      { code: "251-01-01", am: "የወረዳ ኢንዱስትሪና ኢንቨስትመንት ፅ/ቤት", en: "Woreda Industry & Investment Office" },
+      { code: "332-01-01", am: "የወረዳ ባህልና ቱሪዝም ፅ/ቤት", en: "Woreda Culture & Tourism Office" },
+      { code: "232-01-01", am: "የወረዳ መንገዶችና ትራንስፖርት ፅ/ቤት", en: "Woreda Roads & Transport Office" },
+      { code: "241-01-01", am: "የወረዳ ማዘጋጃ ቤት / ከተማ ልማት", en: "Woreda Municipality / Urban Dev." },
+      { code: "212-01-01", am: "የወረዳ መሬት አስተዳደርና አጠቃቀም ፅ/ቤት", en: "Woreda Land Admin & Use Office" },
+      { code: "214-01-01", am: "የወረዳ አካባቢ ጥበቃና ደን ልማት ፅ/ቤት", en: "Woreda Environment & Forest Dev. Office" },
+      { code: "141-01-01", am: "የወረዳ የመንግስት ኮሙኒኬሽን ጉዳዮች ፅ/ቤት", en: "Woreda Gov. Communication Office" },
+      { code: "215-01-01", am: "የወረዳ ህብረት ስራ ማህበራት ማስፋፊያ ፅ/ቤት", en: "Woreda Cooperative Promotion Office" },
+      { code: "312-01-01", am: "የወረዳ ቴክኒክና ሙያ ትምህርት ፅ/ቤት", en: "Woreda TVET Office" },
+      { code: "216-01-01", am: "የወረዳ አደጋ መከላከልና ምግብ ዋስትና ፅ/ቤት", en: "Woreda Disaster Prevention & Food Security" },
+      { code: "129-01-01", am: "የወረዳ ሚሊሻ ፅ/ቤት", en: "Woreda Militia Office" },
+      { code: "151-01-01", am: "የወረዳ ፕላንና ልማት ክትትል ፅ/ቤት", en: "Woreda Planning & Dev. Monitoring" },
+      { code: "154-01-01", am: "የወረዳ የውስጥ ኦዲት ፅ/ቤት", en: "Woreda Internal Audit Office" },
+      { code: "342-01-01", am: "የወረዳ ጤና ጣቢያ (ማዕከል)", en: "Woreda Health Center" },
+      { code: "343-01-01", am: "የወረዳ አጠቃላይ ሪፈራል ጣቢያ", en: "Woreda Primary Hospital / Clinic" },
+      { code: "131-01-01", am: "የወረዳ ቀበሌዎች አስተዳደር ቅንጅት", en: "Woreda Kebele Admin Coordination" },
+      { code: "155-01-01", am: "የወረዳ ካዝናና ግዥ ንብረት ዳይሬክቶሬት", en: "Woreda Treasury & Procurement" }
     ];
 
     const CASHFLOW_CATEGORIES = [
@@ -583,7 +602,7 @@
       { code: "CF-07", am: "ሌላ ካለ", en: "Other" }
     ];
 
-    const STORAGE_KEY = "awra_woreda_finance_mis_v3";
+    const STORAGE_KEY = "awra_woreda_finance_mis_v4";
 
     function buildDefaultState() {
       const cfBudgets = {};
@@ -697,7 +716,7 @@
     }
 
     function officeByCode(code) {
-      return WOREDA_OFFICES.find(o => o.code === code) || { code, am: code, en: code, budgetCode: "-" };
+      return WOREDA_OFFICES.find(o => o.code === code) || { code, am: code, en: code };
     }
 
     function officeText(code) {
@@ -856,11 +875,33 @@
       renderApp();
     }
 
+    function triggerPrint() {
+      if (state.activeTab === "payroll") {
+        printPayrollOnly();
+      } else {
+        document.body.classList.remove("print-payroll-only");
+        window.print();
+      }
+    }
+
+    function printPayrollOnly() {
+      document.body.classList.add("print-payroll-only");
+      const scopeLabel = payrollOfficeFilter === "ALL"
+        ? "ሁሉም 34 ጽ/ቤቶች (All 34 Offices)"
+        : officeText(payrollOfficeFilter);
+      document.getElementById("print-title").textContent = `TOTAL PAYROLL PAYMENT SHEET — ${scopeLabel}`;
+      const cleanup = () => {
+        document.body.classList.remove("print-payroll-only");
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
+      window.print();
+    }
+
     /* =========================================================================
        PAYROLL TAX & PENSION ENGINE
        - 11% pension added to Gross only; NEVER deducted from Net Pay
-       - Deductions (Tax + 18% Pension + 1% Afar + 1% HIV + 1% Sport + Extra)
-         subtracted from earned Basic only
+       - Pension deduction uses 18% (basic * 0.18)
        ========================================================================= */
     function calcTax(d8) {
       const amount = Math.max(0, Number(d8) || 0);
@@ -880,11 +921,11 @@
       const pension11 = basic * 0.11; // Added to Gross only; NEVER deducted from Net Pay
       const gross = basic + pension11;
       const tax = Math.max(0, calcTax(basic));
-      const pension7 = basic * 0.07;
+      const pension18 = basic * 0.18;
       const afar1 = basic * 0.01;
       const hiv1 = basic * 0.01;
       const sport1 = basic * 0.01;
-      const deductions = tax + pension7 + afar1 + hiv1 + sport1 + extra;
+      const deductions = tax + pension18 + afar1 + hiv1 + sport1 + extra;
       const netPay = Math.max(0, basic - deductions);
       return {
         baseSalary,
@@ -893,7 +934,7 @@
         pension11,
         gross,
         tax,
-        pension7,
+        pension18,
         afar1,
         hiv1,
         sport1,
@@ -920,7 +961,7 @@
         acc.pension11 += r.pension11;
         acc.gross += r.gross;
         acc.tax += r.tax;
-        acc.pension7 += r.pension7;
+        acc.pension18 += r.pension18;
         acc.afar1 += r.afar1;
         acc.hiv1 += r.hiv1;
         acc.sport1 += r.sport1;
@@ -928,7 +969,7 @@
         acc.deductions += r.deductions;
         acc.netPay += r.netPay;
         return acc;
-      }, { baseSalary: 0, basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
+      }, { baseSalary: 0, basic: 0, pension11: 0, gross: 0, tax: 0, pension18: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
 
       return { totalRevenue, regionalGrant, internalRevenue, bankFunds, cashFunds, expTotal, cfExpTotal, payroll };
     }
@@ -1099,7 +1140,7 @@
             </div>
             <div class="flex gap-2 no-print">
               <button type="button" onclick="exportCashierCsv()" class="btn-primary text-xs">📊 Excel / CSV Summary</button>
-              <button type="button" onclick="window.print()" class="btn-gold text-xs">📄 PDF / Print Summary</button>
+              <button type="button" onclick="triggerPrint()" class="btn-gold text-xs">📄 PDF / Print Summary</button>
             </div>
           </div>
 
@@ -1137,12 +1178,12 @@
           </div>
 
           <div class="card p-5 overflow-x-auto">
-            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Office Summary / የጽ/ቤቶች ኮድና የብር ማጠቃለያ</h3>
+            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Office Summary / የጽ/ቤቶች መንግስታዊ ኮድና የብር ማጠቃለያ</h3>
             <table class="data-table">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Office Code / ኮድ</th>
+                  <th>የመንግስት ኮድ (Gov Code)</th>
                   <th>Office Name / ጽ/ቤት ስም</th>
                   <th class="text-right">Cashflow Budget</th>
                   <th class="text-right">Cashflow Spent</th>
@@ -1231,7 +1272,7 @@
       });
       exportCsv(
         "awra_woreda_cashier_summary.csv",
-        ["#", "Office Code", "Office Name", "Cashflow Budget", "Cashflow Spent", "Expenditure"],
+        ["#", "Gov Code", "Office Name", "Cashflow Budget", "Cashflow Spent", "Expenditure"],
         Object.values(map).map((x, i) => [i + 1, x.code, x.name, x.bud.toFixed(2), x.sp.toFixed(2), x.exp.toFixed(2)])
       );
     }
@@ -1255,7 +1296,7 @@
           <div class="card p-4 border-l-4 border-teal-700">
             <div class="text-xs font-bold text-slate-500">Payroll Net Pay / የተጣራ ደመወዝ</div>
             <div class="text-xl font-extrabold text-teal-900 mt-1">${fmtBirr(t.payroll.netPay)}</div>
-            <div class="text-[11px] text-slate-500 mt-1">11% Pension: ${fmtBirr(t.payroll.pension11)} (Gross Only, Not Deducted from Net)</div>
+            <div class="text-[11px] text-slate-500 mt-1">11% Pension: ${fmtBirr(t.payroll.pension11)} (Gross Only, Not Deducted)</div>
           </div>
           <div class="card p-4 border-l-4 border-emerald-950">
             <div class="text-xs font-bold text-slate-500">ሰራተኞች / Employees (${state.employees.length})</div>
@@ -1282,13 +1323,13 @@
       ws.innerHTML = `
         <div class="card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold text-emerald-950">34 የወረዳ ጽ/ቤቶች ኮድ ዝርዝር / 34 Woreda Office Codes</h2>
+            <h2 class="text-base font-extrabold text-emerald-950">34 የወረዳ ጽ/ቤቶች መንግስታዊ ኮድ ዝርዝር / 34 Woreda Government Office Codes</h2>
             <input type="text" oninput="filterOffices(this.value)" class="field-input max-w-xs" placeholder="Search code or office / ፈልግ..." />
           </div>
           <div class="overflow-x-auto">
             <table class="data-table" id="tbl-offices">
               <thead>
-                <tr><th>#</th><th>Code / ኮድ</th><th>Budget Code</th><th>አማርኛ</th><th>English</th><th>ሰራተኞች</th><th class="text-right">Net Pay</th></tr>
+                <tr><th>#</th><th>የመንግስት ኮድ (Gov Code)</th><th>አማርኛ</th><th>English</th><th>ሰራተኞች</th><th class="text-right">Net Pay</th></tr>
               </thead>
               <tbody>
                 ${WOREDA_OFFICES.map((o, i) => {
@@ -1298,7 +1339,6 @@
                     <tr class="off-row">
                       <td>${i + 1}</td>
                       <td class="font-mono font-bold text-emerald-900">${o.code}</td>
-                      <td class="font-mono text-xs">${o.budgetCode}</td>
                       <td class="font-semibold">${o.am}</td>
                       <td>${o.en}</td>
                       <td class="font-bold">${emps.length}</td>
@@ -1388,7 +1428,7 @@
                 <tr>
                   <th>ተ.ቁ</th>
                   <th>የሰራተኛ ስም</th>
-                  <th>ጽ/ቤት</th>
+                  <th>ጽ/ቤት (Gov Code)</th>
                   <th>የስራ መደብ</th>
                   <th class="text-right">መነሻ ደመወዝ</th>
                   <th class="text-right">ቀን</th>
@@ -1486,7 +1526,7 @@
     function resolveOfficeCode(rawOffice, sheetName) {
       const candidates = [rawOffice, sheetName].filter(Boolean).map(s => String(s).trim().toLowerCase());
       for (const c of candidates) {
-        const byCode = WOREDA_OFFICES.find(o => o.code.toLowerCase() === c || o.budgetCode.toLowerCase() === c);
+        const byCode = WOREDA_OFFICES.find(o => o.code.toLowerCase() === c);
         if (byCode) return byCode.code;
       }
       for (const c of candidates) {
@@ -1498,7 +1538,7 @@
         );
         if (byName) return byName.code;
       }
-      return "BC-03";
+      return "152-01-01";
     }
 
     function parseRowsToEmployees(rows, sheetName) {
@@ -1635,16 +1675,19 @@
     function downloadEmpTemplate() {
       exportCsv(
         "employees_template.csv",
-        ["Name", "OfficeCode", "Position", "BasicSalary", "WorkingDays", "BankAccount", "ExtraDeduction", "ExtraReason"],
+        ["Name", "GovOfficeCode", "Position", "BasicSalary", "WorkingDays", "BankAccount", "ExtraDeduction", "ExtraReason"],
         [
-          ["Selamawit Bekele", "BC-03", "Accountant", "14500", "30", "1000123456789", "200", "Loan"],
-          ["Yohannes Girma", "BC-13", "Teacher", "11000", "30", "1000987654321", "0", ""]
+          ["Selamawit Bekele", "152-01-01", "Accountant", "14500", "30", "1000123456789", "200", "Loan"],
+          ["Yohannes Girma", "311-01-01", "Teacher", "11000", "30", "1000987654321", "0", ""]
         ]
       );
     }
 
     /* =========================================================================
-       PAYROLL RENDERER (11% Pension NEVER Deducted from Net Pay)
+       PAYROLL RENDERER
+       - Isolated A4 Landscape Print (Header + Payroll Table + Sign-offs only)
+       - 18% Pension deduction (basic * 0.18)
+       - 11% Pension NEVER deducted from Net Pay
        ========================================================================= */
     function renderPayroll(ws) {
       const list = payrollOfficeFilter === "ALL"
@@ -1657,7 +1700,7 @@
         acc.pension11 += r.pension11;
         acc.gross += r.gross;
         acc.tax += r.tax;
-        acc.pension7 += r.pension7;
+        acc.pension18 += r.pension18;
         acc.afar1 += r.afar1;
         acc.hiv1 += r.hiv1;
         acc.sport1 += r.sport1;
@@ -1665,7 +1708,7 @@
         acc.deductions += r.deductions;
         acc.netPay += r.netPay;
         return acc;
-      }, { basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
+      }, { basic: 0, pension11: 0, gross: 0, tax: 0, pension18: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
 
       const s = state.payrollSignoffs;
       const signOffOptions = [
@@ -1677,24 +1720,25 @@
 
       ws.innerHTML = `
         <div class="space-y-5">
-          <div class="card p-4 space-y-3">
+          <div class="card p-4 space-y-3 no-print">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-extrabold text-emerald-950">ደመወዝ / Payroll</h2>
                 <p class="text-xs text-slate-600">
-                  <strong>11% ጡረታ ከተጣራ ደመወዝ (Net Pay) አይቀነስም</strong> — ለጠቅላላ ደመወዝ (Gross) ብቻ ይደመራል። ግብር (Tax)፣ 7% ጡረታ፣ 1% አፋር፣ 1% HIV፣ 1% Sport እና ተጨማሪ ቁርጥ ከመነሻ ደመወዝ ብቻ ይቀነሳሉ።
+                  <strong>11% ጡረታ ከተጣራ ደመወዝ (Net Pay) አይቀነስም</strong> — ለጠቅላላ ደመወዝ (Gross) ብቻ ይደመራል። ግብር (Tax)፣ <strong>18% ጡረታ</strong>፣ 1% አፋር፣ 1% HIV፣ 1% Sport እና ተጨማሪ ቁርጥ ከመነሻ ደመወዝ ብቻ ይቀነሳሉ።
                 </p>
               </div>
-              <div class="flex flex-wrap gap-2 no-print">
+              <div class="flex flex-wrap gap-2">
                 <select onchange="payrollOfficeFilter=this.value;renderApp()" class="field-select w-auto text-xs font-bold">
                   <option value="ALL" ${payrollOfficeFilter === "ALL" ? "selected" : ""}>All 34 Offices (${state.employees.length})</option>
                   ${WOREDA_OFFICES.map(o => `<option value="${o.code}" ${payrollOfficeFilter === o.code ? "selected" : ""}>${officeText(o.code)}</option>`).join("")}
                 </select>
                 <button type="button" onclick="exportPayrollCsv()" class="btn-secondary text-xs">⬇ CSV</button>
+                <button type="button" onclick="printPayrollOnly()" class="btn-gold text-xs">🖨️ Print Payroll Only (Landscape)</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               ${signOffOptions.map(opt => {
                 const entry = s[opt.key];
                 return `
@@ -1718,14 +1762,14 @@
                 <tr>
                   <th>#</th>
                   <th>የሰራተኛ ስም</th>
-                  <th>ጽ/ቤት</th>
+                  <th>የጽ/ቤት ኮድ</th>
                   <th>ባንክ አካውንት</th>
                   <th class="text-right">መነሻ ደመወዝ</th>
                   <th class="text-right">ቀን</th>
                   <th class="text-right">11% ጡረታ (Gross ብቻ)</th>
                   <th class="text-right">ጠቅላላ ደመወዝ</th>
                   <th class="text-right">ግብር (Tax)</th>
-                  <th class="text-right">7% ጡረታ</th>
+                  <th class="text-right">18% ጡረታ</th>
                   <th class="text-right">1% አፋር</th>
                   <th class="text-right">1% HIV</th>
                   <th class="text-right">1% Sport</th>
@@ -1742,14 +1786,14 @@
                     <tr>
                       <td>${idx + 1}</td>
                       <td class="font-bold whitespace-nowrap">${emp.name}</td>
-                      <td class="whitespace-nowrap">${emp.officeCode}</td>
+                      <td class="font-mono whitespace-nowrap">${emp.officeCode}</td>
                       <td class="font-mono text-xs whitespace-nowrap">${emp.bankAccount || "-"}</td>
                       <td class="text-right">${fmtBirr(r.basic)}</td>
                       <td class="text-right">${r.days}</td>
                       <td class="text-right text-emerald-800">${fmtBirr(r.pension11)}</td>
                       <td class="text-right font-bold">${fmtBirr(r.gross)}</td>
                       <td class="text-right text-red-700">${fmtBirr(r.tax)}</td>
-                      <td class="text-right">${fmtBirr(r.pension7)}</td>
+                      <td class="text-right">${fmtBirr(r.pension18)}</td>
                       <td class="text-right">${fmtBirr(r.afar1)}</td>
                       <td class="text-right">${fmtBirr(r.hiv1)}</td>
                       <td class="text-right">${fmtBirr(r.sport1)}</td>
@@ -1767,7 +1811,7 @@
                   <td class="text-right">${fmtBirr(totals.pension11)}</td>
                   <td class="text-right">${fmtBirr(totals.gross)}</td>
                   <td class="text-right">${fmtBirr(totals.tax)}</td>
-                  <td class="text-right">${fmtBirr(totals.pension7)}</td>
+                  <td class="text-right">${fmtBirr(totals.pension18)}</td>
                   <td class="text-right">${fmtBirr(totals.afar1)}</td>
                   <td class="text-right">${fmtBirr(totals.hiv1)}</td>
                   <td class="text-right">${fmtBirr(totals.sport1)}</td>
@@ -1780,7 +1824,7 @@
             </table>
           </div>
 
-          <div class="card p-5">
+          <div class="card p-5 payroll-signoffs-print">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               ${signOffOptions.map(opt => {
                 const entry = s[opt.key];
@@ -1804,7 +1848,7 @@
         : state.employees.filter(e => e.officeCode === payrollOfficeFilter);
       exportCsv(
         "payroll_sheet.csv",
-        ["#", "Name", "OfficeCode", "BankAccount", "Basic", "Days", "11% Pension (Gross)", "Gross", "Tax", "7% Pension", "1% Afar", "1% HIV", "1% Sport", "Extra", "Deductions", "NetPay"],
+        ["#", "Name", "GovOfficeCode", "BankAccount", "Basic", "Days", "11% Pension (Gross)", "Gross", "Tax", "18% Pension", "1% Afar", "1% HIV", "1% Sport", "Extra", "Deductions", "NetPay"],
         list.map((emp, idx) => {
           const r = calcPayrollRow(emp);
           return [
@@ -1817,7 +1861,7 @@
             r.pension11.toFixed(2),
             r.gross.toFixed(2),
             r.tax.toFixed(2),
-            r.pension7.toFixed(2),
+            r.pension18.toFixed(2),
             r.afar1.toFixed(2),
             r.hiv1.toFixed(2),
             r.sport1.toFixed(2),
@@ -1942,7 +1986,7 @@
           <div class="card p-5 overflow-x-auto">
             <table class="data-table">
               <thead>
-                <tr><th>ID</th><th>Date</th><th>Office</th><th>Source</th><th>Custody</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
+                <tr><th>ID</th><th>Date</th><th>Office (Gov Code)</th><th>Source</th><th>Custody</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
               </thead>
               <tbody>
                 ${state.revenues.length ? state.revenues.map(r => `
@@ -1997,7 +2041,7 @@
               <select id="x-off" class="field-select text-xs">
                 ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
               </select>
-              <input id="x-code" type="text" required class="field-input text-xs" placeholder="Budget Code" />
+              <input id="x-code" type="text" required class="field-input text-xs" placeholder="Budget Item Code" />
               <input id="x-desc" type="text" required class="field-input text-xs" placeholder="Description" />
               <input id="x-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="Amount (Birr)" />
               <button type="submit" class="btn-primary text-xs sm:col-span-2 lg:col-span-5">➕ Add Expenditure</button>
@@ -2007,7 +2051,7 @@
           <div class="card p-5 overflow-x-auto">
             <table class="data-table">
               <thead>
-                <tr><th>ID</th><th>Date</th><th>Office</th><th>Budget Code</th><th>Description</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
+                <tr><th>ID</th><th>Date</th><th>Office (Gov Code)</th><th>Budget Code</th><th>Description</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
               </thead>
               <tbody>
                 ${state.expenditures.length ? state.expenditures.map(x => `
@@ -2090,7 +2134,7 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>#</th><th>Office</th><th>Category</th><th class="text-right">Annual Budget</th>
+                  <th>#</th><th>የመንግስት ኮድ</th><th>Office</th><th>Category</th><th class="text-right">Annual Budget</th>
                   <th class="text-right">Monthly (÷12)</th><th class="text-right">Spent</th><th class="text-right">Remaining</th><th>Note</th>
                 </tr>
               </thead>
@@ -2098,6 +2142,7 @@
                 ${cf.rows.map((r, i) => `
                   <tr>
                     <td>${i + 1}</td>
+                    <td class="font-mono font-bold whitespace-nowrap">${r.officeCode}</td>
                     <td class="font-semibold whitespace-nowrap">${r.officeName}</td>
                     <td class="whitespace-nowrap">${r.categoryName}</td>
                     <td class="text-right">${fmtBirr(r.budget)}</td>
@@ -2108,7 +2153,7 @@
                   </tr>
                 `).join("")}
                 <tr class="total-row">
-                  <td colspan="3" class="text-right">ድምር / Total</td>
+                  <td colspan="4" class="text-right">ድምር / Total</td>
                   <td class="text-right">${fmtBirr(cf.totals.sumBudget)}</td>
                   <td class="text-right">${fmtBirr(cf.totals.sumMonthly)}</td>
                   <td class="text-right">${fmtBirr(cf.totals.sumSpent)}</td>
@@ -2150,7 +2195,7 @@
       const cf = getCashflowRows(cfFilter);
       exportCsv(
         `cashflow_${cfFilter}.csv`,
-        ["#", "OfficeCode", "OfficeName", "Category", "AnnualBudget", "Monthly", "Spent", "Remaining", "Note"],
+        ["#", "GovOfficeCode", "OfficeName", "Category", "AnnualBudget", "Monthly", "Spent", "Remaining", "Note"],
         cf.rows.map((r, i) => [i + 1, r.officeCode, r.officeName, r.categoryName, r.budget.toFixed(2), r.perMonth.toFixed(2), r.spent.toFixed(2), r.remaining.toFixed(2), r.note])
       );
     }
@@ -2168,7 +2213,7 @@
               <h2 class="text-base font-extrabold text-emerald-950">ሪፖርት / Reports</h2>
               <div class="flex flex-wrap gap-2 no-print">
                 <button type="button" onclick="exportReportCsv()" class="btn-primary text-xs">📊 Export CSV</button>
-                <button type="button" onclick="window.print()" class="btn-gold text-xs">🖨️ Print</button>
+                <button type="button" onclick="triggerPrint()" class="btn-gold text-xs">🖨️ Print</button>
               </div>
             </div>
 
@@ -2235,6 +2280,7 @@
           ["General Expenditure", t.expTotal.toFixed(2)],
           ["Cashflow Expenditure", t.cfExpTotal.toFixed(2)],
           ["Payroll 11% Pension (Gross Only)", t.payroll.pension11.toFixed(2)],
+          ["Payroll 18% Pension Deduction", t.payroll.pension18.toFixed(2)],
           ["Payroll Net Pay", t.payroll.netPay.toFixed(2)],
           ["Cashflow Budget", cf.totals.sumBudget.toFixed(2)],
           ["Cashflow Remaining", cf.totals.sumRemaining.toFixed(2)]
@@ -2402,12 +2448,12 @@
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div class="text-xs font-extrabold text-emerald-950">4. 34 Offices Codes</div>
+              <div class="text-xs font-extrabold text-emerald-950">4. 34 Offices Government Codes (የመንግስት ኮዶች)</div>
               <div class="max-h-48 overflow-y-auto border border-slate-200 rounded-lg bg-white">
                 <table class="data-table">
-                  <thead><tr><th>Code</th><th>Budget</th><th>Amharic</th><th>English</th></tr></thead>
+                  <thead><tr><th>የመንግስት ኮድ (Gov Code)</th><th>Amharic</th><th>English</th></tr></thead>
                   <tbody>
-                    ${WOREDA_OFFICES.map(o => `<tr><td class="font-mono font-bold">${o.code}</td><td class="font-mono">${o.budgetCode}</td><td>${o.am}</td><td>${o.en}</td></tr>`).join("")}
+                    ${WOREDA_OFFICES.map(o => `<tr><td class="font-mono font-bold">${o.code}</td><td>${o.am}</td><td>${o.en}</td></tr>`).join("")}
                   </tbody>
                 </table>
               </div>
