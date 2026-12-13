@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awra Woreda Finance & Payroll MIS | አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -155,6 +156,7 @@
       justify-content: center;
       gap: 6px;
       transition: filter 0.16s ease;
+      cursor: pointer;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -173,6 +175,7 @@
       justify-content: center;
       gap: 6px;
       transition: filter 0.16s ease;
+      cursor: pointer;
     }
 
     .btn-gold:hover:not(:disabled) {
@@ -192,6 +195,7 @@
       justify-content: center;
       gap: 6px;
       transition: background 0.16s ease;
+      cursor: pointer;
     }
 
     .btn-secondary:hover:not(:disabled) {
@@ -209,6 +213,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      cursor: pointer;
     }
 
     .btn-danger:hover:not(:disabled) {
@@ -325,6 +330,31 @@
   <div id="watermark-layer" class="watermark-layer" aria-hidden="true"></div>
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
+  <!-- Inline Edit Modal for Employee Bank Account & Extra Deduction -->
+  <div id="inline-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4 no-print">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <h3 id="modal-emp-title" class="text-base font-extrabold text-emerald-950">ሰራተኛ ባንክና ተጨማሪ ቁርጥ አርም</h3>
+      <form id="inline-edit-form" onsubmit="saveEmpEdit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የባንክ አካውንት (Bank Account)</label>
+          <input type="text" id="modal-emp-bank" required class="field-input text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ተጨማሪ ቁርጥ (Extra Deduction - ብር)</label>
+          <input type="number" id="modal-emp-extra" step="0.01" min="0" required class="field-input text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">የተጨማሪ ቁርጥ ምክንያት (Reason)</label>
+          <input type="text" id="modal-emp-reason" class="field-input text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="btn-secondary text-xs">ሰርዝ (Cancel)</button>
+          <button type="submit" class="btn-primary text-xs">💾 አስቀምጥ (Save)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Login View -->
   <section id="login-view" class="min-h-screen flex items-center justify-center p-4 relative z-10">
     <div class="card w-full max-w-4xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
@@ -366,7 +396,6 @@
           </form>
         </div>
 
-        <!-- Bottom Owner-Only Credential Display -->
         <div id="owner-login-footer" class="mt-6 pt-4 border-t border-slate-200"></div>
       </div>
     </div>
@@ -508,40 +537,40 @@
     };
 
     const WOREDA_OFFICES = [
-      { code: "BC-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office" },
-      { code: "BC-02", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office" },
-      { code: "BC-03", am: "የወረዳ ፋይናንስ፣ ኢኮኖሚና ልማት ፅ/ቤት", en: "Woreda Finance & Econ. Dev. Office" },
-      { code: "BC-04", am: "የወረዳ ገቢዎች ባለስልጣን ፅ/ቤት", en: "Woreda Revenues Authority Office" },
-      { code: "BC-05", am: "የወረዳ ሲቪል ሰርቪስና ሰው ሀብት ልማት ፅ/ቤት", en: "Woreda Civil Service & HR Dev. Office" },
-      { code: "BC-06", am: "የወረዳ ፍትህ ፅ/ቤት", en: "Woreda Justice Office" },
-      { code: "BC-07", am: "የወረዳ ፖሊስ ፅ/ቤት", en: "Woreda Police Office" },
-      { code: "BC-08", am: "የወረዳ የመጀመሪያ ደረጃ ፍ/ቤት", en: "Woreda First Instance Court" },
-      { code: "BC-09", am: "የወረዳ ሰላምና ፀጥታ አስተዳደር ፅ/ቤት", en: "Woreda Peace & Security Office" },
-      { code: "BC-10", am: "የወረዳ ግብርና ፅ/ቤት", en: "Woreda Agriculture Office" },
-      { code: "BC-11", am: "የወረዳ እንስሳትና ዓሣ ሀብት ልማት ፅ/ቤት", en: "Woreda Livestock & Fishery Dev. Office" },
-      { code: "BC-12", am: "የወረዳ የውሃና ኢነርጂ ልማት ፅ/ቤት", en: "Woreda Water & Energy Dev. Office" },
-      { code: "BC-13", am: "የወረዳ ትምህርት ፅ/ቤት", en: "Woreda Education Office" },
-      { code: "BC-14", am: "የወረዳ ጤና ፅ/ቤት", en: "Woreda Health Office" },
-      { code: "BC-15", am: "የወረዳ ሴቶች፣ ህፃናትና ማህበራዊ ጉዳይ ፅ/ቤት", en: "Woreda Women, Children & Social Affairs" },
-      { code: "BC-16", am: "የወረዳ ወጣቶችና ስፖርት ፅ/ቤት", en: "Woreda Youth & Sports Office" },
-      { code: "BC-17", am: "የወረዳ ንግድና ገበያ ልማት ፅ/ቤት", en: "Woreda Trade & Market Dev. Office" },
-      { code: "BC-18", am: "የወረዳ ኢንዱስትሪና ኢንቨስትመንት ፅ/ቤት", en: "Woreda Industry & Investment Office" },
-      { code: "BC-19", am: "የወረዳ ባህልና ቱሪዝም ፅ/ቤት", en: "Woreda Culture & Tourism Office" },
-      { code: "BC-20", am: "የወረዳ መንገዶችና ትራንስፖርት ፅ/ቤት", en: "Woreda Roads & Transport Office" },
-      { code: "BC-21", am: "የወረዳ ማዘጋጃ ቤት / ከተማ ልማት", en: "Woreda Municipality / Urban Dev." },
-      { code: "BC-22", am: "የወረዳ መሬት አስተዳደርና አጠቃቀም ፅ/ቤት", en: "Woreda Land Admin & Use Office" },
-      { code: "BC-23", am: "የወረዳ አካባቢ ጥበቃና ደን ልማት ፅ/ቤት", en: "Woreda Environment & Forest Dev. Office" },
-      { code: "BC-24", am: "የወረዳ የመንግስት ኮሙኒኬሽን ጉዳዮች ፅ/ቤት", en: "Woreda Gov. Communication Office" },
-      { code: "BC-25", am: "የወረዳ ህብረት ስራ ማህበራት ማስፋፊያ ፅ/ቤት", en: "Woreda Cooperative Promotion Office" },
-      { code: "BC-26", am: "የወረዳ ቴክኒክና ሙያ ትምህርት ፅ/ቤት", en: "Woreda TVET Office" },
-      { code: "BC-27", am: "የወረዳ አደጋ መከላከልና ምግብ ዋስትና ፅ/ቤት", en: "Woreda Disaster Prevention & Food Security" },
-      { code: "BC-28", am: "የወረዳ ሚሊሻ ፅ/ቤት", en: "Woreda Militia Office" },
-      { code: "BC-29", am: "የወረዳ ፕላንና ልማት ክትትል ፅ/ቤት", en: "Woreda Planning & Dev. Monitoring" },
-      { code: "BC-30", am: "የወረዳ የውስጥ ኦዲት ፅ/ቤት", en: "Woreda Internal Audit Office" },
-      { code: "BC-31", am: "የወረዳ ጤና ጣቢያ (ማዕከል)", en: "Woreda Health Center" },
-      { code: "BC-32", am: "የወረዳ አጠቃላይ ሪፈራል ጣቢያ", en: "Woreda Primary Hospital / Clinic" },
-      { code: "BC-33", am: "የወረዳ ቀበሌዎች አስተዳደር ቅንጅት", en: "Woreda Kebele Admin Coordination" },
-      { code: "BC-34", am: "የወረዳ ካዝናና ግዥ ንብረት ዳይሬክቶሬት", en: "Woreda Treasury & Procurement" }
+      { code: "BC-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office", budgetCode: "111-01-01" },
+      { code: "BC-02", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office", budgetCode: "112-01-01" },
+      { code: "BC-03", am: "የወረዳ ፋይናንስ፣ ኢኮኖሚና ልማት ፅ/ቤት", en: "Woreda Finance & Econ. Dev. Office", budgetCode: "152-01-01" },
+      { code: "BC-04", am: "የወረዳ ገቢዎች ባለስልጣን ፅ/ቤት", en: "Woreda Revenues Authority Office", budgetCode: "153-01-01" },
+      { code: "BC-05", am: "የወረዳ ሲቪል ሰርቪስና ሰው ሀብት ልማት ፅ/ቤት", en: "Woreda Civil Service & HR Dev. Office", budgetCode: "132-01-01" },
+      { code: "BC-06", am: "የወረዳ ፍትህ ፅ/ቤት", en: "Woreda Justice Office", budgetCode: "121-01-01" },
+      { code: "BC-07", am: "የወረዳ ፖሊስ ፅ/ቤት", en: "Woreda Police Office", budgetCode: "127-01-01" },
+      { code: "BC-08", am: "የወረዳ የመጀመሪያ ደረጃ ፍ/ቤት", en: "Woreda First Instance Court", budgetCode: "122-01-01" },
+      { code: "BC-09", am: "የወረዳ ሰላምና ፀጥታ አስተዳደር ፅ/ቤት", en: "Woreda Peace & Security Office", budgetCode: "128-01-01" },
+      { code: "BC-10", am: "የወረዳ ግብርና ፅ/ቤት", en: "Woreda Agriculture Office", budgetCode: "211-01-01" },
+      { code: "BC-11", am: "የወረዳ እንስሳትና ዓሣ ሀብት ልማት ፅ/ቤት", en: "Woreda Livestock & Fishery Dev. Office", budgetCode: "213-01-01" },
+      { code: "BC-12", am: "የወረዳ የውሃና ኢነርጂ ልማት ፅ/ቤት", en: "Woreda Water & Energy Dev. Office", budgetCode: "221-01-01" },
+      { code: "BC-13", am: "የወረዳ ትምህርት ፅ/ቤት", en: "Woreda Education Office", budgetCode: "311-01-01" },
+      { code: "BC-14", am: "የወረዳ ጤና ፅ/ቤት", en: "Woreda Health Office", budgetCode: "341-01-01" },
+      { code: "BC-15", am: "የወረዳ ሴቶች፣ ህፃናትና ማህበራዊ ጉዳይ ፅ/ቤት", en: "Woreda Women, Children & Social Affairs", budgetCode: "351-01-01" },
+      { code: "BC-16", am: "የወረዳ ወጣቶችና ስፖርት ፅ/ቤት", en: "Woreda Youth & Sports Office", budgetCode: "331-01-01" },
+      { code: "BC-17", am: "የወረዳ ንግድና ገበያ ልማት ፅ/ቤት", en: "Woreda Trade & Market Dev. Office", budgetCode: "231-01-01" },
+      { code: "BC-18", am: "የወረዳ ኢንዱስትሪና ኢንቨስትመንት ፅ/ቤት", en: "Woreda Industry & Investment Office", budgetCode: "251-01-01" },
+      { code: "BC-19", am: "የወረዳ ባህልና ቱሪዝም ፅ/ቤት", en: "Woreda Culture & Tourism Office", budgetCode: "332-01-01" },
+      { code: "BC-20", am: "የወረዳ መንገዶችና ትራንስፖርት ፅ/ቤት", en: "Woreda Roads & Transport Office", budgetCode: "232-01-01" },
+      { code: "BC-21", am: "የወረዳ ማዘጋጃ ቤት / ከተማ ልማት", en: "Woreda Municipality / Urban Dev.", budgetCode: "241-01-01" },
+      { code: "BC-22", am: "የወረዳ መሬት አስተዳደርና አጠቃቀም ፅ/ቤት", en: "Woreda Land Admin & Use Office", budgetCode: "212-01-01" },
+      { code: "BC-23", am: "የወረዳ አካባቢ ጥበቃና ደን ልማት ፅ/ቤት", en: "Woreda Environment & Forest Dev. Office", budgetCode: "214-01-01" },
+      { code: "BC-24", am: "የወረዳ የመንግስት ኮሙኒኬሽን ጉዳዮች ፅ/ቤት", en: "Woreda Gov. Communication Office", budgetCode: "141-01-01" },
+      { code: "BC-25", am: "የወረዳ ህብረት ስራ ማህበራት ማስፋፊያ ፅ/ቤት", en: "Woreda Cooperative Promotion Office", budgetCode: "215-01-01" },
+      { code: "BC-26", am: "የወረዳ ቴክኒክና ሙያ ትምህርት ፅ/ቤት", en: "Woreda TVET Office", budgetCode: "312-01-01" },
+      { code: "BC-27", am: "የወረዳ አደጋ መከላከልና ምግብ ዋስትና ፅ/ቤት", en: "Woreda Disaster Prevention & Food Security", budgetCode: "216-01-01" },
+      { code: "BC-28", am: "የወረዳ ሚሊሻ ፅ/ቤት", en: "Woreda Militia Office", budgetCode: "129-01-01" },
+      { code: "BC-29", am: "የወረዳ ፕላንና ልማት ክትትል ፅ/ቤት", en: "Woreda Planning & Dev. Monitoring", budgetCode: "151-01-01" },
+      { code: "BC-30", am: "የወረዳ የውስጥ ኦዲት ፅ/ቤት", en: "Woreda Internal Audit Office", budgetCode: "154-01-01" },
+      { code: "BC-31", am: "የወረዳ ጤና ጣቢያ (ማዕከል)", en: "Woreda Health Center", budgetCode: "342-01-01" },
+      { code: "BC-32", am: "የወረዳ አጠቃላይ ሪፈራል ጣቢያ", en: "Woreda Primary Hospital / Clinic", budgetCode: "343-01-01" },
+      { code: "BC-33", am: "የወረዳ ቀበሌዎች አስተዳደር ቅንጅት", en: "Woreda Kebele Admin Coordination", budgetCode: "131-01-01" },
+      { code: "BC-34", am: "የወረዳ ካዝናና ግዥ ንብረት ዳይሬክቶሬት", en: "Woreda Treasury & Procurement", budgetCode: "155-01-01" }
     ];
 
     const CASHFLOW_CATEGORIES = [
@@ -554,7 +583,7 @@
       { code: "CF-07", am: "ሌላ ካለ", en: "Other" }
     ];
 
-    const STORAGE_KEY = "awra_woreda_finance_mis_v2";
+    const STORAGE_KEY = "awra_woreda_finance_mis_v3";
 
     function buildDefaultState() {
       const cfBudgets = {};
@@ -609,6 +638,11 @@
     }
 
     let state = loadState();
+    let editingEmployeeId = null;
+    let cfFilter = "ALL";
+    let empOfficeFilter = "ALL";
+    let empSearchQuery = "";
+    let payrollOfficeFilter = "ALL";
 
     function loadState() {
       try {
@@ -663,7 +697,7 @@
     }
 
     function officeByCode(code) {
-      return WOREDA_OFFICES.find(o => o.code === code) || { code, am: code, en: code };
+      return WOREDA_OFFICES.find(o => o.code === code) || { code, am: code, en: code, budgetCode: "-" };
     }
 
     function officeText(code) {
@@ -822,22 +856,28 @@
       renderApp();
     }
 
-    function calcTax(basic) {
-      const b = Math.max(0, Number(basic) || 0);
-      if (b <= 600) return 0;
-      if (b <= 1650) return b * 0.10 - 60;
-      if (b <= 3200) return b * 0.15 - 142.5;
-      if (b <= 5250) return b * 0.20 - 302.5;
-      if (b <= 7800) return b * 0.25 - 565;
-      if (b <= 10900) return b * 0.30 - 955;
-      if (b <= 14000) return b * 0.325 - 1227.5;
-      return 0.35 * b - 2050;
+    /* =========================================================================
+       PAYROLL TAX & PENSION ENGINE
+       - 11% pension added to Gross only; NEVER deducted from Net Pay
+       - Deductions (Tax + 7% Pension + 1% Afar + 1% HIV + 1% Sport + Extra)
+         subtracted from earned Basic only
+       ========================================================================= */
+    function calcTax(d8) {
+      const amount = Math.max(0, Number(d8) || 0);
+      if (amount > 14000) return 0.35 * amount - 2050;
+      if (amount > 10001) return 0.30 * amount - 1350;
+      if (amount > 7001)  return 0.25 * amount - 850;
+      if (amount > 4001)  return 0.20 * amount - 500;
+      if (amount > 2001)  return 0.15 * amount - 300;
+      return 0;
     }
 
     function calcPayrollRow(emp) {
-      const basic = Math.max(0, Number(emp.basicSalary) || 0);
+      const baseSalary = Math.max(0, Number(emp.basicSalary) || 0);
+      const days = Math.min(31, Math.max(1, Number(emp.workingDays) || 30));
+      const basic = (baseSalary / 30) * days;
       const extra = Math.max(0, Number(emp.extraDeduction) || 0);
-      const pension11 = basic * 0.11;
+      const pension11 = basic * 0.11; // Added to Gross only; NEVER deducted from Net Pay
       const gross = basic + pension11;
       const tax = Math.max(0, calcTax(basic));
       const pension7 = basic * 0.07;
@@ -845,8 +885,22 @@
       const hiv1 = basic * 0.01;
       const sport1 = basic * 0.01;
       const deductions = tax + pension7 + afar1 + hiv1 + sport1 + extra;
-      const netPay = basic - deductions;
-      return { basic, pension11, gross, tax, pension7, afar1, hiv1, sport1, extra, deductions, netPay };
+      const netPay = Math.max(0, basic - deductions);
+      return {
+        baseSalary,
+        days,
+        basic,
+        pension11,
+        gross,
+        tax,
+        pension7,
+        afar1,
+        hiv1,
+        sport1,
+        extra,
+        deductions,
+        netPay
+      };
     }
 
     function getTotals() {
@@ -861,6 +915,7 @@
 
       const payroll = state.employees.reduce((acc, emp) => {
         const r = calcPayrollRow(emp);
+        acc.baseSalary += r.baseSalary;
         acc.basic += r.basic;
         acc.pension11 += r.pension11;
         acc.gross += r.gross;
@@ -873,7 +928,7 @@
         acc.deductions += r.deductions;
         acc.netPay += r.netPay;
         return acc;
-      }, { basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
+      }, { baseSalary: 0, basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
 
       return { totalRevenue, regionalGrant, internalRevenue, bankFunds, cashFunds, expTotal, cfExpTotal, payroll };
     }
@@ -1049,7 +1104,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
-            <!-- Cashier Revenue Entry (ገቢ ምዝገባ) -->
             <div class="card p-5 space-y-3 border-l-4 border-emerald-700">
               <h2 class="text-base font-extrabold text-emerald-950">የገቢ ምዝገባ / Cashier Revenue Entry</h2>
               <form onsubmit="addCashierRevenue(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
@@ -1069,7 +1123,6 @@
               </form>
             </div>
 
-            <!-- Cashier Expenditure / Withdrawal Entry (ወጪ / ብር ማውጫ ምዝገባ) -->
             <div class="card p-5 space-y-3 border-l-4 border-amber-600">
               <h2 class="text-base font-extrabold text-amber-950">የወጪ / ብር ማውጫ ምዝገባ / Cashier Expenditure</h2>
               <form onsubmit="addCashierExp(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
@@ -1202,12 +1255,12 @@
           <div class="card p-4 border-l-4 border-teal-700">
             <div class="text-xs font-bold text-slate-500">Payroll Net Pay / የተጣራ ደመወዝ</div>
             <div class="text-xl font-extrabold text-teal-900 mt-1">${fmtBirr(t.payroll.netPay)}</div>
-            <div class="text-[11px] text-slate-500 mt-1">11% Pension: ${fmtBirr(t.payroll.pension11)} (Gross Only)</div>
+            <div class="text-[11px] text-slate-500 mt-1">11% Pension: ${fmtBirr(t.payroll.pension11)} (Gross Only, Not Deducted from Net)</div>
           </div>
           <div class="card p-4 border-l-4 border-emerald-950">
-            <div class="text-xs font-bold text-slate-500">Cashflow Remaining / ቀሪ በጀት</div>
-            <div class="text-xl font-extrabold text-emerald-950 mt-1">${fmtBirr(cf.totals.sumRemaining)}</div>
-            <div class="text-[11px] text-slate-500 mt-1">34 Offices • 7 Categories</div>
+            <div class="text-xs font-bold text-slate-500">ሰራተኞች / Employees (${state.employees.length})</div>
+            <div class="text-xl font-extrabold text-emerald-950 mt-1">${fmtBirr(t.payroll.basic)}</div>
+            <div class="text-[11px] text-slate-500 mt-1">Cashflow Remaining: ${fmtBirr(cf.totals.sumRemaining)}</div>
           </div>
         </div>
 
@@ -1235,17 +1288,24 @@
           <div class="overflow-x-auto">
             <table class="data-table" id="tbl-offices">
               <thead>
-                <tr><th>#</th><th>Code / ኮድ</th><th>አማርኛ</th><th>English</th></tr>
+                <tr><th>#</th><th>Code / ኮድ</th><th>Budget Code</th><th>አማርኛ</th><th>English</th><th>ሰራተኞች</th><th class="text-right">Net Pay</th></tr>
               </thead>
               <tbody>
-                ${WOREDA_OFFICES.map((o, i) => `
-                  <tr class="off-row">
-                    <td>${i + 1}</td>
-                    <td class="font-mono font-bold text-emerald-900">${o.code}</td>
-                    <td class="font-semibold">${o.am}</td>
-                    <td>${o.en}</td>
-                  </tr>
-                `).join("")}
+                ${WOREDA_OFFICES.map((o, i) => {
+                  const emps = state.employees.filter(e => e.officeCode === o.code);
+                  const netSum = emps.reduce((s, emp) => s + calcPayrollRow(emp).netPay, 0);
+                  return `
+                    <tr class="off-row">
+                      <td>${i + 1}</td>
+                      <td class="font-mono font-bold text-emerald-900">${o.code}</td>
+                      <td class="font-mono text-xs">${o.budgetCode}</td>
+                      <td class="font-semibold">${o.am}</td>
+                      <td>${o.en}</td>
+                      <td class="font-bold">${emps.length}</td>
+                      <td class="text-right font-bold">${fmtBirr(netSum)}</td>
+                    </tr>
+                  `;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -1260,51 +1320,100 @@
       });
     }
 
+    /* =========================================================================
+       EMPLOYEE REGISTRATION + EXCEL/CSV IMPORT + BANK/EXTRA DEDUCTION EDIT
+       ========================================================================= */
     function renderEmployees(ws, u) {
       const canAdd = u.role === "team_leader" || (state.period.isOpen && !state.period.registrationLocked);
+      const filtered = state.employees.filter(emp => {
+        const matchOff = empOfficeFilter === "ALL" || emp.officeCode === empOfficeFilter;
+        const q = empSearchQuery.trim().toLowerCase();
+        const matchQ = !q ||
+          emp.name.toLowerCase().includes(q) ||
+          (emp.position || "").toLowerCase().includes(q) ||
+          officeText(emp.officeCode).toLowerCase().includes(q);
+        return matchOff && matchQ;
+      });
+
       ws.innerHTML = `
         <div class="space-y-5">
           <div class="card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold text-emerald-950">ሰራተኞች ምዝገባ / Employees</h2>
-              <div class="flex gap-2 no-print">
+              <div>
+                <h2 class="text-base font-extrabold text-emerald-950">ሰራተኞች ምዝገባ / Employee Registration &amp; Excel Import</h2>
+                <p class="text-xs text-slate-500">
+                  ሰራተኞችን በስራ መደብ፣ በስራ ቀናት፣ በባንክ አካውንት እና በተጨማሪ ቁርጥ ይመዝግቡ ወይም ከ .xls / .xlsx / .csv ፋይል ያስገቡ።
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
                 <button type="button" onclick="downloadEmpTemplate()" class="btn-secondary text-xs">⬇ CSV Template</button>
-                <label class="btn-secondary text-xs cursor-pointer">
-                  ⬆ Import CSV
-                  <input type="file" accept=".csv,.txt" onchange="importEmpCsv(event)" class="hidden" />
+                <label class="btn-primary text-xs cursor-pointer">
+                  📤 Import Office Employees (.xls/.xlsx/.csv)
+                  <input type="file" accept=".xls,.xlsx,.csv,.tsv" onchange="handleExcelImport(event)" class="hidden" />
                 </label>
               </div>
             </div>
 
-            <form onsubmit="addEmp(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
-              <input id="e-name" type="text" required class="field-input" placeholder="Full Name / ሙሉ ስም" />
-              <select id="e-off" class="field-select">
+            <form onsubmit="addEmp(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <input id="e-name" type="text" required class="field-input text-xs" placeholder="የሰራተኛ ስም / Full Name *" />
+              <select id="e-off" class="field-select text-xs">
                 ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
               </select>
-              <input id="e-basic" type="number" step="0.01" min="100" required class="field-input" placeholder="Basic Salary / መነሻ" />
-              <input id="e-extra" type="number" step="0.01" min="0" value="0" class="field-input" placeholder="Extra Deduction" />
-              <button type="submit" ${!canAdd ? "disabled" : ""} class="btn-primary">➕ Add</button>
+              <input id="e-pos" type="text" required class="field-input text-xs" placeholder="የስራ መደብ / Position *" />
+              <input id="e-basic" type="number" step="0.01" min="1" required class="field-input text-xs" placeholder="መነሻ ደመወዝ / Basic Salary *" />
+              <input id="e-days" type="number" min="1" max="31" value="30" required class="field-input text-xs" placeholder="የስራ ቀናት (1-31)" />
+              <input id="e-bank" type="text" value="-" class="field-input text-xs" placeholder="የባንክ አካውንት / Bank Account" />
+              <input id="e-extra" type="number" step="0.01" min="0" value="0" class="field-input text-xs" placeholder="ተጨማሪ ቁርጥ / Extra Deduction" />
+              <input id="e-reason" type="text" class="field-input text-xs" placeholder="የተጨማሪ ቁርጥ ምክንያት / Reason" />
+              <button type="submit" ${!canAdd ? "disabled" : ""} class="btn-primary text-xs sm:col-span-2 lg:col-span-4">
+                ➕ ሰራተኛ መዝግብ / Add Employee
+              </button>
             </form>
           </div>
 
-          <div class="card p-5 overflow-x-auto">
+          <div class="card p-5 space-y-4 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+              <h3 class="text-sm font-extrabold text-emerald-950">የተመዘገቡ ሰራተኞች (${filtered.length} / ${state.employees.length})</h3>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="empOfficeFilter=this.value;renderApp()" class="field-select w-auto text-xs font-bold">
+                  <option value="ALL" ${empOfficeFilter === "ALL" ? "selected" : ""}>All 34 Offices</option>
+                  ${WOREDA_OFFICES.map(o => `<option value="${o.code}" ${empOfficeFilter === o.code ? "selected" : ""}>${officeText(o.code)}</option>`).join("")}
+                </select>
+                <input type="text" value="${empSearchQuery}" oninput="empSearchQuery=this.value;renderApp()" class="field-input w-auto text-xs" placeholder="Search name or position..." />
+              </div>
+            </div>
+
             <table class="data-table">
               <thead>
-                <tr><th>ID</th><th>Name</th><th>Office</th><th class="text-right">Basic Salary</th><th class="text-right">Extra Deduction</th><th class="no-print">Action</th></tr>
+                <tr>
+                  <th>ተ.ቁ</th>
+                  <th>የሰራተኛ ስም</th>
+                  <th>ጽ/ቤት</th>
+                  <th>የስራ መደብ</th>
+                  <th class="text-right">መነሻ ደመወዝ</th>
+                  <th class="text-right">ቀን</th>
+                  <th>ባንክ አካውንት</th>
+                  <th class="text-right">ተጨማሪ ቁርጥ</th>
+                  <th class="no-print">እርምጃ</th>
+                </tr>
               </thead>
               <tbody>
-                ${state.employees.length ? state.employees.map(emp => `
+                ${filtered.length ? filtered.map((emp, idx) => `
                   <tr>
-                    <td class="font-mono font-bold">${emp.id}</td>
-                    <td class="font-bold">${emp.name}</td>
-                    <td>${officeText(emp.officeCode)}</td>
+                    <td>${idx + 1}</td>
+                    <td class="font-bold whitespace-nowrap">${emp.name}</td>
+                    <td class="whitespace-nowrap">${officeText(emp.officeCode)}</td>
+                    <td>${emp.position || "ባለሙያ"}</td>
                     <td class="text-right font-bold">${fmtBirr(emp.basicSalary)}</td>
-                    <td class="text-right">${fmtBirr(emp.extraDeduction)}</td>
-                    <td class="no-print">
-                      <button type="button" onclick="delEmp('${emp.id}')" class="btn-danger px-2.5 py-1 text-xs">Delete</button>
+                    <td class="text-right">${emp.workingDays || 30}</td>
+                    <td class="font-mono text-xs">${emp.bankAccount || "-"}</td>
+                    <td class="text-right">${fmtBirr(emp.extraDeduction)}${emp.extraReason ? ` <span class="text-[11px] text-slate-500">(${emp.extraReason})</span>` : ""}</td>
+                    <td class="no-print whitespace-nowrap space-x-1">
+                      <button type="button" onclick="openEditModal('${emp.id}')" class="btn-secondary px-2 py-1 text-xs">✏️ ባንክ/ቁርጥ</button>
+                      <button type="button" onclick="delEmp('${emp.id}')" class="btn-danger px-2 py-1 text-xs">Delete</button>
                     </td>
                   </tr>
-                `).join("") : `<tr><td colspan="6" class="text-center text-slate-500">No employees recorded yet.</td></tr>`}
+                `).join("") : `<tr><td colspan="9" class="text-center text-slate-500">ምንም ሰራተኛ አልተመዘገበም። ሰራተኛ ይመዝግቡ ወይም Excel/CSV ያስገቡ።</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1315,16 +1424,55 @@
     function addEmp(e) {
       e.preventDefault();
       if (!allowRegistration()) return;
-      state.employees.push({
-        id: "EMP-" + Date.now().toString().slice(-4),
+      state.employees.unshift({
+        id: "EMP-" + Date.now().toString().slice(-5) + "-" + Math.floor(Math.random() * 90 + 10),
         name: document.getElementById("e-name").value.trim(),
         officeCode: document.getElementById("e-off").value,
+        position: document.getElementById("e-pos").value.trim() || "ባለሙያ",
         basicSalary: Number(document.getElementById("e-basic").value) || 0,
-        extraDeduction: Number(document.getElementById("e-extra").value) || 0
+        workingDays: Math.min(31, Math.max(1, parseInt(document.getElementById("e-days").value, 10) || 30)),
+        bankAccount: document.getElementById("e-bank").value.trim() || "-",
+        extraDeduction: Number(document.getElementById("e-extra").value) || 0,
+        extraReason: document.getElementById("e-reason").value.trim()
       });
       saveState();
       renderApp();
-      showToast("Employee added.", "success");
+      showToast("ሰራተኛ ተመዝግቧል።", "success");
+    }
+
+    function openEditModal(id) {
+      const emp = state.employees.find(x => x.id === id);
+      if (!emp) return;
+      editingEmployeeId = id;
+      document.getElementById("modal-emp-title").textContent = `${emp.name} — ባንክና ተጨማሪ ቁርጥ አርም`;
+      document.getElementById("modal-emp-bank").value = emp.bankAccount || "-";
+      document.getElementById("modal-emp-extra").value = emp.extraDeduction || 0;
+      document.getElementById("modal-emp-reason").value = emp.extraReason || "";
+      const m = document.getElementById("inline-editor-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeEditModal() {
+      editingEmployeeId = null;
+      const m = document.getElementById("inline-editor-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function saveEmpEdit(e) {
+      e.preventDefault();
+      if (!allowWrite() || !editingEmployeeId) return;
+      const emp = state.employees.find(x => x.id === editingEmployeeId);
+      if (emp) {
+        emp.bankAccount = document.getElementById("modal-emp-bank").value.trim() || "-";
+        emp.extraDeduction = Math.max(0, Number(document.getElementById("modal-emp-extra").value) || 0);
+        emp.extraReason = document.getElementById("modal-emp-reason").value.trim();
+        saveState();
+        renderApp();
+        showToast(`${emp.name} መረጃ ተስተካክሏል።`, "success");
+      }
+      closeEditModal();
     }
 
     function delEmp(id) {
@@ -1335,58 +1483,191 @@
       showToast("Employee deleted.", "info");
     }
 
-    function downloadEmpTemplate() {
-      exportCsv("employees_template.csv", ["Name", "OfficeCode", "BasicSalary", "ExtraDeduction"], [
-        ["Selamawit Bekele", "BC-03", "14500", "200"],
-        ["Yohannes Girma", "BC-13", "11000", "0"]
-      ]);
+    function resolveOfficeCode(rawOffice, sheetName) {
+      const candidates = [rawOffice, sheetName].filter(Boolean).map(s => String(s).trim().toLowerCase());
+      for (const c of candidates) {
+        const byCode = WOREDA_OFFICES.find(o => o.code.toLowerCase() === c || o.budgetCode.toLowerCase() === c);
+        if (byCode) return byCode.code;
+      }
+      for (const c of candidates) {
+        const byName = WOREDA_OFFICES.find(o =>
+          o.am.toLowerCase().includes(c) ||
+          o.en.toLowerCase().includes(c) ||
+          c.includes(o.am.toLowerCase()) ||
+          c.includes(o.en.toLowerCase())
+        );
+        if (byName) return byName.code;
+      }
+      return "BC-03";
     }
 
-    function importEmpCsv(ev) {
-      const file = ev.target.files?.[0];
+    function parseRowsToEmployees(rows, sheetName) {
+      const imported = [];
+      if (!rows || !rows.length) return imported;
+      const skipWords = ["total", "ድምር", "ጠቅላላ", "ጠቅላላ ድምር", "የዞረ ድምር", "ጠ/ድምር", "ያዘጋጀው", "nan", "undefined"];
+
+      rows.forEach((r, idx) => {
+        let name = "";
+        let officeRaw = "";
+        let position = "ባለሙያ";
+        let salary = 0;
+        let days = 30;
+        let bank = "-";
+        let extra = 0;
+        let reason = "";
+
+        if (Array.isArray(r)) {
+          const cells = r.map(x => (x === null || x === undefined ? "" : String(x).trim()));
+          const firstLower = cells[0].toLowerCase();
+          if (idx === 0 && (firstLower.includes("no") || firstLower.includes("ተ.ቁ") || firstLower.includes("name") || firstLower.includes("ስም"))) {
+            return;
+          }
+          if (!Number.isNaN(parseFloat(cells[0])) && cells.length >= 4) {
+            name = cells[1];
+            position = cells[2] || "ባለሙያ";
+            salary = parseFloat(String(cells[3]).replace(/,/g, ""));
+            days = parseInt(String(cells[4] || "30").replace(/\D/g, ""), 10) || 30;
+            bank = cells[5] || "-";
+            extra = parseFloat(String(cells[6] || "0").replace(/,/g, "")) || 0;
+            reason = cells[7] || "";
+            officeRaw = cells[8] || "";
+          } else {
+            name = cells[0];
+            officeRaw = cells[1] || "";
+            position = cells[2] || "ባለሙያ";
+            salary = parseFloat(String(cells[3] || "0").replace(/,/g, ""));
+            days = parseInt(String(cells[4] || "30").replace(/\D/g, ""), 10) || 30;
+            bank = cells[5] || "-";
+            extra = parseFloat(String(cells[6] || "0").replace(/,/g, "")) || 0;
+            reason = cells[7] || "";
+          }
+        } else if (typeof r === "object" && r !== null) {
+          const keys = Object.keys(r);
+          const pick = patterns => {
+            for (const p of patterns) {
+              const k = keys.find(key => key.toLowerCase().includes(p));
+              if (k && r[k] !== undefined && r[k] !== null && String(r[k]).trim() !== "") {
+                return String(r[k]).trim();
+              }
+            }
+            return "";
+          };
+          name = pick(["name", "ስም", "employee", "ሰራተኛ"]);
+          officeRaw = pick(["office", "ጽ/ቤት", "sector", "department", "code", "ኮድ"]);
+          position = pick(["position", "role", "ስራ መደብ", "መደብ", "title"]) || "ባለሙያ";
+          const salRaw = pick(["salary", "basic", "ደመወዝ", "መነሻ", "amount"]);
+          salary = parseFloat(salRaw.replace(/,/g, ""));
+          days = parseInt(pick(["days", "ቀን", "working"]).replace(/\D/g, ""), 10) || 30;
+          bank = pick(["bank", "ባንክ", "account", "አካውንት"]) || "-";
+          extra = parseFloat(pick(["extra", "ቁርጥ", "deduction"]).replace(/,/g, "")) || 0;
+          reason = pick(["reason", "ምክንያት"]) || "";
+        }
+
+        if (!name || Number.isNaN(salary) || salary <= 0) return;
+        const nLower = name.toLowerCase();
+        if (skipWords.some(w => nLower === w || nLower.includes("ድምር"))) return;
+
+        imported.push({
+          id: "EMP-" + (Date.now() + idx).toString().slice(-5) + "-" + Math.floor(Math.random() * 90 + 10),
+          name,
+          officeCode: resolveOfficeCode(officeRaw, sheetName),
+          position,
+          basicSalary: salary,
+          workingDays: Math.min(31, Math.max(1, days)),
+          bankAccount: bank,
+          extraDeduction: Number.isNaN(extra) ? 0 : Math.max(0, extra),
+          extraReason: reason
+        });
+      });
+
+      return imported;
+    }
+
+    function handleExcelImport(event) {
+      const inputEl = event.target;
+      const file = inputEl.files && inputEl.files[0];
       if (!file) return;
       if (!allowRegistration()) {
-        ev.target.value = "";
+        inputEl.value = "";
         return;
       }
       const reader = new FileReader();
-      reader.onload = function (evt) {
+      reader.onload = function (e) {
+        let added = [];
         try {
-          const lines = String(evt.target.result || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-          let count = 0;
-          for (let i = 1; i < lines.length; i++) {
-            const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
-            const name = cols[0];
-            const code = WOREDA_OFFICES.some(o => o.code === (cols[1] || "").toUpperCase()) ? cols[1].toUpperCase() : "BC-03";
-            const basic = parseFloat(cols[2]);
-            const extra = parseFloat(cols[3]) || 0;
-            if (name && !Number.isNaN(basic) && basic > 0) {
-              state.employees.push({
-                id: "EMP-" + (Date.now() + i).toString().slice(-4),
-                name,
-                officeCode: code,
-                basicSalary: basic,
-                extraDeduction: extra
-              });
-              count++;
-            }
+          if (typeof XLSX !== "undefined") {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const skipSheets = ["5004", "matkaleya", "mezerezria", "sheet3", "jv", "summary"];
+            workbook.SheetNames.forEach(sName => {
+              if (skipSheets.includes(sName.trim().toLowerCase())) return;
+              const ws = workbook.Sheets[sName];
+              const sheetRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+              added = added.concat(parseRowsToEmployees(sheetRows, sName));
+            });
+          } else {
+            const text = new TextDecoder("utf-8").decode(e.target.result);
+            const lines = text.split(/\r?\n/).filter(l => l.trim()).map(l => l.split(/,|\t/).map(c => c.replace(/^"|"$/g, "").trim()));
+            added = parseRowsToEmployees(lines, file.name);
           }
-          saveState();
-          renderApp();
-          showToast(`Imported ${count} rows.`, "success");
         } catch (err) {
           console.error(err);
-          showToast("CSV import error.", "error");
+          showToast("ፋይሉን ማንበብ አልተቻለም።", "error");
+          inputEl.value = "";
+          return;
         }
+
+        if (!added.length) {
+          showToast("በፋይሉ ውስጥ ትክክለኛ የሰራተኛ ስም እና ደመወዝ አልተገኘም።", "warn");
+          inputEl.value = "";
+          return;
+        }
+
+        state.employees = state.employees.concat(added);
+        saveState();
+        renderApp();
+        showToast(`${added.length} ሰራተኞች ከ "${file.name}" ገብተዋል።`, "success");
+        inputEl.value = "";
       };
-      reader.readAsText(file);
-      ev.target.value = "";
+      reader.readAsArrayBuffer(file);
     }
 
-    function renderPayroll(ws) {
-      const t = getTotals().payroll;
-      const s = state.payrollSignoffs;
+    function downloadEmpTemplate() {
+      exportCsv(
+        "employees_template.csv",
+        ["Name", "OfficeCode", "Position", "BasicSalary", "WorkingDays", "BankAccount", "ExtraDeduction", "ExtraReason"],
+        [
+          ["Selamawit Bekele", "BC-03", "Accountant", "14500", "30", "1000123456789", "200", "Loan"],
+          ["Yohannes Girma", "BC-13", "Teacher", "11000", "30", "1000987654321", "0", ""]
+        ]
+      );
+    }
 
+    /* =========================================================================
+       PAYROLL RENDERER (11% Pension NEVER Deducted from Net Pay)
+       ========================================================================= */
+    function renderPayroll(ws) {
+      const list = payrollOfficeFilter === "ALL"
+        ? state.employees
+        : state.employees.filter(e => e.officeCode === payrollOfficeFilter);
+
+      const totals = list.reduce((acc, emp) => {
+        const r = calcPayrollRow(emp);
+        acc.basic += r.basic;
+        acc.pension11 += r.pension11;
+        acc.gross += r.gross;
+        acc.tax += r.tax;
+        acc.pension7 += r.pension7;
+        acc.afar1 += r.afar1;
+        acc.hiv1 += r.hiv1;
+        acc.sport1 += r.sport1;
+        acc.extra += r.extra;
+        acc.deductions += r.deductions;
+        acc.netPay += r.netPay;
+        return acc;
+      }, { basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
+
+      const s = state.payrollSignoffs;
       const signOffOptions = [
         { key: "preparedBy", labelAm: "ያዘጋጀው", labelEn: "Prepared By" },
         { key: "verifiedBy", labelAm: "ያረጋገጠው", labelEn: "Verified By" },
@@ -1396,17 +1677,24 @@
 
       ws.innerHTML = `
         <div class="space-y-5">
-          <div class="card p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-extrabold text-emerald-950">ደመወዝ / Payroll</h2>
-                <p class="text-xs text-slate-500">
-                  Tax (&gt;14,000: 35%×Basic − 2,050) &amp; deductions are taken from Basic Salary. 11% employer pension is separate from Net Pay.
+                <p class="text-xs text-slate-600">
+                  <strong>11% ጡረታ ከተጣራ ደመወዝ (Net Pay) አይቀነስም</strong> — ለጠቅላላ ደመወዝ (Gross) ብቻ ይደመራል። ግብር (Tax)፣ 7% ጡረታ፣ 1% አፋር፣ 1% HIV፣ 1% Sport እና ተጨማሪ ቁርጥ ከመነሻ ደመወዝ ብቻ ይቀነሳሉ።
                 </p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
+                <select onchange="payrollOfficeFilter=this.value;renderApp()" class="field-select w-auto text-xs font-bold">
+                  <option value="ALL" ${payrollOfficeFilter === "ALL" ? "selected" : ""}>All 34 Offices (${state.employees.length})</option>
+                  ${WOREDA_OFFICES.map(o => `<option value="${o.code}" ${payrollOfficeFilter === o.code ? "selected" : ""}>${officeText(o.code)}</option>`).join("")}
+                </select>
+                <button type="button" onclick="exportPayrollCsv()" class="btn-secondary text-xs">⬇ CSV</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
               ${signOffOptions.map(opt => {
                 const entry = s[opt.key];
                 return `
@@ -1429,31 +1717,35 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Employee</th>
-                  <th>Office</th>
-                  <th class="text-right">Basic Salary</th>
-                  <th class="text-right">11% Pension (Gross)</th>
-                  <th class="text-right">Gross</th>
-                  <th class="text-right">Tax</th>
-                  <th class="text-right">7% Pension</th>
-                  <th class="text-right">1% Afar</th>
+                  <th>የሰራተኛ ስም</th>
+                  <th>ጽ/ቤት</th>
+                  <th>ባንክ አካውንት</th>
+                  <th class="text-right">መነሻ ደመወዝ</th>
+                  <th class="text-right">ቀን</th>
+                  <th class="text-right">11% ጡረታ (Gross ብቻ)</th>
+                  <th class="text-right">ጠቅላላ ደመወዝ</th>
+                  <th class="text-right">ግብር (Tax)</th>
+                  <th class="text-right">7% ጡረታ</th>
+                  <th class="text-right">1% አፋር</th>
                   <th class="text-right">1% HIV</th>
                   <th class="text-right">1% Sport</th>
-                  <th class="text-right">Extra</th>
-                  <th class="text-right">Deductions</th>
-                  <th class="text-right">Net Pay</th>
+                  <th class="text-right">ተጨማሪ ቁርጥ</th>
+                  <th class="text-right">ቁርጥ ድምር</th>
+                  <th class="text-right">የተጣራ ደመወዝ (Net)</th>
                   <th>የሰራተኛ ፊርማ</th>
                 </tr>
               </thead>
               <tbody>
-                ${state.employees.map((emp, idx) => {
+                ${list.length ? list.map((emp, idx) => {
                   const r = calcPayrollRow(emp);
                   return `
                     <tr>
                       <td>${idx + 1}</td>
                       <td class="font-bold whitespace-nowrap">${emp.name}</td>
                       <td class="whitespace-nowrap">${emp.officeCode}</td>
+                      <td class="font-mono text-xs whitespace-nowrap">${emp.bankAccount || "-"}</td>
                       <td class="text-right">${fmtBirr(r.basic)}</td>
+                      <td class="text-right">${r.days}</td>
                       <td class="text-right text-emerald-800">${fmtBirr(r.pension11)}</td>
                       <td class="text-right font-bold">${fmtBirr(r.gross)}</td>
                       <td class="text-right text-red-700">${fmtBirr(r.tax)}</td>
@@ -1467,20 +1759,21 @@
                       <td class="whitespace-nowrap"><span class="sig-line"></span></td>
                     </tr>
                   `;
-                }).join("")}
+                }).join("") : `<tr><td colspan="17" class="text-center text-slate-500">No employees in selected scope.</td></tr>`}
                 <tr class="total-row">
-                  <td colspan="3" class="text-right">ድምር / Total</td>
-                  <td class="text-right">${fmtBirr(t.basic)}</td>
-                  <td class="text-right">${fmtBirr(t.pension11)}</td>
-                  <td class="text-right">${fmtBirr(t.gross)}</td>
-                  <td class="text-right">${fmtBirr(t.tax)}</td>
-                  <td class="text-right">${fmtBirr(t.pension7)}</td>
-                  <td class="text-right">${fmtBirr(t.afar1)}</td>
-                  <td class="text-right">${fmtBirr(t.hiv1)}</td>
-                  <td class="text-right">${fmtBirr(t.sport1)}</td>
-                  <td class="text-right">${fmtBirr(t.extra)}</td>
-                  <td class="text-right">${fmtBirr(t.deductions)}</td>
-                  <td class="text-right">${fmtBirr(t.netPay)}</td>
+                  <td colspan="4" class="text-right">ድምር / Total</td>
+                  <td class="text-right">${fmtBirr(totals.basic)}</td>
+                  <td></td>
+                  <td class="text-right">${fmtBirr(totals.pension11)}</td>
+                  <td class="text-right">${fmtBirr(totals.gross)}</td>
+                  <td class="text-right">${fmtBirr(totals.tax)}</td>
+                  <td class="text-right">${fmtBirr(totals.pension7)}</td>
+                  <td class="text-right">${fmtBirr(totals.afar1)}</td>
+                  <td class="text-right">${fmtBirr(totals.hiv1)}</td>
+                  <td class="text-right">${fmtBirr(totals.sport1)}</td>
+                  <td class="text-right">${fmtBirr(totals.extra)}</td>
+                  <td class="text-right">${fmtBirr(totals.deductions)}</td>
+                  <td class="text-right">${fmtBirr(totals.netPay)}</td>
                   <td></td>
                 </tr>
               </tbody>
@@ -1503,6 +1796,37 @@
           </div>
         </div>
       `;
+    }
+
+    function exportPayrollCsv() {
+      const list = payrollOfficeFilter === "ALL"
+        ? state.employees
+        : state.employees.filter(e => e.officeCode === payrollOfficeFilter);
+      exportCsv(
+        "payroll_sheet.csv",
+        ["#", "Name", "OfficeCode", "BankAccount", "Basic", "Days", "11% Pension (Gross)", "Gross", "Tax", "7% Pension", "1% Afar", "1% HIV", "1% Sport", "Extra", "Deductions", "NetPay"],
+        list.map((emp, idx) => {
+          const r = calcPayrollRow(emp);
+          return [
+            idx + 1,
+            emp.name,
+            emp.officeCode,
+            emp.bankAccount || "-",
+            r.basic.toFixed(2),
+            r.days,
+            r.pension11.toFixed(2),
+            r.gross.toFixed(2),
+            r.tax.toFixed(2),
+            r.pension7.toFixed(2),
+            r.afar1.toFixed(2),
+            r.hiv1.toFixed(2),
+            r.sport1.toFixed(2),
+            r.extra.toFixed(2),
+            r.deductions.toFixed(2),
+            r.netPay.toFixed(2)
+          ];
+        })
+      );
     }
 
     function setSignoffName(key, val) {
@@ -1595,54 +1919,45 @@
       const t = getTotals();
       ws.innerHTML = `
         <div class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ከክልል መርጃ</div><div class="text-lg font-extrabold text-emerald-950 mt-1">${fmtBirr(t.regionalGrant)}</div></div>
-            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ገቢዎች</div><div class="text-lg font-extrabold text-amber-800 mt-1">${fmtBirr(t.internalRevenue)}</div></div>
-            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ባንክ ላይ ያለ</div><div class="text-lg font-extrabold text-teal-900 mt-1">${fmtBirr(t.bankFunds)}</div></div>
-            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ካዝና ላይ ያለ</div><div class="text-lg font-extrabold text-emerald-900 mt-1">${fmtBirr(t.cashFunds)}</div></div>
-          </div>
-
           <div class="card p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-emerald-950">ገቢ / Revenue (መነሻ: ${fmtBirr(0)})</h2>
+            <h2 class="text-base font-extrabold text-emerald-950">ገቢ / Revenue (ጠቅላላ: ${fmtBirr(t.totalRevenue)})</h2>
             <form onsubmit="addRev(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
-              <select id="r-src" class="field-select">
-                <option value="ከክልል መርጃ">ከክልል መርጃ</option>
-                <option value="ገቢዎች">ገቢዎች</option>
-              </select>
-              <select id="r-cus" class="field-select">
-                <option value="ባንክ ላይ ያለ">ባንክ ላይ ያለ</option>
-                <option value="ካዝና ላይ ያለ">ካዝና ላይ ያለ</option>
-              </select>
-              <select id="r-off" class="field-select">
+              <input id="r-date" type="date" required value="${new Date().toISOString().slice(0, 10)}" class="field-input text-xs" />
+              <select id="r-off" class="field-select text-xs">
                 ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
               </select>
-              <input id="r-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
-              <button type="submit" class="btn-primary">➕ Save</button>
+              <select id="r-src" class="field-select text-xs">
+                <option value="ገቢዎች">ገቢዎች / Revenues</option>
+                <option value="ከክልል መርጃ">ከክልል መርጃ / Regional Grant</option>
+              </select>
+              <select id="r-cus" class="field-select text-xs">
+                <option value="ባንክ ላይ ያለ">ባንክ ላይ ያለ / Bank</option>
+                <option value="ካዝና ላይ ያለ">ካዝና ላይ ያለ / Cash</option>
+              </select>
+              <input id="r-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="Amount (Birr)" />
+              <button type="submit" class="btn-primary text-xs sm:col-span-2 lg:col-span-5">➕ Add Revenue</button>
             </form>
+          </div>
 
-            <div class="overflow-x-auto">
-              <table class="data-table">
-                <thead>
-                  <tr><th>#</th><th>Date</th><th>Source</th><th>Custody</th><th>Office Code &amp; Name</th><th class="text-right">Amount</th></tr>
-                </thead>
-                <tbody>
-                  ${state.revenues.length ? state.revenues.map((r, i) => `
-                    <tr>
-                      <td>${i + 1}</td>
-                      <td>${r.date}</td>
-                      <td class="font-bold">${r.source}</td>
-                      <td>${r.custody}</td>
-                      <td>${officeText(r.officeCode)}</td>
-                      <td class="text-right font-bold">${fmtBirr(r.amount)}</td>
-                    </tr>
-                  `).join("") : `<tr><td colspan="6" class="text-center text-slate-500">ገቢ 0.00 ብር (No revenue entries yet)</td></tr>`}
-                  <tr class="total-row">
-                    <td colspan="5" class="text-right">ድምር / Total</td>
-                    <td class="text-right">${fmtBirr(t.totalRevenue)}</td>
+          <div class="card p-5 overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Date</th><th>Office</th><th>Source</th><th>Custody</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
+              </thead>
+              <tbody>
+                ${state.revenues.length ? state.revenues.map(r => `
+                  <tr>
+                    <td class="font-mono font-bold">${r.id}</td>
+                    <td>${r.date}</td>
+                    <td>${officeText(r.officeCode)}</td>
+                    <td>${r.source}</td>
+                    <td>${r.custody}</td>
+                    <td class="text-right font-bold">${fmtBirr(r.amount)}</td>
+                    <td class="no-print"><button type="button" onclick="delRev('${r.id}')" class="btn-danger px-2 py-1 text-xs">Delete</button></td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
+                `).join("") : `<tr><td colspan="7" class="text-center text-slate-500">No revenue recorded yet (0.00 ብር).</td></tr>`}
+              </tbody>
+            </table>
           </div>
         </div>
       `;
@@ -1653,50 +1968,59 @@
       if (!allowWrite()) return;
       state.revenues.unshift({
         id: "REV-" + Date.now().toString().slice(-4),
-        date: new Date().toISOString().slice(0, 10),
+        date: document.getElementById("r-date").value,
+        officeCode: document.getElementById("r-off").value,
         source: document.getElementById("r-src").value,
         custody: document.getElementById("r-cus").value,
-        officeCode: document.getElementById("r-off").value,
         amount: Number(document.getElementById("r-amt").value) || 0
       });
       saveState();
       renderApp();
-      showToast("Revenue saved.", "success");
+      showToast("Revenue added.", "success");
+    }
+
+    function delRev(id) {
+      if (!allowWrite()) return;
+      state.revenues = state.revenues.filter(x => x.id !== id);
+      saveState();
+      renderApp();
+      showToast("Revenue deleted.", "info");
     }
 
     function renderExpenditure(ws) {
-      const t = getTotals();
       ws.innerHTML = `
-        <div class="card p-5 space-y-4">
-          <h2 class="text-base font-extrabold text-emerald-950">ወጪ / Expenditure</h2>
-          <form onsubmit="addExp(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
-            <select id="x-off" class="field-select">
-              ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
-            </select>
-            <input id="x-desc" type="text" required class="field-input" placeholder="Description / ዝርዝር" />
-            <input id="x-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
-            <button type="submit" class="btn-primary">➕ Save</button>
-          </form>
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ወጪ / Expenditure</h2>
+            <form onsubmit="addExp(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <input id="x-date" type="date" required value="${new Date().toISOString().slice(0, 10)}" class="field-input text-xs" />
+              <select id="x-off" class="field-select text-xs">
+                ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+              </select>
+              <input id="x-code" type="text" required class="field-input text-xs" placeholder="Budget Code" />
+              <input id="x-desc" type="text" required class="field-input text-xs" placeholder="Description" />
+              <input id="x-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="Amount (Birr)" />
+              <button type="submit" class="btn-primary text-xs sm:col-span-2 lg:col-span-5">➕ Add Expenditure</button>
+            </form>
+          </div>
 
-          <div class="overflow-x-auto">
+          <div class="card p-5 overflow-x-auto">
             <table class="data-table">
               <thead>
-                <tr><th>#</th><th>Date</th><th>Office Code &amp; Name</th><th>Description</th><th class="text-right">Amount</th></tr>
+                <tr><th>ID</th><th>Date</th><th>Office</th><th>Budget Code</th><th>Description</th><th class="text-right">Amount</th><th class="no-print">Delete</th></tr>
               </thead>
               <tbody>
-                ${state.expenditures.length ? state.expenditures.map((x, i) => `
+                ${state.expenditures.length ? state.expenditures.map(x => `
                   <tr>
-                    <td>${i + 1}</td>
+                    <td class="font-mono font-bold">${x.id}</td>
                     <td>${x.date}</td>
                     <td>${officeText(x.officeCode)}</td>
+                    <td class="font-mono">${x.budgetCode}</td>
                     <td>${x.description}</td>
                     <td class="text-right font-bold">${fmtBirr(x.amount)}</td>
+                    <td class="no-print"><button type="button" onclick="delExp('${x.id}')" class="btn-danger px-2 py-1 text-xs">Delete</button></td>
                   </tr>
-                `).join("") : `<tr><td colspan="5" class="text-center text-slate-500">No expenditure recorded yet.</td></tr>`}
-                <tr class="total-row">
-                  <td colspan="4" class="text-right">ድምር / Total</td>
-                  <td class="text-right">${fmtBirr(t.expTotal)}</td>
-                </tr>
+                `).join("") : `<tr><td colspan="7" class="text-center text-slate-500">No expenditure recorded yet.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1707,95 +2031,80 @@
     function addExp(e) {
       e.preventDefault();
       if (!allowWrite()) return;
-      const off = document.getElementById("x-off").value;
       state.expenditures.unshift({
         id: "EXP-" + Date.now().toString().slice(-4),
-        date: new Date().toISOString().slice(0, 10),
-        officeCode: off,
-        budgetCode: off,
+        date: document.getElementById("x-date").value,
+        officeCode: document.getElementById("x-off").value,
+        budgetCode: document.getElementById("x-code").value.trim(),
         description: document.getElementById("x-desc").value.trim(),
         amount: Number(document.getElementById("x-amt").value) || 0
       });
       saveState();
       renderApp();
-      showToast("Expenditure saved.", "success");
+      showToast("Expenditure added.", "success");
     }
 
-    let cfFilter = "ALL";
+    function delExp(id) {
+      if (!allowWrite()) return;
+      state.expenditures = state.expenditures.filter(x => x.id !== id);
+      saveState();
+      renderApp();
+      showToast("Expenditure deleted.", "info");
+    }
 
     function renderCashflow(ws) {
       const cf = getCashflowRows(cfFilter);
+
       ws.innerHTML = `
         <div class="space-y-5">
           <div class="card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold text-emerald-950">Cashflow (በየጽ/ቤት • 7 Categories)</h2>
-              <div class="flex gap-2 no-print">
+              <div>
+                <h2 class="text-base font-extrabold text-emerald-950">Cashflow (በየጽ/ቤት)</h2>
+                <p class="text-xs text-slate-500">አባል • ነዳጅ • ስጦታ • ጥገና • ዘመቻ • ካፒታል • ሌላ ካለ</p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
                 <select onchange="cfFilter=this.value;renderApp()" class="field-select w-auto text-xs font-bold">
                   <option value="ALL" ${cfFilter === "ALL" ? "selected" : ""}>All 34 Offices</option>
                   ${WOREDA_OFFICES.map(o => `<option value="${o.code}" ${cfFilter === o.code ? "selected" : ""}>${officeText(o.code)}</option>`).join("")}
                 </select>
-                <button type="button" onclick="exportCfCsv()" class="btn-secondary text-xs">⬇ CSV</button>
+                <button type="button" onclick="exportCashflowCsv()" class="btn-secondary text-xs">⬇ CSV</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
-              <form onsubmit="saveCfBudget(event)" class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
-                <div class="text-xs font-extrabold text-emerald-950">ጠቅላላ በጀት / Set Annual Budget</div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <select id="cfb-off" class="field-select text-xs">
-                    ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
-                  </select>
-                  <select id="cfb-cat" class="field-select text-xs">
-                    ${CASHFLOW_CATEGORIES.map(c => `<option value="${c.code}">${categoryText(c.code)}</option>`).join("")}
-                  </select>
-                  <input id="cfb-amt" type="number" step="0.01" min="0" required class="field-input text-xs" placeholder="ጠቅላላ በጀት" />
-                </div>
-                <button type="submit" class="btn-primary text-xs">💾 Save Budget (÷ 12)</button>
-              </form>
-
-              <form onsubmit="addCfExpense(event)" class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2.5">
-                <div class="text-xs font-extrabold text-amber-950">የበጀት ወጪ / Record Cashflow Expense</div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <select id="cfe-off" class="field-select text-xs">
-                    ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
-                  </select>
-                  <select id="cfe-cat" onchange="toggleCfOther()" class="field-select text-xs">
-                    ${CASHFLOW_CATEGORIES.map(c => `<option value="${c.code}">${categoryText(c.code)}</option>`).join("")}
-                  </select>
-                  <input id="cfe-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="የበጀት ወጪ" />
-                </div>
-                <input id="cfe-other" type="text" class="field-input text-xs hidden" placeholder="ሌላ ካለ — Specify / ዝርዝር" />
-                <button type="submit" class="btn-gold text-xs">➕ Record Expense</button>
-              </form>
-            </div>
+            <form onsubmit="addCfExp(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <input id="cf-date" type="date" required value="${new Date().toISOString().slice(0, 10)}" class="field-input text-xs" />
+              <select id="cf-off" class="field-select text-xs">
+                ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+              </select>
+              <select id="cf-cat" onchange="toggleCfOther()" class="field-select text-xs">
+                ${CASHFLOW_CATEGORIES.map(c => `<option value="${c.code}">${categoryText(c.code)}</option>`).join("")}
+              </select>
+              <input id="cf-other" type="text" class="field-input text-xs hidden" placeholder="ሌላ ካለ / Other detail" />
+              <input id="cf-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="Amount (Birr)" />
+              <button type="submit" class="btn-primary text-xs">➕ Record</button>
+            </form>
           </div>
 
           <div class="card p-4 overflow-x-auto">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>#</th>
-                  <th>ጽ/ቤት / Office</th>
-                  <th>አርዕስት / Category</th>
-                  <th class="text-right">ጠቅላላ በጀት</th>
-                  <th class="text-right">ለ12 ወር (÷ 12)</th>
-                  <th class="text-right">የበጀት ወጪ</th>
-                  <th class="text-right">ቀሪ</th>
-                  <th>ሌላ ካለ</th>
+                  <th>#</th><th>Office</th><th>Category</th><th class="text-right">Annual Budget</th>
+                  <th class="text-right">Monthly (÷12)</th><th class="text-right">Spent</th><th class="text-right">Remaining</th><th>Note</th>
                 </tr>
               </thead>
               <tbody>
                 ${cf.rows.map((r, i) => `
                   <tr>
                     <td>${i + 1}</td>
-                    <td class="font-semibold whitespace-nowrap">${r.officeCode} — ${r.officeName}</td>
-                    <td class="font-bold whitespace-nowrap">${r.categoryCode} — ${r.categoryName}</td>
+                    <td class="font-semibold whitespace-nowrap">${r.officeName}</td>
+                    <td class="whitespace-nowrap">${r.categoryName}</td>
                     <td class="text-right">${fmtBirr(r.budget)}</td>
                     <td class="text-right">${fmtBirr(r.perMonth)}</td>
-                    <td class="text-right">${fmtBirr(r.spent)}</td>
-                    <td class="text-right font-bold">${fmtBirr(r.remaining)}</td>
-                    <td class="text-xs">${r.note || "—"}</td>
+                    <td class="text-right font-bold">${fmtBirr(r.spent)}</td>
+                    <td class="text-right font-bold ${r.remaining < 0 ? "text-red-700" : "text-emerald-900"}">${fmtBirr(r.remaining)}</td>
+                    <td>${r.note || "—"}</td>
                   </tr>
                 `).join("")}
                 <tr class="total-row">
@@ -1811,99 +2120,165 @@
           </div>
         </div>
       `;
-      toggleCfOther();
     }
 
     function toggleCfOther() {
-      const sel = document.getElementById("cfe-cat")?.value;
-      const inp = document.getElementById("cfe-other");
-      if (inp) inp.classList.toggle("hidden", sel !== "CF-07");
+      const cat = document.getElementById("cf-cat")?.value;
+      const inp = document.getElementById("cf-other");
+      if (inp) inp.classList.toggle("hidden", cat !== "CF-07");
     }
 
-    function saveCfBudget(e) {
+    function addCfExp(e) {
       e.preventDefault();
       if (!allowWrite()) return;
-      const off = document.getElementById("cfb-off").value;
-      const cat = document.getElementById("cfb-cat").value;
-      const amt = Number(document.getElementById("cfb-amt").value) || 0;
-      if (!state.cashflowBudgets[off]) state.cashflowBudgets[off] = {};
-      state.cashflowBudgets[off][cat] = amt;
-      saveState();
-      renderApp();
-      showToast("Cashflow budget saved.", "success");
-    }
-
-    function addCfExpense(e) {
-      e.preventDefault();
-      if (!allowWrite()) return;
-      const off = document.getElementById("cfe-off").value;
-      const cat = document.getElementById("cfe-cat").value;
-      const amt = Number(document.getElementById("cfe-amt").value) || 0;
-      const other = cat === "CF-07" ? (document.getElementById("cfe-other")?.value || "").trim() : "";
-      if (amt <= 0) return;
+      const cat = document.getElementById("cf-cat").value;
+      const other = cat === "CF-07" ? (document.getElementById("cf-other").value || "").trim() : "";
       state.cashflowExpenses.unshift({
-        id: "CFE-" + Date.now().toString().slice(-4),
-        date: new Date().toISOString().slice(0, 10),
-        officeCode: off,
+        id: "CFX-" + Date.now().toString().slice(-4),
+        date: document.getElementById("cf-date").value,
+        officeCode: document.getElementById("cf-off").value,
         categoryCode: cat,
         otherDetail: other,
-        amount: amt
+        amount: Number(document.getElementById("cf-amt").value) || 0
       });
       saveState();
       renderApp();
       showToast("Cashflow expense recorded.", "success");
     }
 
-    function exportCfCsv() {
+    function exportCashflowCsv() {
       const cf = getCashflowRows(cfFilter);
       exportCsv(
-        "cashflow_per_office.csv",
-        ["#", "Office Code", "Office Name", "Category Code", "Category", "Total Budget", "Per 12 Months", "Expenditure", "Remaining", "Other"],
-        cf.rows.map((r, i) => [i + 1, r.officeCode, r.officeName, r.categoryCode, r.categoryName, r.budget.toFixed(2), r.perMonth.toFixed(2), r.spent.toFixed(2), r.remaining.toFixed(2), r.note])
+        `cashflow_${cfFilter}.csv`,
+        ["#", "OfficeCode", "OfficeName", "Category", "AnnualBudget", "Monthly", "Spent", "Remaining", "Note"],
+        cf.rows.map((r, i) => [i + 1, r.officeCode, r.officeName, r.categoryName, r.budget.toFixed(2), r.perMonth.toFixed(2), r.spent.toFixed(2), r.remaining.toFixed(2), r.note])
       );
     }
 
     function renderReports(ws, u) {
-      if (u.role === "cashier") {
-        renderCashierView(ws, u);
-        return;
-      }
       const t = getTotals();
       const cf = getCashflowRows("ALL");
+      const s = state.payrollSignoffs;
+      const balance = t.totalRevenue - (t.expTotal + t.cfExpTotal);
+
       ws.innerHTML = `
-        <div class="card p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold text-emerald-950">ሪፖርት / Summary Report</h2>
-            <button type="button" onclick="window.print()" class="btn-gold text-xs no-print">🖨️ Print A4 Landscape</button>
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-emerald-950">ሪፖርት / Reports</h2>
+              <div class="flex flex-wrap gap-2 no-print">
+                <button type="button" onclick="exportReportCsv()" class="btn-primary text-xs">📊 Export CSV</button>
+                <button type="button" onclick="window.print()" class="btn-gold text-xs">🖨️ Print</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-slate-600 font-bold">Total Revenue / ጠቅላላ ገቢ</div>
+                <div class="text-base font-extrabold text-emerald-950 mt-1">${fmtBirr(t.totalRevenue)}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-slate-600 font-bold">Total Expenditure / ጠቅላላ ወጪ</div>
+                <div class="text-base font-extrabold text-amber-900 mt-1">${fmtBirr(t.expTotal + t.cfExpTotal)}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+                <div class="text-slate-600 font-bold">Payroll Net Pay</div>
+                <div class="text-base font-extrabold text-teal-950 mt-1">${fmtBirr(t.payroll.netPay)}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-slate-600 font-bold">Cashflow Remaining</div>
+                <div class="text-base font-extrabold text-slate-900 mt-1">${fmtBirr(cf.totals.sumRemaining)}</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-slate-200 text-xs flex flex-wrap justify-between gap-2">
+              <span><strong>Net Cash Balance:</strong> ${fmtBirr(balance)}</span>
+              <span><strong>Reconciliations:</strong> ${state.reconciliations.filter(r => r.approved).length} / ${state.reconciliations.length} approved</span>
+              <span><strong>Prepared By:</strong> ${u.name}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs pt-2">
+              <div class="p-3 rounded-xl border border-slate-200">
+                <div class="font-bold">ያዘጋጀው / Prepared By</div>
+                <div class="mt-1 font-semibold">${s.preparedBy.name || "—"} ${s.preparedBy.done ? "✓" : ""}</div>
+                <div class="mt-2">Sign: <span class="sig-line"></span></div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200">
+                <div class="font-bold">ያረጋገጠው / Verified By</div>
+                <div class="mt-1 font-semibold">${s.verifiedBy.name || "—"} ${s.verifiedBy.done ? "✓" : ""}</div>
+                <div class="mt-2">Sign: <span class="sig-line"></span></div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200">
+                <div class="font-bold">የከፈለው / Paid By</div>
+                <div class="mt-1 font-semibold">${s.paidBy.name || "—"} ${s.paidBy.done ? "✓" : ""}</div>
+                <div class="mt-2">Sign: <span class="sig-line"></span></div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200">
+                <div class="font-bold">ያፀደቀው / Approved By</div>
+                <div class="mt-1 font-semibold">${s.approvedBy.name || "—"} ${s.approvedBy.done ? "✓" : ""}</div>
+                <div class="mt-2">Sign: <span class="sig-line"></span></div>
+              </div>
+            </div>
           </div>
-          <table class="data-table">
-            <thead><tr><th>Item</th><th class="text-right">Amount</th></tr></thead>
-            <tbody>
-              <tr><td>Total Revenue</td><td class="text-right font-bold">${fmtBirr(t.totalRevenue)}</td></tr>
-              <tr><td>General Expenditure</td><td class="text-right font-bold">${fmtBirr(t.expTotal)}</td></tr>
-              <tr><td>Cashflow Budget</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumBudget)}</td></tr>
-              <tr><td>Cashflow Expenditure</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumSpent)}</td></tr>
-              <tr><td>Cashflow Remaining</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumRemaining)}</td></tr>
-              <tr><td>Payroll Net Pay</td><td class="text-right font-extrabold">${fmtBirr(t.payroll.netPay)}</td></tr>
-            </tbody>
-          </table>
         </div>
       `;
     }
 
+    function exportReportCsv() {
+      const t = getTotals();
+      const cf = getCashflowRows("ALL");
+      exportCsv(
+        "awra_woreda_report.csv",
+        ["Metric", "Amount (Birr)"],
+        [
+          ["Total Revenue", t.totalRevenue.toFixed(2)],
+          ["General Expenditure", t.expTotal.toFixed(2)],
+          ["Cashflow Expenditure", t.cfExpTotal.toFixed(2)],
+          ["Payroll 11% Pension (Gross Only)", t.payroll.pension11.toFixed(2)],
+          ["Payroll Net Pay", t.payroll.netPay.toFixed(2)],
+          ["Cashflow Budget", cf.totals.sumBudget.toFixed(2)],
+          ["Cashflow Remaining", cf.totals.sumRemaining.toFixed(2)]
+        ]
+      );
+    }
+
     function renderPeriod(ws, u) {
-      const isTL = u.role === "team_leader";
+      const isLeader = u.role === "team_leader";
       ws.innerHTML = `
         <div class="space-y-5">
           <div class="card p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-emerald-950">ጊዜ መክፈት/መዝጋት &amp; Registration Lock</h2>
-            <div class="flex flex-wrap gap-2 no-print">
-              <button type="button" ${!isTL ? "disabled" : ""} onclick="setPeriod(true)" class="btn-primary text-xs">🔓 Open Period</button>
-              <button type="button" ${!isTL ? "disabled" : ""} onclick="setPeriod(false)" class="btn-danger text-xs">🔒 Close Period</button>
-              <button type="button" ${!isTL ? "disabled" : ""} onclick="setRegLock(false)" class="btn-gold text-xs">🔓 Registration Open</button>
-              <button type="button" ${!isTL ? "disabled" : ""} onclick="setRegLock(true)" class="btn-secondary text-xs">🔒 Registration Locked</button>
-              ${!isTL ? `<button type="button" onclick="reqPerm()" class="btn-gold text-xs">📩 Request Permission</button>` : ""}
+            <h2 class="text-base font-extrabold text-emerald-950">ጊዜና ፈቃድ / Period &amp; Permissions</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-slate-500 font-bold">Period</div>
+                <div class="font-extrabold text-sm mt-1">${state.period.label}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-slate-500 font-bold">Period Status</div>
+                <div class="font-extrabold text-sm mt-1">${state.period.isOpen ? "OPEN" : "CLOSED"}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-slate-500 font-bold">Registration</div>
+                <div class="font-extrabold text-sm mt-1">${state.period.registrationLocked ? "LOCKED" : "OPEN"}</div>
+              </div>
             </div>
+
+            ${isLeader ? `
+              <div class="flex flex-wrap gap-2 pt-2 no-print">
+                <input id="p-label" type="text" value="${state.period.label}" class="field-input max-w-xs text-xs" />
+                <button type="button" onclick="savePeriodLabel()" class="btn-secondary text-xs">Save Label</button>
+                <button type="button" onclick="togglePeriodOpen()" class="btn-primary text-xs">${state.period.isOpen ? "Close Period" : "Open Period"}</button>
+                <button type="button" onclick="toggleRegLock()" class="btn-gold text-xs">${state.period.registrationLocked ? "Unlock Registration" : "Lock Registration"}</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 no-print">
+                <div class="text-xs font-bold text-amber-950">Request Permission from Team Leader</div>
+                <div class="flex flex-wrap gap-2">
+                  <input id="perm-reason" type="text" class="field-input max-w-sm text-xs" placeholder="Reason..." />
+                  <button type="button" onclick="submitPermReq()" class="btn-gold text-xs">Send Request</button>
+                </div>
+              </div>
+            `}
           </div>
 
           <div class="card p-5 overflow-x-auto">
@@ -1911,20 +2286,17 @@
             <table class="data-table">
               <thead><tr><th>ID</th><th>Requester</th><th>Reason</th><th>Status</th><th class="no-print">Action</th></tr></thead>
               <tbody>
-                ${state.permissionRequests.length ? state.permissionRequests.map(req => `
+                ${state.permissionRequests.length ? state.permissionRequests.map(pr => `
                   <tr>
-                    <td class="font-mono font-bold">${req.id}</td>
-                    <td>${req.requester}</td>
-                    <td>${req.reason}</td>
-                    <td>${req.status}</td>
+                    <td class="font-mono font-bold">${pr.id}</td>
+                    <td>${pr.requesterName}</td>
+                    <td>${pr.reason}</td>
+                    <td>${pr.status}</td>
                     <td class="no-print">
-                      ${isTL && req.status === "pending" ? `
-                        <button type="button" onclick="decideReq('${req.id}','approved')" class="btn-primary px-2.5 py-1 text-xs">Approve</button>
-                        <button type="button" onclick="decideReq('${req.id}','rejected')" class="btn-danger px-2.5 py-1 text-xs">Reject</button>
-                      ` : "—"}
+                      ${isLeader && pr.status === "Pending" ? `<button type="button" onclick="decidePerm('${pr.id}','Approved')" class="btn-primary px-2.5 py-1 text-xs">Approve</button>` : "—"}
                     </td>
                   </tr>
-                `).join("") : `<tr><td colspan="5" class="text-center text-slate-500">No permission requests.</td></tr>`}
+                `).join("") : `<tr><td colspan="5" class="text-center text-slate-500">No requests.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1932,442 +2304,292 @@
       `;
     }
 
-    function setPeriod(isOpen) {
+    function savePeriodLabel() {
       if (currentUser()?.role !== "team_leader") return;
-      state.period.isOpen = isOpen;
+      state.period.label = document.getElementById("p-label").value.trim() || state.period.label;
+      state.period.updatedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
       saveState();
       renderApp();
-      showToast(isOpen ? "Period opened." : "Period closed.", "info");
+      showToast("Period updated.", "success");
     }
 
-    function setRegLock(locked) {
+    function togglePeriodOpen() {
       if (currentUser()?.role !== "team_leader") return;
-      state.period.registrationLocked = locked;
+      state.period.isOpen = !state.period.isOpen;
+      state.period.updatedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
       saveState();
       renderApp();
-      showToast(locked ? "Registration locked." : "Registration opened.", "info");
+      showToast(`Period ${state.period.isOpen ? "OPEN" : "CLOSED"}.`, "info");
     }
 
-    function reqPerm() {
+    function toggleRegLock() {
+      if (currentUser()?.role !== "team_leader") return;
+      state.period.registrationLocked = !state.period.registrationLocked;
+      state.period.updatedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
+      saveState();
+      renderApp();
+      showToast(`Registration ${state.period.registrationLocked ? "LOCKED" : "OPEN"}.`, "info");
+    }
+
+    function submitPermReq() {
       const u = currentUser();
       if (!u) return;
+      const reason = document.getElementById("perm-reason").value.trim() || "Access request";
       state.permissionRequests.unshift({
-        id: "REQ-" + Date.now().toString().slice(-4),
-        requester: `${u.name} (${u.role})`,
-        action: "Access Request",
-        reason: "Permission requested for period/registration",
-        status: "pending"
+        id: "PRM-" + Date.now().toString().slice(-4),
+        requesterName: u.name,
+        reason,
+        status: "Pending"
       });
       saveState();
       renderApp();
-      showToast("Permission request sent.", "success");
+      showToast("Request sent.", "success");
     }
 
-    function decideReq(id, status) {
+    function decidePerm(id, status) {
       if (currentUser()?.role !== "team_leader") return;
-      const req = state.permissionRequests.find(x => x.id === id);
-      if (req) {
-        req.status = status;
-        if (status === "approved") {
-          state.period.isOpen = true;
-          state.period.registrationLocked = false;
-        }
+      const pr = state.permissionRequests.find(x => x.id === id);
+      if (pr) {
+        pr.status = status;
+        if (status === "Approved") state.period.registrationLocked = false;
         saveState();
         renderApp();
         showToast(`Request ${status}.`, "success");
       }
     }
 
-    /* =========================================================================
-       COMPLETE SETTINGS (Owner Only: Dashboard Links, Reset, Delete,
-       Email & Password Change, Office Codes, Sync & Backup)
-       ========================================================================= */
     function renderSettings(ws, u) {
       if (u.role !== "team_leader") {
         renderDashboard(ws, u);
         return;
       }
-      const sync = state.onlineSync || { endpointUrl: "", authToken: "", lastSyncAt: "", lastSyncStatus: "Offline Ready" };
+      const owner = ownerUser();
+      const sync = state.onlineSync || {};
+
       ws.innerHTML = `
         <div class="space-y-5">
-          <!-- 1. Quick Options Starting From Dashboard & System Controls -->
           <div class="card p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-emerald-950">ቅንብር / Complete Settings</h2>
-            <div class="text-xs font-bold text-slate-600">ከዳሽቦርድ ጀምሮ ያሉ አማራጮች / Quick Options from Dashboard:</div>
-            <div class="flex flex-wrap gap-2 no-print">
-              ${NAV_LIST.map(n => `
-                <button type="button" onclick="goTab('${n.id}')" class="btn-secondary text-xs">
-                  ${state.lang === "am" ? n.am : n.en}
-                </button>
-              `).join("")}
-              <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">🌐 Language (${state.lang.toUpperCase()})</button>
-              <button type="button" onclick="window.print()" class="btn-gold text-xs">🖨️ Print</button>
+            <h2 class="text-base font-extrabold text-emerald-950">ቅንብር / Full System Settings</h2>
+
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+              <div class="text-xs font-extrabold text-emerald-950">1. Dashboard &amp; Quick Navigation</div>
+              <div class="flex flex-wrap gap-2">
+                ${NAV_LIST.filter(n => n.roles.includes(u.role)).map(n => `
+                  <button type="button" onclick="goTab('${n.id}')" class="btn-secondary text-xs">${state.lang === "am" ? n.am : n.en}</button>
+                `).join("")}
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div class="p-4 rounded-xl border border-slate-200 space-y-3">
-                <div class="text-xs font-extrabold text-emerald-950">Office Logo / ዓርማ</div>
-                <div class="flex items-center gap-3">
-                  ${renderSeal(64)}
-                  <div class="space-y-1.5">
-                    <label class="btn-secondary text-xs cursor-pointer">
-                      Upload Logo
-                      <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" />
-                    </label>
-                    <button type="button" onclick="resetLogo()" class="btn-secondary text-xs">Reset Seal</button>
-                  </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-extrabold text-emerald-950">2. Logo &amp; Seal</div>
+              <div class="flex flex-wrap items-center gap-4">
+                <div>${renderSeal(64)}</div>
+                <div class="space-y-2">
+                  <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" class="text-xs" />
+                  <div><button type="button" onclick="resetDefaultLogo()" class="btn-secondary text-xs">Reset Default Seal</button></div>
                 </div>
               </div>
+            </div>
 
-              <form onsubmit="savePeriodLabel(event)" class="p-4 rounded-xl border border-slate-200 space-y-2.5">
-                <div class="text-xs font-extrabold text-emerald-950">Period Label / የጊዜ ስያሜ</div>
-                <input id="p-label-inp" type="text" value="${state.period.label}" class="field-input text-xs" required />
-                <button type="submit" class="btn-primary text-xs">Save Period</button>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-extrabold text-emerald-950">3. Owner Email &amp; Password</div>
+              <form onsubmit="updateOwnerAccount(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="cfg-owner-name" type="text" required value="${owner.name}" class="field-input text-xs" placeholder="Owner Name" />
+                <input id="cfg-owner-email" type="email" required value="${owner.email}" class="field-input text-xs" placeholder="Owner Email" />
+                <input id="cfg-owner-pass" type="text" required value="${owner.password}" class="field-input text-xs" placeholder="Owner Password" />
+                <button type="submit" class="btn-primary text-xs sm:col-span-3">💾 Save Owner Credentials</button>
               </form>
             </div>
-          </div>
 
-          <!-- 2. Email & Password Change (Owner Only) -->
-          <div class="card p-5 space-y-4 border-l-4 border-emerald-700">
-            <h3 class="text-base font-extrabold text-emerald-950">Email &amp; Password Change (Owner Only) / የኢሜይልና የይለፍ ቃል ለውጥ</h3>
-            <form onsubmit="updateAccountCredentials(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
-              <select id="cred-user-sel" onchange="syncCredentialInputs()" class="field-select text-xs font-bold">
-                ${state.users.map(usr => `<option value="${usr.id}">${usr.name} (${usr.role})</option>`).join("")}
-              </select>
-              <input id="cred-email-inp" type="email" required class="field-input text-xs" placeholder="New Email" />
-              <input id="cred-pass-inp" type="text" required class="field-input text-xs" placeholder="New Password" />
-              <button type="submit" class="btn-primary text-xs">🔑 Update Email &amp; Password</button>
-            </form>
-            <div class="overflow-x-auto">
-              <table class="data-table">
-                <thead><tr><th>Role</th><th>Name</th><th>Email</th><th>Password</th></tr></thead>
-                <tbody>
-                  ${state.users.map(usr => `
-                    <tr>
-                      <td class="font-bold uppercase text-xs">${usr.role}</td>
-                      <td>${usr.name}</td>
-                      <td class="font-mono">${usr.email}</td>
-                      <td class="font-mono">${usr.password}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- 3. Delete & Reset Options -->
-          <div class="card p-5 space-y-4 border-l-4 border-red-600">
-            <h3 class="text-base font-extrabold text-red-800">Delete &amp; Reset Options / መሰረዣና ዳግም ማስጀመሪያ</h3>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="deleteRecords('revenues')" class="btn-danger text-xs">🗑 Delete All Revenue (ገቢ አጥፋ)</button>
-              <button type="button" onclick="deleteRecords('expenditures')" class="btn-danger text-xs">🗑 Delete All Expenditure (ወጪ አጥፋ)</button>
-              <button type="button" onclick="deleteRecords('employees')" class="btn-danger text-xs">🗑 Delete All Employees</button>
-              <button type="button" onclick="deleteRecords('reconciliations')" class="btn-danger text-xs">🗑 Delete Reconciliations</button>
-              <button type="button" onclick="resetZeroAllData()" class="btn-gold text-xs">♻ Reset Financial Entries to Zero (0)</button>
-              <button type="button" onclick="factoryResetSystem()" class="btn-danger text-xs">⚠ Factory Reset All</button>
-            </div>
-          </div>
-
-          <!-- 4. Office Codes Reference -->
-          <div class="card p-5 space-y-3">
-            <h3 class="text-base font-extrabold text-emerald-950">የጽ/ቤቶች ኮድ ዝርዝር / Office Codes (${WOREDA_OFFICES.length} Offices)</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto text-xs">
-              ${WOREDA_OFFICES.map(o => `
-                <div class="p-2 rounded-lg border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                  <span class="truncate">${state.lang === "am" ? o.am : o.en}</span>
-                  <span class="font-mono font-bold text-emerald-900 shrink-0">${o.code}</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- 5. Online Sync & Cloud Backup -->
-          <div class="card p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-extrabold text-emerald-950">Online Sync &amp; Cloud Backup / የኦንላይን ማመሳሰያና መጠባበቂያ</h3>
-                <p class="text-xs text-slate-500">
-                  Works offline and syncs with Firebase Realtime Database / REST JSON endpoint or local JSON backup.
-                </p>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-extrabold text-emerald-950">4. 34 Offices Codes</div>
+              <div class="max-h-48 overflow-y-auto border border-slate-200 rounded-lg bg-white">
+                <table class="data-table">
+                  <thead><tr><th>Code</th><th>Budget</th><th>Amharic</th><th>English</th></tr></thead>
+                  <tbody>
+                    ${WOREDA_OFFICES.map(o => `<tr><td class="font-mono font-bold">${o.code}</td><td class="font-mono">${o.budgetCode}</td><td>${o.am}</td><td>${o.en}</td></tr>`).join("")}
+                  </tbody>
+                </table>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
-                Status: ${sync.lastSyncStatus || "Offline Ready"}${sync.lastSyncAt ? ` (${sync.lastSyncAt})` : ""}
-              </span>
             </div>
 
-            <form onsubmit="saveSyncConfig(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
-              <div class="md:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Firebase / REST Endpoint URL</label>
-                <input id="sync-url-inp" type="url" value="${sync.endpointUrl || ""}" class="field-input text-xs" placeholder="https://your-project.firebaseio.com/woreda_mis.json" />
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-extrabold text-emerald-950">5. Online Sync &amp; Cloud Backup</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="cfg-sync-url" type="url" value="${sync.endpointUrl || ""}" class="field-input text-xs" placeholder="Endpoint URL (.json)" />
+                <input id="cfg-sync-token" type="password" value="${sync.authToken || ""}" class="field-input text-xs" placeholder="Auth Token (optional)" />
               </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Bearer Token / Auth Secret (optional)</label>
-                <input id="sync-token-inp" type="password" value="${sync.authToken || ""}" class="field-input text-xs" placeholder="Optional auth token" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveSyncConfig()" class="btn-secondary text-xs">Save Sync Config</button>
+                <button type="button" onclick="pushCloudBackup()" class="btn-primary text-xs">☁ Push Backup</button>
+                <button type="button" onclick="pullCloudBackup()" class="btn-gold text-xs">⬇ Pull Backup</button>
+                <button type="button" onclick="downloadJsonBackup()" class="btn-secondary text-xs">💾 Download JSON</button>
               </div>
-              <div class="md:col-span-3 flex flex-wrap gap-2 pt-1">
-                <button type="submit" class="btn-primary text-xs">💾 Save Endpoint</button>
-                <button type="button" onclick="pushOnlineSnapshot()" class="btn-gold text-xs">⬆ Push to Online</button>
-                <button type="button" onclick="pullOnlineSnapshot()" class="btn-secondary text-xs">⬇ Pull from Online</button>
-                <button type="button" onclick="exportJsonSnapshot()" class="btn-secondary text-xs">📦 Export JSON Backup</button>
-                <label class="btn-secondary text-xs cursor-pointer">
-                  📥 Import JSON Backup
-                  <input type="file" accept=".json,application/json" onchange="importJsonSnapshot(event)" class="hidden" />
-                </label>
+              <div class="text-[11px] text-slate-600">Status: <strong>${sync.lastSyncStatus || "Offline Ready"}</strong> ${sync.lastSyncAt ? `(${sync.lastSyncAt})` : ""}</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-red-50/70 border border-red-200 space-y-2">
+              <div class="text-xs font-extrabold text-red-900">6. Reset / Delete Data</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="resetRevenueToZero()" class="btn-secondary text-xs">Reset Revenue to 0.00</button>
+                <button type="button" onclick="clearAllRecords()" class="btn-danger text-xs">Delete All Records</button>
+                <button type="button" onclick="factoryResetApp()" class="btn-danger text-xs">Factory Reset</button>
               </div>
-            </form>
+            </div>
           </div>
         </div>
       `;
-      syncCredentialInputs();
     }
 
-    function syncCredentialInputs() {
-      const sel = document.getElementById("cred-user-sel");
-      const u = state.users.find(x => x.id === sel?.value) || state.users[0];
-      if (!u) return;
-      const eInp = document.getElementById("cred-email-inp");
-      const pInp = document.getElementById("cred-pass-inp");
-      if (eInp) eInp.value = u.email;
-      if (pInp) pInp.value = u.password;
-    }
-
-    function updateAccountCredentials(e) {
-      e.preventDefault();
-      if (currentUser()?.role !== "team_leader") return;
-      const id = document.getElementById("cred-user-sel").value;
-      const newEmail = document.getElementById("cred-email-inp").value.trim().toLowerCase();
-      const newPass = document.getElementById("cred-pass-inp").value;
-      const target = state.users.find(x => x.id === id);
-      if (!target || !newEmail || !newPass) return;
-      const wasCurrent = state.currentUserEmail === target.email;
-      target.email = newEmail;
-      target.password = newPass;
-      if (wasCurrent) state.currentUserEmail = newEmail;
-      saveState();
-      renderApp();
-      showToast("Email and password updated.", "success");
-    }
-
-    function deleteRecords(key) {
-      if (currentUser()?.role !== "team_leader") return;
-      if (!confirm(`Delete all ${key}?`)) return;
-      state[key] = [];
-      saveState();
-      renderApp();
-      showToast(`${key} cleared.`, "info");
-    }
-
-    function resetZeroAllData() {
-      if (currentUser()?.role !== "team_leader") return;
-      if (!confirm("Reset revenue, expenditure, cashflow expenses, employees, and reconciliations to zero/empty?")) return;
-      state.revenues = [];
-      state.expenditures = [];
-      state.cashflowExpenses = [];
-      state.employees = [];
-      state.reconciliations = [];
-      saveState();
-      renderApp();
-      showToast("All entries reset to zero.", "info");
-    }
-
-    function factoryResetSystem() {
-      if (currentUser()?.role !== "team_leader") return;
-      if (!confirm("Factory reset entire application state?")) return;
-      const fresh = buildDefaultState();
-      fresh.currentUserEmail = state.currentUserEmail;
-      state = fresh;
-      saveState();
-      renderApp();
-      showToast("System reset to defaults.", "info");
-    }
-
-    function uploadLogo(ev) {
-      const file = ev.target.files?.[0];
+    function uploadCustomLogo(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (evt) {
-        state.customLogoDataUrl = String(evt.target.result || "");
+      reader.onload = () => {
+        state.customLogoDataUrl = reader.result;
         saveState();
         renderApp();
         showToast("Logo updated.", "success");
       };
       reader.readAsDataURL(file);
-      ev.target.value = "";
     }
 
-    function saveSyncConfig(e) {
+    function resetDefaultLogo() {
+      state.customLogoDataUrl = null;
+      saveState();
+      renderApp();
+      showToast("Default seal restored.", "info");
+    }
+
+    function updateOwnerAccount(e) {
       e.preventDefault();
-      if (currentUser()?.role !== "team_leader") return;
-      const endpointUrl = document.getElementById("sync-url-inp").value.trim();
-      const authToken = document.getElementById("sync-token-inp").value.trim();
-      state.onlineSync = {
-        ...state.onlineSync,
-        endpointUrl,
-        authToken,
-        lastSyncStatus: endpointUrl ? "Endpoint Configured" : "Offline Only"
-      };
+      const owner = ownerUser();
+      const oldEmail = owner.email;
+      owner.name = document.getElementById("cfg-owner-name").value.trim() || owner.name;
+      owner.email = document.getElementById("cfg-owner-email").value.trim().toLowerCase() || owner.email;
+      owner.password = document.getElementById("cfg-owner-pass").value || owner.password;
+      if (state.currentUserEmail === oldEmail) state.currentUserEmail = owner.email;
+      saveState();
+      renderApp();
+      showToast("Owner credentials saved.", "success");
+    }
+
+    function saveSyncConfig() {
+      state.onlineSync.endpointUrl = document.getElementById("cfg-sync-url").value.trim();
+      state.onlineSync.authToken = document.getElementById("cfg-sync-token").value.trim();
+      state.onlineSync.lastSyncStatus = "Config Saved";
       saveState();
       renderApp();
       showToast("Sync configuration saved.", "success");
     }
 
-    function buildSnapshotPayload() {
-      return {
-        exportedAt: new Date().toISOString(),
-        office: "Awra Da/Ma/Ma/Da/Ku/Buxa | አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት | Awra Woreda Finance Office",
-        period: state.period,
-        users: state.users,
-        permissionRequests: state.permissionRequests,
-        employees: state.employees,
-        payrollSignoffs: state.payrollSignoffs,
-        revenues: state.revenues,
-        expenditures: state.expenditures,
-        cashflowBudgets: state.cashflowBudgets,
-        cashflowExpenses: state.cashflowExpenses,
-        reconciliations: state.reconciliations
-      };
-    }
-
-    function applySnapshotPayload(data) {
-      if (!data || typeof data !== "object") {
-        throw new Error("Invalid snapshot format");
-      }
-      const def = buildDefaultState();
-      state = {
-        ...state,
-        period: data.period ? { ...def.period, ...data.period } : state.period,
-        users: Array.isArray(data.users) && data.users.length ? data.users : state.users,
-        permissionRequests: Array.isArray(data.permissionRequests) ? data.permissionRequests : state.permissionRequests,
-        employees: Array.isArray(data.employees) ? data.employees : state.employees,
-        payrollSignoffs: data.payrollSignoffs ? { ...def.payrollSignoffs, ...data.payrollSignoffs } : state.payrollSignoffs,
-        revenues: Array.isArray(data.revenues) ? data.revenues : state.revenues,
-        expenditures: Array.isArray(data.expenditures) ? data.expenditures : state.expenditures,
-        cashflowBudgets: data.cashflowBudgets && typeof data.cashflowBudgets === "object" ? data.cashflowBudgets : state.cashflowBudgets,
-        cashflowExpenses: Array.isArray(data.cashflowExpenses) ? data.cashflowExpenses : state.cashflowExpenses,
-        reconciliations: Array.isArray(data.reconciliations) ? data.reconciliations : state.reconciliations
-      };
-      saveState();
-    }
-
-    async function pushOnlineSnapshot() {
-      if (currentUser()?.role !== "team_leader") return;
-      const url = (state.onlineSync?.endpointUrl || "").trim();
+    async function pushCloudBackup() {
+      const url = (document.getElementById("cfg-sync-url")?.value || state.onlineSync.endpointUrl || "").trim();
+      const token = (document.getElementById("cfg-sync-token")?.value || state.onlineSync.authToken || "").trim();
       if (!url) {
-        showToast("Enter an endpoint URL first, or use Export JSON Backup.", "warn");
+        showToast("Enter endpoint URL first.", "warn");
         return;
       }
+      const target = token ? `${url}${url.includes("?") ? "&" : "?"}auth=${encodeURIComponent(token)}` : url;
       try {
-        const headers = { "Content-Type": "application/json" };
-        if (state.onlineSync.authToken) {
-          headers["Authorization"] = `Bearer ${state.onlineSync.authToken}`;
-        }
-        const res = await fetch(url, {
+        const res = await fetch(target, {
           method: "PUT",
-          headers,
-          body: JSON.stringify(buildSnapshotPayload())
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ backedUpAt: new Date().toISOString(), data: state })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        state.onlineSync.lastSyncAt = new Date().toLocaleString();
+        state.onlineSync.endpointUrl = url;
+        state.onlineSync.authToken = token;
+        state.onlineSync.lastSyncAt = new Date().toISOString().slice(0, 16).replace("T", " ");
         state.onlineSync.lastSyncStatus = "Synced (Push OK)";
         saveState();
         renderApp();
-        showToast("Data pushed to online endpoint.", "success");
+        showToast("Cloud backup pushed.", "success");
       } catch (err) {
-        console.error("Push error:", err);
-        state.onlineSync.lastSyncStatus = "Offline / Push Failed";
+        state.onlineSync.lastSyncStatus = `Push Failed (${err.message})`;
         saveState();
         renderApp();
-        showToast("Online push failed; local offline data is safe.", "warn");
+        showToast("Cloud push failed.", "error");
       }
     }
 
-    async function pullOnlineSnapshot() {
-      if (currentUser()?.role !== "team_leader") return;
-      const url = (state.onlineSync?.endpointUrl || "").trim();
+    async function pullCloudBackup() {
+      const url = (document.getElementById("cfg-sync-url")?.value || state.onlineSync.endpointUrl || "").trim();
+      const token = (document.getElementById("cfg-sync-token")?.value || state.onlineSync.authToken || "").trim();
       if (!url) {
-        showToast("Enter an endpoint URL first, or use Import JSON Backup.", "warn");
+        showToast("Enter endpoint URL first.", "warn");
         return;
       }
+      const target = token ? `${url}${url.includes("?") ? "&" : "?"}auth=${encodeURIComponent(token)}` : url;
       try {
-        const headers = {};
-        if (state.onlineSync.authToken) {
-          headers["Authorization"] = `Bearer ${state.onlineSync.authToken}`;
-        }
-        const res = await fetch(url, { method: "GET", headers });
+        const res = await fetch(target);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        applySnapshotPayload(data);
-        state.onlineSync.lastSyncAt = new Date().toLocaleString();
+        const payload = await res.json();
+        const incoming = payload && payload.data ? payload.data : payload;
+        if (!incoming || typeof incoming !== "object") throw new Error("Invalid data");
+        const keepEmail = state.currentUserEmail;
+        state = { ...buildDefaultState(), ...incoming, currentUserEmail: keepEmail };
+        state.onlineSync.endpointUrl = url;
+        state.onlineSync.authToken = token;
+        state.onlineSync.lastSyncAt = new Date().toISOString().slice(0, 16).replace("T", " ");
         state.onlineSync.lastSyncStatus = "Synced (Pull OK)";
         saveState();
         renderApp();
-        showToast("Latest online data pulled and saved offline.", "success");
+        showToast("Cloud backup pulled.", "success");
       } catch (err) {
-        console.error("Pull error:", err);
-        state.onlineSync.lastSyncStatus = "Offline / Pull Failed";
+        state.onlineSync.lastSyncStatus = `Pull Failed (${err.message})`;
         saveState();
         renderApp();
-        showToast("Could not reach online endpoint; continuing offline.", "warn");
+        showToast("Cloud pull failed.", "error");
       }
     }
 
-    function exportJsonSnapshot() {
-      try {
-        const blob = new Blob([JSON.stringify(buildSnapshotPayload(), null, 2)], { type: "application/json;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `awra_woreda_finance_backup_${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("JSON backup exported.", "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Failed to export JSON backup.", "error");
-      }
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `awra_woreda_mis_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded.", "success");
     }
 
-    function importJsonSnapshot(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      if (currentUser()?.role !== "team_leader") {
-        ev.target.value = "";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (evt) {
-        try {
-          const parsed = JSON.parse(String(evt.target.result || "{}"));
-          applySnapshotPayload(parsed);
-          renderApp();
-          showToast("JSON backup restored.", "success");
-        } catch (err) {
-          console.error(err);
-          showToast("Invalid JSON backup file.", "error");
-        }
-      };
-      reader.readAsText(file);
-      ev.target.value = "";
-    }
-
-    function resetLogo() {
-      state.customLogoDataUrl = null;
+    function resetRevenueToZero() {
+      if (!window.confirm("Reset all revenue entries to 0.00?")) return;
+      state.revenues = [];
       saveState();
       renderApp();
-      showToast("Official seal restored.", "success");
+      showToast("Revenue reset to 0.00 ብር.", "info");
     }
 
-    function savePeriodLabel(e) {
-      e.preventDefault();
-      state.period.label = document.getElementById("p-label-inp").value.trim();
+    function clearAllRecords() {
+      if (!window.confirm("Delete all employees, revenues, expenditures, cashflow expenses, and reconciliations?")) return;
+      state.employees = [];
+      state.revenues = [];
+      state.expenditures = [];
+      state.cashflowExpenses = [];
+      state.reconciliations = [];
       saveState();
       renderApp();
-      showToast("Period updated.", "success");
+      showToast("All records cleared.", "info");
     }
 
-    window.addEventListener("DOMContentLoaded", renderApp);
+    function factoryResetApp() {
+      if (!window.confirm("Factory reset entire application?")) return;
+      const fresh = buildDefaultState();
+      fresh.currentUserEmail = state.currentUserEmail;
+      state = fresh;
+      saveState();
+      renderApp();
+      showToast("Factory reset complete.", "info");
+    }
+
+    (function init() {
+      renderApp();
+    })();
   </script>
 </body>
 </html>
