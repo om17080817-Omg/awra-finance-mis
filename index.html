@@ -38,7 +38,6 @@
       position: relative;
     }
 
-    /* Subtle official watermark background */
     .watermark-layer {
       position: fixed;
       inset: 0;
@@ -323,10 +322,7 @@
   </style>
 </head>
 <body>
-  <!-- Watermark Background -->
   <div id="watermark-layer" class="watermark-layer" aria-hidden="true"></div>
-
-  <!-- Toast Messages -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
   <!-- Login View -->
@@ -347,7 +343,7 @@
           <div class="flex items-center justify-between gap-2 mb-4">
             <div>
               <h2 class="text-xl font-extrabold text-emerald-950">የሲስተም መግቢያ / System Login</h2>
-              <p class="text-xs text-slate-500">Sign in with your role credentials</p>
+              <p class="text-xs text-slate-500">Sign in with your credentials</p>
             </div>
             <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">
               🌐 <span id="lang-label">English</span>
@@ -370,28 +366,8 @@
           </form>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-slate-200">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-            Demo Accounts (Click to Fill):
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <button type="button" onclick="fillCredentials('teamleader@woreda.gov.et','leader123')" class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left">
-              <div class="font-extrabold text-emerald-950">Team Leader</div>
-              <div class="text-[11px] text-slate-600 truncate">teamleader@woreda.gov.et</div>
-              <div class="text-[10px] text-emerald-800 font-semibold">leader123</div>
-            </button>
-            <button type="button" onclick="fillCredentials('accountant@woreda.gov.et','account123')" class="p-2.5 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-left">
-              <div class="font-extrabold text-amber-900">Accountant</div>
-              <div class="text-[11px] text-slate-600 truncate">accountant@woreda.gov.et</div>
-              <div class="text-[10px] text-amber-800 font-semibold">account123</div>
-            </button>
-            <button type="button" onclick="fillCredentials('cashier@woreda.gov.et','cashier123')" class="p-2.5 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-left">
-              <div class="font-extrabold text-sky-900">Cashier</div>
-              <div class="text-[11px] text-slate-600 truncate">cashier@woreda.gov.et</div>
-              <div class="text-[10px] text-sky-800 font-semibold">cashier123</div>
-            </button>
-          </div>
-        </div>
+        <!-- Bottom Owner-Only Credential Display -->
+        <div id="owner-login-footer" class="mt-6 pt-4 border-t border-slate-200"></div>
       </div>
     </div>
   </section>
@@ -480,9 +456,6 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1. OFFICIAL SEAL, PAGE LOGOS & WATERMARK
-       ========================================================================= */
     const OFFICIAL_SEAL_SVG = `
       <svg viewBox="0 0 240 240" width="64" height="64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Awra Woreda Finance Office Seal">
         <defs>
@@ -534,9 +507,6 @@
       settings: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="12" r="3.5" fill="#fef3c7" stroke="#b45309"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
 
-    /* =========================================================================
-       2. 34 WOREDA OFFICES & 7 CASHFLOW CATEGORIES
-       ========================================================================= */
     const WOREDA_OFFICES = [
       { code: "BC-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office" },
       { code: "BC-02", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office" },
@@ -584,11 +554,8 @@
       { code: "CF-07", am: "ሌላ ካለ", en: "Other" }
     ];
 
-    const STORAGE_KEY = "awra_woreda_finance_mis_clean_v1";
+    const STORAGE_KEY = "awra_woreda_finance_mis_v2";
 
-    /* =========================================================================
-       3. STATE MANAGEMENT
-       ========================================================================= */
     function buildDefaultState() {
       const cfBudgets = {};
       WOREDA_OFFICES.forEach((off, idx) => {
@@ -619,56 +586,21 @@
           { id: "u-2", name: "Kebede Tadesse", role: "accountant", email: "accountant@woreda.gov.et", password: "account123" },
           { id: "u-3", name: "Hassen Mohammed", role: "cashier", email: "cashier@woreda.gov.et", password: "cashier123" }
         ],
-        permissionRequests: [
-          {
-            id: "REQ-01",
-            requester: "Kebede Tadesse (accountant)",
-            action: "Employee Registration",
-            reason: "New staff onboarding for current period",
-            status: "pending"
-          }
-        ],
-        employees: [
-          { id: "EMP-01", name: "Abebe Bikila", officeCode: "BC-03", basicSalary: 16500, extraDeduction: 400 },
-          { id: "EMP-02", name: "Tigist Haile", officeCode: "BC-13", basicSalary: 12800, extraDeduction: 0 },
-          { id: "EMP-03", name: "Dawit Mekonnen", officeCode: "BC-14", basicSalary: 15200, extraDeduction: 250 },
-          { id: "EMP-04", name: "Meron Solomon", officeCode: "BC-10", basicSalary: 9800, extraDeduction: 0 }
-        ],
+        permissionRequests: [],
+        employees: [],
         payrollSignoffs: {
-          preparedBy: { name: "Kebede Tadesse", done: true },
-          verifiedBy: { name: "Ibrahim Ahmed", done: false },
-          paidBy: { name: "Hassen Mohammed", done: false },
-          approvedBy: { name: "Fatuma Ali", done: false }
+          preparedBy: { name: "", done: false },
+          verifiedBy: { name: "", done: false },
+          paidBy: { name: "", done: false },
+          approvedBy: { name: "", done: false }
         },
-        revenues: [
-          { id: "REV-01", date: "2026-12-02", officeCode: "BC-03", source: "ከክልል መርጃ", custody: "ባንክ ላይ ያለ", amount: 4250000 },
-          { id: "REV-02", date: "2026-12-05", officeCode: "BC-04", source: "ገቢዎች", custody: "ባንክ ላይ ያለ", amount: 685000 },
-          { id: "REV-03", date: "2026-12-08", officeCode: "BC-04", source: "ገቢዎች", custody: "ካዝና ላይ ያለ", amount: 142500 }
-        ],
-        expenditures: [
-          { id: "EXP-01", date: "2026-12-04", officeCode: "BC-10", budgetCode: "BC-10", description: "Field Fuel Voucher", amount: 38500 },
-          { id: "EXP-02", date: "2026-12-07", officeCode: "BC-14", budgetCode: "BC-14", description: "Clinic Supply Voucher", amount: 54000 }
-        ],
+        revenues: [],
+        expenditures: [],
         cashflowBudgets: cfBudgets,
-        cashflowExpenses: [
-          { id: "CFE-01", date: "2026-12-03", officeCode: "BC-03", categoryCode: "CF-02", otherDetail: "", amount: 22000 },
-          { id: "CFE-02", date: "2026-12-06", officeCode: "BC-13", categoryCode: "CF-04", otherDetail: "", amount: 18500 },
-          { id: "CFE-03", date: "2026-12-09", officeCode: "BC-10", categoryCode: "CF-07", otherDetail: "Field Supplies", amount: 12400 }
-        ],
-        reconciliations: [
-          {
-            id: "REC-01",
-            date: "2026-12-10",
-            bankStatement: 4935000,
-            bookBank: 4935000,
-            physicalCash: 142500,
-            bookCash: 142500,
-            approved: true,
-            approvedBy: "Fatuma Ali"
-          }
-        ],
+        cashflowExpenses: [],
+        reconciliations: [],
         onlineSync: {
-          endpointUrl: "",
+          endpointUrl: "https://awra-finance-mis-dea54-default-rtdb.asia-southeast1.firebasedatabase.app/woreda_mis.json",
           authToken: "",
           lastSyncAt: "",
           lastSyncStatus: "Offline Ready"
@@ -708,16 +640,13 @@
       }
     }
 
-    /* =========================================================================
-       4. NAVIGATION, HELPERS & FORMATTING
-       ========================================================================= */
     const NAV_LIST = [
       { id: "dashboard", am: "ዳሽቦርድ", en: "Dashboard", roles: ["team_leader", "accountant", "cashier"] },
-      { id: "offices", am: "34 ጽ/ቤቶች", en: "34 Offices", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "offices", am: "34 ጽ/ቤቶች (ኮድ)", en: "34 Offices (Codes)", roles: ["team_leader", "accountant", "cashier"] },
       { id: "employees", am: "ሰራተኞች ምዝገባ", en: "Employees", roles: ["team_leader", "accountant"] },
       { id: "payroll", am: "ደመወዝ / Payroll", en: "Payroll", roles: ["team_leader", "accountant"] },
       { id: "reconciliation", am: "ማስታረቅና ማጽደቅ", en: "Reconciliation & Approve", roles: ["team_leader", "accountant"] },
-      { id: "revenue", am: "ገቢ", en: "Revenue", roles: ["team_leader", "accountant"] },
+      { id: "revenue", am: "ገቢ", en: "Revenue", roles: ["team_leader", "accountant", "cashier"] },
       { id: "expenditure", am: "ወጪ", en: "Expenditure", roles: ["team_leader", "accountant", "cashier"] },
       { id: "cashflow", am: "Cashflow (በየጽ/ቤት)", en: "Cashflow", roles: ["team_leader", "accountant", "cashier"] },
       { id: "reports", am: "ሪፖርት", en: "Reports", roles: ["team_leader", "accountant", "cashier"] },
@@ -727,6 +656,10 @@
 
     function currentUser() {
       return state.users.find(u => u.email === state.currentUserEmail) || null;
+    }
+
+    function ownerUser() {
+      return state.users.find(u => u.role === "team_leader") || state.users[0];
     }
 
     function officeByCode(code) {
@@ -789,9 +722,6 @@
       showToast(`Exported ${filename}`, "success");
     }
 
-    /* =========================================================================
-       5. BRANDING & LANGUAGE
-       ========================================================================= */
     function renderSeal(px = 64) {
       if (state.customLogoDataUrl) {
         return `<img src="${state.customLogoDataUrl}" alt="Logo" style="width:${px}px;height:${px}px;object-fit:contain;border-radius:9999px;border:2px solid #d97706;background:#ffffff;padding:2px;" onerror="this.style.display='none'" />`;
@@ -803,6 +733,21 @@
       document.getElementById("login-seal").innerHTML = renderSeal(108);
       document.getElementById("sidebar-seal").innerHTML = renderSeal(48);
       document.getElementById("print-seal").innerHTML = renderSeal(62);
+
+      const owner = ownerUser();
+      document.getElementById("owner-login-footer").innerHTML = `
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Owner Account / የባለቤት መረጃ:
+        </div>
+        <button type="button" onclick="fillCredentials('${owner.email}','${owner.password}')" class="w-full p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-emerald-950">Owner (Team Leader) — ${owner.name}</div>
+            <div class="text-[11px] text-slate-700">Email: <span class="font-mono font-bold">${owner.email}</span></div>
+            <div class="text-[11px] text-emerald-800 font-semibold">Password: <span class="font-mono">${owner.password}</span></div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[11px] font-bold shrink-0">Fill Owner</span>
+        </button>
+      `;
 
       const wm = document.getElementById("watermark-layer");
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'>
@@ -817,7 +762,10 @@
       state.lang = state.lang === "am" ? "en" : "am";
       saveState();
       if (currentUser()) renderApp();
-      else document.getElementById("lang-label").textContent = state.lang === "am" ? "English" : "አማርኛ";
+      else {
+        applyVisuals();
+        document.getElementById("lang-label").textContent = state.lang === "am" ? "English" : "አማርኛ";
+      }
     }
 
     function fillCredentials(email, pass) {
@@ -848,6 +796,7 @@
     function logout() {
       state.currentUserEmail = null;
       saveState();
+      applyVisuals();
       document.getElementById("app-view").classList.add("hidden");
       document.getElementById("login-view").classList.remove("hidden");
     }
@@ -873,13 +822,6 @@
       renderApp();
     }
 
-    /* =========================================================================
-       6. PAYROLL TAX & PENSION ENGINE
-       - Progressive tax above 14,000: 35% * Basic - 2,050
-       - 11% employer pension added to Gross only; never deducted from Net Pay
-       - Deductions (Tax + 7% Pension + 1% Afar + 1% HIV + 1% Sport + Extra)
-         subtracted from Basic Salary only
-       ========================================================================= */
     function calcTax(basic) {
       const b = Math.max(0, Number(basic) || 0);
       if (b <= 600) return 0;
@@ -895,7 +837,7 @@
     function calcPayrollRow(emp) {
       const basic = Math.max(0, Number(emp.basicSalary) || 0);
       const extra = Math.max(0, Number(emp.extraDeduction) || 0);
-      const pension11 = basic * 0.11; // Employer share: Gross only, never Net Pay
+      const pension11 = basic * 0.11;
       const gross = basic + pension11;
       const tax = Math.max(0, calcTax(basic));
       const pension7 = basic * 0.07;
@@ -907,9 +849,6 @@
       return { basic, pension11, gross, tax, pension7, afar1, hiv1, sport1, extra, deductions, netPay };
     }
 
-    /* =========================================================================
-       7. FINANCIAL & CASHFLOW AGGREGATORS
-       ========================================================================= */
     function getTotals() {
       const totalRevenue = state.revenues.reduce((s, r) => s + (Number(r.amount) || 0), 0);
       const regionalGrant = state.revenues.filter(r => r.source === "ከክልል መርጃ").reduce((s, r) => s + (Number(r.amount) || 0), 0);
@@ -1002,9 +941,6 @@
       return true;
     }
 
-    /* =========================================================================
-       8. MAIN RENDERER & VIEWS
-       ========================================================================= */
     function renderApp() {
       applyVisuals();
       document.getElementById("lang-label").textContent = state.lang === "am" ? "English" : "አማርኛ";
@@ -1050,7 +986,7 @@
       document.getElementById("print-meta").textContent = `${state.period.label} | ${u.name} (${u.role})`;
 
       const ws = document.getElementById("workspace");
-      if (u.role === "cashier") {
+      if (u.role === "cashier" && ["dashboard", "expenditure", "revenue", "reports"].includes(state.activeTab)) {
         renderCashierView(ws, u);
         return;
       }
@@ -1073,6 +1009,7 @@
 
     function renderCashierView(ws, u) {
       const cf = getCashflowRows("ALL");
+      const tot = getTotals();
       const summary = {};
       WOREDA_OFFICES.forEach(o => {
         summary[o.code] = {
@@ -1099,16 +1036,11 @@
       const sumCfSp = list.reduce((s, x) => s + x.cfSpent, 0);
       const sumExp = list.reduce((s, x) => s + x.expAmt, 0);
 
-      if (state.activeTab === "cashflow") {
-        renderCashflow(ws);
-        return;
-      }
-
       ws.innerHTML = `
         <div class="space-y-5">
           <div class="card p-4 bg-amber-50/70 border-amber-300 flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs font-semibold text-amber-950">
-              <strong>${u.name} (Cashier):</strong> Revenue, salary/payroll lists, and bank balances are hidden. Summary displays Office Name, Budget Code, and Birr amounts.
+              <strong>${u.name} (Cashier):</strong> ገቢ ምዝገባ እና ወጪ/ብር ማውጫ መመዝገቢያ ክፍት ነው። ጠቅላላ ገቢ: <strong>${fmtBirr(tot.totalRevenue)}</strong>
             </div>
             <div class="flex gap-2 no-print">
               <button type="button" onclick="exportCashierCsv()" class="btn-primary text-xs">📊 Excel / CSV Summary</button>
@@ -1116,27 +1048,48 @@
             </div>
           </div>
 
-          ${state.activeTab === "expenditure" ? `
-            <div class="card p-5 space-y-4">
-              <h2 class="text-base font-extrabold text-emerald-950">Cashier Expenditure Entry / ወጪ ምዝገባ</h2>
-              <form onsubmit="addCashierExp(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
-                <select id="c-exp-off" class="field-select">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
+            <!-- Cashier Revenue Entry (ገቢ ምዝገባ) -->
+            <div class="card p-5 space-y-3 border-l-4 border-emerald-700">
+              <h2 class="text-base font-extrabold text-emerald-950">የገቢ ምዝገባ / Cashier Revenue Entry</h2>
+              <form onsubmit="addCashierRevenue(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
+                <select id="c-rev-off" class="field-select text-xs">
                   ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
                 </select>
-                <input id="c-exp-code" type="text" required class="field-input" placeholder="Budget Code / የበጀት ኮድ" />
-                <input id="c-exp-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
-                <button type="submit" class="btn-primary">➕ Save</button>
+                <select id="c-rev-src" class="field-select text-xs">
+                  <option value="ገቢዎች">ገቢዎች / Revenues</option>
+                  <option value="ከክልል መርጃ">ከክልል መርጃ / Regional Grant</option>
+                </select>
+                <select id="c-rev-cus" class="field-select text-xs">
+                  <option value="ካዝና ላይ ያለ">ካዝና ላይ ያለ / Cash</option>
+                  <option value="ባንክ ላይ ያለ">ባንክ ላይ ያለ / Bank</option>
+                </select>
+                <input id="c-rev-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="የገቢ መጠን (Birr)" />
+                <button type="submit" class="btn-primary text-xs sm:col-span-2">➕ ገቢ መዝግብ / Save Revenue</button>
               </form>
             </div>
-          ` : ""}
+
+            <!-- Cashier Expenditure / Withdrawal Entry (ወጪ / ብር ማውጫ ምዝገባ) -->
+            <div class="card p-5 space-y-3 border-l-4 border-amber-600">
+              <h2 class="text-base font-extrabold text-amber-950">የወጪ / ብር ማውጫ ምዝገባ / Cashier Expenditure</h2>
+              <form onsubmit="addCashierExp(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                <select id="c-exp-off" class="field-select text-xs">
+                  ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+                </select>
+                <input id="c-exp-code" type="text" required class="field-input text-xs" placeholder="Budget Code / የበጀት ኮድ" />
+                <input id="c-exp-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="Amount (Birr)" />
+                <button type="submit" class="btn-gold text-xs">➕ ወጪ መዝግብ / Save</button>
+              </form>
+            </div>
+          </div>
 
           <div class="card p-5 overflow-x-auto">
-            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Office Summary / የጽ/ቤቶች የበጀት ኮድና የብር ማጠቃለያ</h3>
+            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Office Summary / የጽ/ቤቶች ኮድና የብር ማጠቃለያ</h3>
             <table class="data-table">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Budget Code / የበጀት ኮድ</th>
+                  <th>Office Code / ኮድ</th>
                   <th>Office Name / ጽ/ቤት ስም</th>
                   <th class="text-right">Cashflow Budget</th>
                   <th class="text-right">Cashflow Spent</th>
@@ -1165,6 +1118,27 @@
           </div>
         </div>
       `;
+    }
+
+    function addCashierRevenue(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const off = document.getElementById("c-rev-off").value;
+      const src = document.getElementById("c-rev-src").value;
+      const cus = document.getElementById("c-rev-cus").value;
+      const amt = Number(document.getElementById("c-rev-amt").value) || 0;
+      if (amt <= 0) return;
+      state.revenues.unshift({
+        id: "REV-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        officeCode: off,
+        source: src,
+        custody: cus,
+        amount: amt
+      });
+      saveState();
+      renderApp();
+      showToast("ገቢ ተመዝግቧል / Revenue recorded.", "success");
     }
 
     function addCashierExp(e) {
@@ -1204,7 +1178,7 @@
       });
       exportCsv(
         "awra_woreda_cashier_summary.csv",
-        ["#", "Budget Code", "Office Name", "Cashflow Budget", "Cashflow Spent", "Expenditure"],
+        ["#", "Office Code", "Office Name", "Cashflow Budget", "Cashflow Spent", "Expenditure"],
         Object.values(map).map((x, i) => [i + 1, x.code, x.name, x.bud.toFixed(2), x.sp.toFixed(2), x.exp.toFixed(2)])
       );
     }
@@ -1255,19 +1229,19 @@
       ws.innerHTML = `
         <div class="card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold text-emerald-950">34 የወረዳ ጽ/ቤቶች / 34 Woreda Offices</h2>
-            <input type="text" oninput="filterOffices(this.value)" class="field-input max-w-xs" placeholder="Search / ፈልግ..." />
+            <h2 class="text-base font-extrabold text-emerald-950">34 የወረዳ ጽ/ቤቶች ኮድ ዝርዝር / 34 Woreda Office Codes</h2>
+            <input type="text" oninput="filterOffices(this.value)" class="field-input max-w-xs" placeholder="Search code or office / ፈልግ..." />
           </div>
           <div class="overflow-x-auto">
             <table class="data-table" id="tbl-offices">
               <thead>
-                <tr><th>#</th><th>Code</th><th>አማርኛ</th><th>English</th></tr>
+                <tr><th>#</th><th>Code / ኮድ</th><th>አማርኛ</th><th>English</th></tr>
               </thead>
               <tbody>
                 ${WOREDA_OFFICES.map((o, i) => `
                   <tr class="off-row">
                     <td>${i + 1}</td>
-                    <td class="font-mono font-bold">${o.code}</td>
+                    <td class="font-mono font-bold text-emerald-900">${o.code}</td>
                     <td class="font-semibold">${o.am}</td>
                     <td>${o.en}</td>
                   </tr>
@@ -1319,7 +1293,7 @@
                 <tr><th>ID</th><th>Name</th><th>Office</th><th class="text-right">Basic Salary</th><th class="text-right">Extra Deduction</th><th class="no-print">Action</th></tr>
               </thead>
               <tbody>
-                ${state.employees.map(emp => `
+                ${state.employees.length ? state.employees.map(emp => `
                   <tr>
                     <td class="font-mono font-bold">${emp.id}</td>
                     <td class="font-bold">${emp.name}</td>
@@ -1330,7 +1304,7 @@
                       <button type="button" onclick="delEmp('${emp.id}')" class="btn-danger px-2.5 py-1 text-xs">Delete</button>
                     </td>
                   </tr>
-                `).join("")}
+                `).join("") : `<tr><td colspan="6" class="text-center text-slate-500">No employees recorded yet.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1409,9 +1383,6 @@
       ev.target.value = "";
     }
 
-    /* =========================================================================
-       9. PAYROLL WITH 4 STANDALONE SIGN-OFFS (ያዘጋጀው, ያረጋገጠው, የከፈለው, ያፀደቀው)
-       ========================================================================= */
     function renderPayroll(ws) {
       const t = getTotals().payroll;
       const s = state.payrollSignoffs;
@@ -1425,7 +1396,6 @@
 
       ws.innerHTML = `
         <div class="space-y-5">
-          <!-- 4 Clean Sign-Off Options -->
           <div class="card p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
@@ -1454,7 +1424,6 @@
             </div>
           </div>
 
-          <!-- Payroll Table with Employee Signature Column -->
           <div class="card p-4 overflow-x-auto">
             <table class="data-table">
               <thead>
@@ -1518,7 +1487,6 @@
             </table>
           </div>
 
-          <!-- 4 Sign-Off Signature Lines -->
           <div class="card p-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               ${signOffOptions.map(opt => {
@@ -1551,9 +1519,6 @@
       renderApp();
     }
 
-    /* =========================================================================
-       10. RECONCILIATION, REVENUE, EXPENDITURE, CASHFLOW, REPORTS, PERIOD, SETTINGS
-       ========================================================================= */
     function renderReconciliation(ws, u) {
       const t = getTotals();
       ws.innerHTML = `
@@ -1573,7 +1538,7 @@
                 <tr><th>ID</th><th>Date</th><th class="text-right">Bank Statement</th><th class="text-right">Book Bank</th><th class="text-right">Physical Cash</th><th class="text-right">Book Cash</th><th>Status</th><th class="no-print">Approve</th></tr>
               </thead>
               <tbody>
-                ${state.reconciliations.map(r => `
+                ${state.reconciliations.length ? state.reconciliations.map(r => `
                   <tr>
                     <td class="font-mono font-bold">${r.id}</td>
                     <td>${r.date}</td>
@@ -1586,7 +1551,7 @@
                       ${u.role === "team_leader" && !r.approved ? `<button type="button" onclick="approveRec('${r.id}')" class="btn-gold px-2.5 py-1 text-xs">Approve</button>` : "—"}
                     </td>
                   </tr>
-                `).join("")}
+                `).join("") : `<tr><td colspan="8" class="text-center text-slate-500">No reconciliation entries yet.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1638,7 +1603,7 @@
           </div>
 
           <div class="card p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-emerald-950">ገቢ / Revenue</h2>
+            <h2 class="text-base font-extrabold text-emerald-950">ገቢ / Revenue (መነሻ: ${fmtBirr(0)})</h2>
             <form onsubmit="addRev(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
               <select id="r-src" class="field-select">
                 <option value="ከክልል መርጃ">ከክልል መርጃ</option>
@@ -1658,10 +1623,10 @@
             <div class="overflow-x-auto">
               <table class="data-table">
                 <thead>
-                  <tr><th>#</th><th>Date</th><th>Source</th><th>Custody</th><th>Office</th><th class="text-right">Amount</th></tr>
+                  <tr><th>#</th><th>Date</th><th>Source</th><th>Custody</th><th>Office Code &amp; Name</th><th class="text-right">Amount</th></tr>
                 </thead>
                 <tbody>
-                  ${state.revenues.map((r, i) => `
+                  ${state.revenues.length ? state.revenues.map((r, i) => `
                     <tr>
                       <td>${i + 1}</td>
                       <td>${r.date}</td>
@@ -1670,7 +1635,7 @@
                       <td>${officeText(r.officeCode)}</td>
                       <td class="text-right font-bold">${fmtBirr(r.amount)}</td>
                     </tr>
-                  `).join("")}
+                  `).join("") : `<tr><td colspan="6" class="text-center text-slate-500">ገቢ 0.00 ብር (No revenue entries yet)</td></tr>`}
                   <tr class="total-row">
                     <td colspan="5" class="text-right">ድምር / Total</td>
                     <td class="text-right">${fmtBirr(t.totalRevenue)}</td>
@@ -1716,10 +1681,10 @@
           <div class="overflow-x-auto">
             <table class="data-table">
               <thead>
-                <tr><th>#</th><th>Date</th><th>Office</th><th>Description</th><th class="text-right">Amount</th></tr>
+                <tr><th>#</th><th>Date</th><th>Office Code &amp; Name</th><th>Description</th><th class="text-right">Amount</th></tr>
               </thead>
               <tbody>
-                ${state.expenditures.map((x, i) => `
+                ${state.expenditures.length ? state.expenditures.map((x, i) => `
                   <tr>
                     <td>${i + 1}</td>
                     <td>${x.date}</td>
@@ -1727,7 +1692,7 @@
                     <td>${x.description}</td>
                     <td class="text-right font-bold">${fmtBirr(x.amount)}</td>
                   </tr>
-                `).join("")}
+                `).join("") : `<tr><td colspan="5" class="text-center text-slate-500">No expenditure recorded yet.</td></tr>`}
                 <tr class="total-row">
                   <td colspan="4" class="text-right">ድምር / Total</td>
                   <td class="text-right">${fmtBirr(t.expTotal)}</td>
@@ -1946,7 +1911,7 @@
             <table class="data-table">
               <thead><tr><th>ID</th><th>Requester</th><th>Reason</th><th>Status</th><th class="no-print">Action</th></tr></thead>
               <tbody>
-                ${state.permissionRequests.map(req => `
+                ${state.permissionRequests.length ? state.permissionRequests.map(req => `
                   <tr>
                     <td class="font-mono font-bold">${req.id}</td>
                     <td>${req.requester}</td>
@@ -1959,7 +1924,7 @@
                       ` : "—"}
                     </td>
                   </tr>
-                `).join("")}
+                `).join("") : `<tr><td colspan="5" class="text-center text-slate-500">No permission requests.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -2013,6 +1978,10 @@
       }
     }
 
+    /* =========================================================================
+       COMPLETE SETTINGS (Owner Only: Dashboard Links, Reset, Delete,
+       Email & Password Change, Office Codes, Sync & Backup)
+       ========================================================================= */
     function renderSettings(ws, u) {
       if (u.role !== "team_leader") {
         renderDashboard(ws, u);
@@ -2021,11 +1990,23 @@
       const sync = state.onlineSync || { endpointUrl: "", authToken: "", lastSyncAt: "", lastSyncStatus: "Offline Ready" };
       ws.innerHTML = `
         <div class="space-y-5">
+          <!-- 1. Quick Options Starting From Dashboard & System Controls -->
           <div class="card p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-emerald-950">ቅንብር / Settings</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ቅንብር / Complete Settings</h2>
+            <div class="text-xs font-bold text-slate-600">ከዳሽቦርድ ጀምሮ ያሉ አማራጮች / Quick Options from Dashboard:</div>
+            <div class="flex flex-wrap gap-2 no-print">
+              ${NAV_LIST.map(n => `
+                <button type="button" onclick="goTab('${n.id}')" class="btn-secondary text-xs">
+                  ${state.lang === "am" ? n.am : n.en}
+                </button>
+              `).join("")}
+              <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">🌐 Language (${state.lang.toUpperCase()})</button>
+              <button type="button" onclick="window.print()" class="btn-gold text-xs">🖨️ Print</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
               <div class="p-4 rounded-xl border border-slate-200 space-y-3">
-                <div class="text-xs font-extrabold">Office Logo</div>
+                <div class="text-xs font-extrabold text-emerald-950">Office Logo / ዓርማ</div>
                 <div class="flex items-center gap-3">
                   ${renderSeal(64)}
                   <div class="space-y-1.5">
@@ -2037,20 +2018,76 @@
                   </div>
                 </div>
               </div>
+
               <form onsubmit="savePeriodLabel(event)" class="p-4 rounded-xl border border-slate-200 space-y-2.5">
-                <div class="text-xs font-extrabold">Period Label</div>
+                <div class="text-xs font-extrabold text-emerald-950">Period Label / የጊዜ ስያሜ</div>
                 <input id="p-label-inp" type="text" value="${state.period.label}" class="field-input text-xs" required />
                 <button type="submit" class="btn-primary text-xs">Save Period</button>
               </form>
             </div>
           </div>
 
+          <!-- 2. Email & Password Change (Owner Only) -->
+          <div class="card p-5 space-y-4 border-l-4 border-emerald-700">
+            <h3 class="text-base font-extrabold text-emerald-950">Email &amp; Password Change (Owner Only) / የኢሜይልና የይለፍ ቃል ለውጥ</h3>
+            <form onsubmit="updateAccountCredentials(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
+              <select id="cred-user-sel" onchange="syncCredentialInputs()" class="field-select text-xs font-bold">
+                ${state.users.map(usr => `<option value="${usr.id}">${usr.name} (${usr.role})</option>`).join("")}
+              </select>
+              <input id="cred-email-inp" type="email" required class="field-input text-xs" placeholder="New Email" />
+              <input id="cred-pass-inp" type="text" required class="field-input text-xs" placeholder="New Password" />
+              <button type="submit" class="btn-primary text-xs">🔑 Update Email &amp; Password</button>
+            </form>
+            <div class="overflow-x-auto">
+              <table class="data-table">
+                <thead><tr><th>Role</th><th>Name</th><th>Email</th><th>Password</th></tr></thead>
+                <tbody>
+                  ${state.users.map(usr => `
+                    <tr>
+                      <td class="font-bold uppercase text-xs">${usr.role}</td>
+                      <td>${usr.name}</td>
+                      <td class="font-mono">${usr.email}</td>
+                      <td class="font-mono">${usr.password}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Delete & Reset Options -->
+          <div class="card p-5 space-y-4 border-l-4 border-red-600">
+            <h3 class="text-base font-extrabold text-red-800">Delete &amp; Reset Options / መሰረዣና ዳግም ማስጀመሪያ</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="deleteRecords('revenues')" class="btn-danger text-xs">🗑 Delete All Revenue (ገቢ አጥፋ)</button>
+              <button type="button" onclick="deleteRecords('expenditures')" class="btn-danger text-xs">🗑 Delete All Expenditure (ወጪ አጥፋ)</button>
+              <button type="button" onclick="deleteRecords('employees')" class="btn-danger text-xs">🗑 Delete All Employees</button>
+              <button type="button" onclick="deleteRecords('reconciliations')" class="btn-danger text-xs">🗑 Delete Reconciliations</button>
+              <button type="button" onclick="resetZeroAllData()" class="btn-gold text-xs">♻ Reset Financial Entries to Zero (0)</button>
+              <button type="button" onclick="factoryResetSystem()" class="btn-danger text-xs">⚠ Factory Reset All</button>
+            </div>
+          </div>
+
+          <!-- 4. Office Codes Reference -->
+          <div class="card p-5 space-y-3">
+            <h3 class="text-base font-extrabold text-emerald-950">የጽ/ቤቶች ኮድ ዝርዝር / Office Codes (${WOREDA_OFFICES.length} Offices)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto text-xs">
+              ${WOREDA_OFFICES.map(o => `
+                <div class="p-2 rounded-lg border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+                  <span class="truncate">${state.lang === "am" ? o.am : o.en}</span>
+                  <span class="font-mono font-bold text-emerald-900 shrink-0">${o.code}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- 5. Online Sync & Cloud Backup -->
           <div class="card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-base font-extrabold text-emerald-950">Online Sync &amp; Cloud Backup / የኦንላይን ማመሳሰያና መጠባበቂያ</h3>
                 <p class="text-xs text-slate-500">
-                  Works seamlessly offline. Configure an optional REST or Firebase Realtime Database JSON endpoint to push/pull shared snapshots, or export/import JSON backups.
+                  Works offline and syncs with Firebase Realtime Database / REST JSON endpoint or local JSON backup.
                 </p>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
@@ -2060,8 +2097,8 @@
 
             <form onsubmit="saveSyncConfig(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
               <div class="md:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Firebase / REST Endpoint URL (optional)</label>
-                <input id="sync-url-inp" type="url" value="${sync.endpointUrl || ""}" class="field-input text-xs" placeholder="https://your-project.firebaseio.com/awra-finance.json" />
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Firebase / REST Endpoint URL</label>
+                <input id="sync-url-inp" type="url" value="${sync.endpointUrl || ""}" class="field-input text-xs" placeholder="https://your-project.firebaseio.com/woreda_mis.json" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Bearer Token / Auth Secret (optional)</label>
@@ -2081,6 +2118,81 @@
           </div>
         </div>
       `;
+      syncCredentialInputs();
+    }
+
+    function syncCredentialInputs() {
+      const sel = document.getElementById("cred-user-sel");
+      const u = state.users.find(x => x.id === sel?.value) || state.users[0];
+      if (!u) return;
+      const eInp = document.getElementById("cred-email-inp");
+      const pInp = document.getElementById("cred-pass-inp");
+      if (eInp) eInp.value = u.email;
+      if (pInp) pInp.value = u.password;
+    }
+
+    function updateAccountCredentials(e) {
+      e.preventDefault();
+      if (currentUser()?.role !== "team_leader") return;
+      const id = document.getElementById("cred-user-sel").value;
+      const newEmail = document.getElementById("cred-email-inp").value.trim().toLowerCase();
+      const newPass = document.getElementById("cred-pass-inp").value;
+      const target = state.users.find(x => x.id === id);
+      if (!target || !newEmail || !newPass) return;
+      const wasCurrent = state.currentUserEmail === target.email;
+      target.email = newEmail;
+      target.password = newPass;
+      if (wasCurrent) state.currentUserEmail = newEmail;
+      saveState();
+      renderApp();
+      showToast("Email and password updated.", "success");
+    }
+
+    function deleteRecords(key) {
+      if (currentUser()?.role !== "team_leader") return;
+      if (!confirm(`Delete all ${key}?`)) return;
+      state[key] = [];
+      saveState();
+      renderApp();
+      showToast(`${key} cleared.`, "info");
+    }
+
+    function resetZeroAllData() {
+      if (currentUser()?.role !== "team_leader") return;
+      if (!confirm("Reset revenue, expenditure, cashflow expenses, employees, and reconciliations to zero/empty?")) return;
+      state.revenues = [];
+      state.expenditures = [];
+      state.cashflowExpenses = [];
+      state.employees = [];
+      state.reconciliations = [];
+      saveState();
+      renderApp();
+      showToast("All entries reset to zero.", "info");
+    }
+
+    function factoryResetSystem() {
+      if (currentUser()?.role !== "team_leader") return;
+      if (!confirm("Factory reset entire application state?")) return;
+      const fresh = buildDefaultState();
+      fresh.currentUserEmail = state.currentUserEmail;
+      state = fresh;
+      saveState();
+      renderApp();
+      showToast("System reset to defaults.", "info");
+    }
+
+    function uploadLogo(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        state.customLogoDataUrl = String(evt.target.result || "");
+        saveState();
+        renderApp();
+        showToast("Logo updated.", "success");
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = "";
     }
 
     function saveSyncConfig(e) {
