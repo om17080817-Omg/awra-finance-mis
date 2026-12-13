@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awra Woreda Finance & Payroll MIS | አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-950: #052e22;
+      --primary-900: #064e3b;
+      --primary-800: #065f46;
+      --primary-700: #047857;
+      --primary-600: #059669;
+      --accent-600: #b45309;
+      --accent-500: #d97706;
+      --accent-100: #fef3c7;
+      --bg-app: #f4f7f5;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-line: #dce5e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Ethiopic', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle official watermark background */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+      background-repeat: repeat;
+      background-size: 300px 300px;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 272px;
+      min-width: 272px;
+      background: linear-gradient(180deg, var(--primary-950) 0%, var(--primary-900) 65%, var(--primary-800) 100%);
+      color: #f8fafc;
+      border-right: 3px solid var(--accent-500);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s ease;
+      z-index: 40;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-align: left;
+      transition: background 0.16s ease, color 0.16s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: rgba(217, 119, 6, 0.25);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgba(6, 78, 59, 0.05);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-800), var(--primary-600));
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.16s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-600), var(--accent-500));
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.16s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary-700);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+
+    .data-table th {
+      background: #ecfdf5;
+      color: var(--primary-950);
+      font-weight: 700;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #fafcfb;
+    }
+
+    .data-table tr.total-row td {
+      background: #fef3c7 !important;
+      font-weight: 800;
+      color: #451a03;
+      border-top: 2px solid var(--accent-600);
+      border-bottom: 2px solid var(--accent-600);
+    }
+
+    .sig-line {
+      border-bottom: 1.5px dashed #334155;
+      min-width: 105px;
+      height: 20px;
+      display: inline-block;
+    }
+
+    .print-banner {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .watermark-layer,
+      .sidebar,
+      .sidebar-backdrop,
+      .topbar,
+      .no-print {
+        display: none !important;
+      }
+      .shell,
+      .main-area,
+      main {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        break-inside: avoid;
+      }
+      .print-banner {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #064e3b;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Watermark Background -->
+  <div id="watermark-layer" class="watermark-layer" aria-hidden="true"></div>
+
+  <!-- Toast Messages -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Login View -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-4 relative z-10">
+    <div class="card w-full max-w-4xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white p-6 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r-4 border-amber-500">
+        <div id="login-seal" class="mb-3"></div>
+        <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Awra Da/Ma/Ma/Da/Ku/Buxa</div>
+        <h1 class="text-lg font-extrabold mt-1">አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት</h1>
+        <p class="text-xs text-emerald-100 mt-1 font-semibold">Awra Woreda Finance Office</p>
+        <div class="mt-4 px-3 py-1 rounded-full bg-emerald-950/70 border border-amber-400/40 text-[11px] text-amber-200">
+          Offline Finance & Payroll MIS
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-emerald-950">የሲስተም መግቢያ / System Login</h2>
+              <p class="text-xs text-slate-500">Sign in with your role credentials</p>
+            </div>
+            <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">
+              🌐 <span id="lang-label">English</span>
+            </button>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ኢሜይል / Email</label>
+              <input id="login-email" type="email" required class="field-input" placeholder="name@woreda.gov.et" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">የይለፍ ቃል / Password</label>
+              <input id="login-password" type="password" required class="field-input" placeholder="••••••••" />
+            </div>
+            <div id="login-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5"></div>
+            <button type="submit" class="btn-primary w-full py-2.5 text-sm">
+              🔐 ግባ / Sign In
+            </button>
+          </form>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+            Demo Accounts (Click to Fill):
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <button type="button" onclick="fillCredentials('teamleader@woreda.gov.et','leader123')" class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-left">
+              <div class="font-extrabold text-emerald-950">Team Leader</div>
+              <div class="text-[11px] text-slate-600 truncate">teamleader@woreda.gov.et</div>
+              <div class="text-[10px] text-emerald-800 font-semibold">leader123</div>
+            </button>
+            <button type="button" onclick="fillCredentials('accountant@woreda.gov.et','account123')" class="p-2.5 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-left">
+              <div class="font-extrabold text-amber-900">Accountant</div>
+              <div class="text-[11px] text-slate-600 truncate">accountant@woreda.gov.et</div>
+              <div class="text-[10px] text-amber-800 font-semibold">account123</div>
+            </button>
+            <button type="button" onclick="fillCredentials('cashier@woreda.gov.et','cashier123')" class="p-2.5 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-left">
+              <div class="font-extrabold text-sky-900">Cashier</div>
+              <div class="text-[11px] text-slate-600 truncate">cashier@woreda.gov.et</div>
+              <div class="text-[10px] text-sky-800 font-semibold">cashier123</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="app-view" class="shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar no-print">
+      <div class="p-4 border-b border-emerald-800/80 flex items-center gap-3">
+        <div id="sidebar-seal" class="shrink-0"></div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 truncate">Awra Da/Ma/Ma/Da/Ku/Buxa</div>
+          <div class="text-xs font-extrabold text-white leading-tight truncate">አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት</div>
+          <div class="text-[10px] text-emerald-200 truncate">Awra Woreda Finance Office</div>
+        </div>
+      </div>
+
+      <div class="px-3 py-2.5 bg-emerald-950/60 border-b border-emerald-800/70 space-y-1.5 text-[11px]">
+        <div class="flex items-center justify-between">
+          <span class="text-emerald-200">Period / ጊዜ:</span>
+          <span id="sb-period-badge" class="px-2 py-0.5 rounded-full font-bold bg-emerald-700 text-white">OPEN</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-emerald-200">Registration:</span>
+          <span id="sb-reg-badge" class="px-2 py-0.5 rounded-full font-bold bg-amber-600 text-white">OPEN</span>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+
+      <div class="p-3 border-t border-emerald-800/80 bg-emerald-950/70">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="sb-user-name" class="text-xs font-bold text-white truncate"></div>
+            <div id="sb-user-role" class="text-[10px] font-semibold text-amber-300 uppercase"></div>
+          </div>
+          <button type="button" onclick="logout()" class="btn-danger px-2.5 py-1.5 text-xs shrink-0">
+            ⏏ ውጣ
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden btn-secondary p-2" aria-label="Menu">☰</button>
+          <div id="tb-page-icon" class="shrink-0"></div>
+          <div class="min-w-0">
+            <h1 id="tb-page-title" class="text-base sm:text-lg font-extrabold text-emerald-950 truncate"></h1>
+            <p class="text-[11px] text-slate-500 truncate">
+              Awra Da/Ma/Ma/Da/Ku/Buxa • አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት • Awra Woreda Finance Office
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="tb-period-label" class="hidden sm:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-900"></div>
+          <button type="button" onclick="toggleLang()" class="btn-secondary text-xs">
+            🌐 <span id="tb-lang-text">EN / አማ</span>
+          </button>
+          <button type="button" onclick="window.print()" class="btn-gold text-xs">
+            🖨️ Print (A4 Landscape)
+          </button>
+        </div>
+      </header>
+
+      <div class="print-banner">
+        <div class="flex items-center gap-3">
+          <div id="print-seal"></div>
+          <div>
+            <div class="text-xs font-bold uppercase text-amber-800">Awra Da/Ma/Ma/Da/Ku/Buxa</div>
+            <div class="text-base font-extrabold text-emerald-950">አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት</div>
+            <div class="text-xs font-semibold text-slate-700">Awra Woreda Finance Office</div>
+          </div>
+        </div>
+        <div class="text-right text-xs">
+          <div id="print-title" class="font-extrabold text-sm text-emerald-950"></div>
+          <div id="print-meta" class="text-slate-600"></div>
+        </div>
+      </div>
+
+      <main id="workspace" class="p-4 sm:p-6 space-y-6 flex-1"></main>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. OFFICIAL SEAL, PAGE LOGOS & WATERMARK
+       ========================================================================= */
+    const OFFICIAL_SEAL_SVG = `
+      <svg viewBox="0 0 240 240" width="64" height="64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Awra Woreda Finance Office Seal">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="55%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+          <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="100%" stop-color="#022c22"/>
+          </linearGradient>
+          <path id="arcTop" d="M 24,120 A 96,96 0 1,1 216,120" fill="none"/>
+          <path id="arcBot" d="M 212,126 A 92,92 0 0,1 28,126" fill="none"/>
+        </defs>
+        <circle cx="120" cy="120" r="115" fill="url(#greenGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+        <circle cx="120" cy="120" r="103" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="120" cy="120" r="76" fill="#ecfdf5" stroke="url(#goldGrad)" stroke-width="3.5"/>
+        <text fill="#fef3c7" font-size="10.2" font-weight="800" letter-spacing="1.2">
+          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">AWRA DA/MA/MA/DA/KU/BUXA</textPath>
+        </text>
+        <text fill="#fde68a" font-size="9.2" font-weight="700" letter-spacing="0.8">
+          <textPath href="#arcBot" startOffset="50%" text-anchor="middle">AWRA WOREDA FINANCE OFFICE</textPath>
+        </text>
+        <rect x="86" y="128" width="68" height="24" rx="4" fill="#064e3b" stroke="#d97706" stroke-width="2"/>
+        <line x1="120" y1="128" x2="120" y2="152" stroke="#fbbf24" stroke-width="2"/>
+        <rect x="96" y="108" width="10" height="16" rx="2" fill="#059669"/>
+        <rect x="115" y="99" width="10" height="25" rx="2" fill="#d97706"/>
+        <rect x="134" y="90" width="10" height="34" rx="2" fill="#047857"/>
+        <line x1="120" y1="74" x2="120" y2="88" stroke="#92400e" stroke-width="2.5"/>
+        <line x1="102" y1="78" x2="138" y2="78" stroke="#92400e" stroke-width="2.2"/>
+        <circle cx="102" cy="83" r="4" fill="#f59e0b"/>
+        <circle cx="138" cy="83" r="4" fill="#f59e0b"/>
+        <text x="120" y="168" text-anchor="middle" fill="#064e3b" font-size="8.6" font-weight="800">አውራ ወረዳ ፋይ/ኢኮ/ልማት</text>
+      </svg>
+    `;
+
+    const PAGE_ICONS = {
+      dashboard: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="3" width="8" height="9" rx="2" fill="#d1fae5"/><rect x="13" y="3" width="8" height="5" rx="2" fill="#fef3c7" stroke="#b45309"/><rect x="13" y="10" width="8" height="11" rx="2" fill="#d1fae5"/><rect x="3" y="14" width="8" height="7" rx="2" fill="#fef3c7" stroke="#b45309"/></svg>`,
+      offices: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14" fill="#ecfdf5"/><path d="M9 11h2M13 11h2M9 15h2M13 15h2" stroke="#b45309"/></svg>`,
+      employees: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="9" cy="8" r="3.5" fill="#d1fae5"/><path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5" fill="#ecfdf5"/><circle cx="17.5" cy="9" r="2.5" fill="#fef3c7" stroke="#b45309"/><path d="M16 14.5c2.5.4 4.5 2.1 4.5 4.5" stroke="#b45309"/></svg>`,
+      payroll: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#ecfdf5"/><circle cx="12" cy="12" r="3" fill="#fef3c7" stroke="#b45309"/></svg>`,
+      reconciliation: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M9 11l3 3L22 4" stroke="#059669" stroke-width="2.4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" fill="#ecfdf5"/></svg>`,
+      revenue: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M12 3v18" stroke="#064e3b"/><path d="M16 7.5c0-1.9-1.8-3.5-4-3.5s-4 1.5-4 3.4c0 4.6 8 2.8 8 7.6 0 2-1.8 3.8-4 3.8s-4-1.6-4-3.6" stroke="#b45309" stroke-width="2.2"/></svg>`,
+      expenditure: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" fill="#fffbeb"/><path d="M8 12h8M12 8l4 4-4 4" stroke="#b45309" stroke-width="2.2"/></svg>`,
+      cashflow: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M4 12h16M16 7l4 5-4 5" stroke="#047857" stroke-width="2.2"/><path d="M8 17l-4-5 4-5" stroke="#d97706" stroke-width="2.2"/></svg>`,
+      reports: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M6 3h9l5 5v13H6z" fill="#ecfdf5"/><path d="M15 3v5h5M9 14h2M13 12v4M17 10v6" stroke="#b45309"/></svg>`,
+      period: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2" fill="#ecfdf5"/><path d="M16 3v4M8 3v4M3 10h18" stroke="#064e3b"/></svg>`,
+      settings: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="12" r="3.5" fill="#fef3c7" stroke="#b45309"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+    };
+
+    /* =========================================================================
+       2. 34 WOREDA OFFICES & 7 CASHFLOW CATEGORIES
+       ========================================================================= */
+    const WOREDA_OFFICES = [
+      { code: "BC-01", am: "የወረዳ ምክር ቤት ፅ/ቤት", en: "Woreda Council Office" },
+      { code: "BC-02", am: "የወረዳ ዋና አስተዳደር ፅ/ቤት", en: "Woreda Chief Administration Office" },
+      { code: "BC-03", am: "የወረዳ ፋይናንስ፣ ኢኮኖሚና ልማት ፅ/ቤት", en: "Woreda Finance & Econ. Dev. Office" },
+      { code: "BC-04", am: "የወረዳ ገቢዎች ባለስልጣን ፅ/ቤት", en: "Woreda Revenues Authority Office" },
+      { code: "BC-05", am: "የወረዳ ሲቪል ሰርቪስና ሰው ሀብት ልማት ፅ/ቤት", en: "Woreda Civil Service & HR Dev. Office" },
+      { code: "BC-06", am: "የወረዳ ፍትህ ፅ/ቤት", en: "Woreda Justice Office" },
+      { code: "BC-07", am: "የወረዳ ፖሊስ ፅ/ቤት", en: "Woreda Police Office" },
+      { code: "BC-08", am: "የወረዳ የመጀመሪያ ደረጃ ፍ/ቤት", en: "Woreda First Instance Court" },
+      { code: "BC-09", am: "የወረዳ ሰላምና ፀጥታ አስተዳደር ፅ/ቤት", en: "Woreda Peace & Security Office" },
+      { code: "BC-10", am: "የወረዳ ግብርና ፅ/ቤት", en: "Woreda Agriculture Office" },
+      { code: "BC-11", am: "የወረዳ እንስሳትና ዓሣ ሀብት ልማት ፅ/ቤት", en: "Woreda Livestock & Fishery Dev. Office" },
+      { code: "BC-12", am: "የወረዳ የውሃና ኢነርጂ ልማት ፅ/ቤት", en: "Woreda Water & Energy Dev. Office" },
+      { code: "BC-13", am: "የወረዳ ትምህርት ፅ/ቤት", en: "Woreda Education Office" },
+      { code: "BC-14", am: "የወረዳ ጤና ፅ/ቤት", en: "Woreda Health Office" },
+      { code: "BC-15", am: "የወረዳ ሴቶች፣ ህፃናትና ማህበራዊ ጉዳይ ፅ/ቤት", en: "Woreda Women, Children & Social Affairs" },
+      { code: "BC-16", am: "የወረዳ ወጣቶችና ስፖርት ፅ/ቤት", en: "Woreda Youth & Sports Office" },
+      { code: "BC-17", am: "የወረዳ ንግድና ገበያ ልማት ፅ/ቤት", en: "Woreda Trade & Market Dev. Office" },
+      { code: "BC-18", am: "የወረዳ ኢንዱስትሪና ኢንቨስትመንት ፅ/ቤት", en: "Woreda Industry & Investment Office" },
+      { code: "BC-19", am: "የወረዳ ባህልና ቱሪዝም ፅ/ቤት", en: "Woreda Culture & Tourism Office" },
+      { code: "BC-20", am: "የወረዳ መንገዶችና ትራንስፖርት ፅ/ቤት", en: "Woreda Roads & Transport Office" },
+      { code: "BC-21", am: "የወረዳ ማዘጋጃ ቤት / ከተማ ልማት", en: "Woreda Municipality / Urban Dev." },
+      { code: "BC-22", am: "የወረዳ መሬት አስተዳደርና አጠቃቀም ፅ/ቤት", en: "Woreda Land Admin & Use Office" },
+      { code: "BC-23", am: "የወረዳ አካባቢ ጥበቃና ደን ልማት ፅ/ቤት", en: "Woreda Environment & Forest Dev. Office" },
+      { code: "BC-24", am: "የወረዳ የመንግስት ኮሙኒኬሽን ጉዳዮች ፅ/ቤት", en: "Woreda Gov. Communication Office" },
+      { code: "BC-25", am: "የወረዳ ህብረት ስራ ማህበራት ማስፋፊያ ፅ/ቤት", en: "Woreda Cooperative Promotion Office" },
+      { code: "BC-26", am: "የወረዳ ቴክኒክና ሙያ ትምህርት ፅ/ቤት", en: "Woreda TVET Office" },
+      { code: "BC-27", am: "የወረዳ አደጋ መከላከልና ምግብ ዋስትና ፅ/ቤት", en: "Woreda Disaster Prevention & Food Security" },
+      { code: "BC-28", am: "የወረዳ ሚሊሻ ፅ/ቤት", en: "Woreda Militia Office" },
+      { code: "BC-29", am: "የወረዳ ፕላንና ልማት ክትትል ፅ/ቤት", en: "Woreda Planning & Dev. Monitoring" },
+      { code: "BC-30", am: "የወረዳ የውስጥ ኦዲት ፅ/ቤት", en: "Woreda Internal Audit Office" },
+      { code: "BC-31", am: "የወረዳ ጤና ጣቢያ (ማዕከል)", en: "Woreda Health Center" },
+      { code: "BC-32", am: "የወረዳ አጠቃላይ ሪፈራል ጣቢያ", en: "Woreda Primary Hospital / Clinic" },
+      { code: "BC-33", am: "የወረዳ ቀበሌዎች አስተዳደር ቅንጅት", en: "Woreda Kebele Admin Coordination" },
+      { code: "BC-34", am: "የወረዳ ካዝናና ግዥ ንብረት ዳይሬክቶሬት", en: "Woreda Treasury & Procurement" }
+    ];
+
+    const CASHFLOW_CATEGORIES = [
+      { code: "CF-01", am: "አባል", en: "Member" },
+      { code: "CF-02", am: "ነዳጅ", en: "Fuel" },
+      { code: "CF-03", am: "ስጦታ", en: "Gift" },
+      { code: "CF-04", am: "ጥገና", en: "Maintenance" },
+      { code: "CF-05", am: "ዘመቻ", en: "Campaign" },
+      { code: "CF-06", am: "ካፒታል", en: "Capital" },
+      { code: "CF-07", am: "ሌላ ካለ", en: "Other" }
+    ];
+
+    const STORAGE_KEY = "awra_woreda_finance_mis_clean_v1";
+
+    /* =========================================================================
+       3. STATE MANAGEMENT
+       ========================================================================= */
+    function buildDefaultState() {
+      const cfBudgets = {};
+      WOREDA_OFFICES.forEach((off, idx) => {
+        cfBudgets[off.code] = {
+          "CF-01": idx % 2 === 0 ? 120000 : 80000,
+          "CF-02": 240000 + (idx % 5) * 24000,
+          "CF-03": 60000,
+          "CF-04": 144000 + (idx % 4) * 24000,
+          "CF-05": 96000,
+          "CF-06": idx % 3 === 0 ? 480000 : 240000,
+          "CF-07": 72000
+        };
+      });
+
+      return {
+        lang: "am",
+        currentUserEmail: null,
+        activeTab: "dashboard",
+        customLogoDataUrl: null,
+        period: {
+          label: "2018 E.C. — ጥቅምት (Tikimt)",
+          isOpen: true,
+          registrationLocked: false,
+          updatedAt: "2026-12-13 08:30"
+        },
+        users: [
+          { id: "u-1", name: "Fatuma Ali", role: "team_leader", email: "teamleader@woreda.gov.et", password: "leader123" },
+          { id: "u-2", name: "Kebede Tadesse", role: "accountant", email: "accountant@woreda.gov.et", password: "account123" },
+          { id: "u-3", name: "Hassen Mohammed", role: "cashier", email: "cashier@woreda.gov.et", password: "cashier123" }
+        ],
+        permissionRequests: [
+          {
+            id: "REQ-01",
+            requester: "Kebede Tadesse (accountant)",
+            action: "Employee Registration",
+            reason: "New staff onboarding for current period",
+            status: "pending"
+          }
+        ],
+        employees: [
+          { id: "EMP-01", name: "Abebe Bikila", officeCode: "BC-03", basicSalary: 16500, extraDeduction: 400 },
+          { id: "EMP-02", name: "Tigist Haile", officeCode: "BC-13", basicSalary: 12800, extraDeduction: 0 },
+          { id: "EMP-03", name: "Dawit Mekonnen", officeCode: "BC-14", basicSalary: 15200, extraDeduction: 250 },
+          { id: "EMP-04", name: "Meron Solomon", officeCode: "BC-10", basicSalary: 9800, extraDeduction: 0 }
+        ],
+        payrollSignoffs: {
+          preparedBy: { name: "Kebede Tadesse", done: true },
+          verifiedBy: { name: "Ibrahim Ahmed", done: false },
+          paidBy: { name: "Hassen Mohammed", done: false },
+          approvedBy: { name: "Fatuma Ali", done: false }
+        },
+        revenues: [
+          { id: "REV-01", date: "2026-12-02", officeCode: "BC-03", source: "ከክልል መርጃ", custody: "ባንክ ላይ ያለ", amount: 4250000 },
+          { id: "REV-02", date: "2026-12-05", officeCode: "BC-04", source: "ገቢዎች", custody: "ባንክ ላይ ያለ", amount: 685000 },
+          { id: "REV-03", date: "2026-12-08", officeCode: "BC-04", source: "ገቢዎች", custody: "ካዝና ላይ ያለ", amount: 142500 }
+        ],
+        expenditures: [
+          { id: "EXP-01", date: "2026-12-04", officeCode: "BC-10", budgetCode: "BC-10", description: "Field Fuel Voucher", amount: 38500 },
+          { id: "EXP-02", date: "2026-12-07", officeCode: "BC-14", budgetCode: "BC-14", description: "Clinic Supply Voucher", amount: 54000 }
+        ],
+        cashflowBudgets: cfBudgets,
+        cashflowExpenses: [
+          { id: "CFE-01", date: "2026-12-03", officeCode: "BC-03", categoryCode: "CF-02", otherDetail: "", amount: 22000 },
+          { id: "CFE-02", date: "2026-12-06", officeCode: "BC-13", categoryCode: "CF-04", otherDetail: "", amount: 18500 },
+          { id: "CFE-03", date: "2026-12-09", officeCode: "BC-10", categoryCode: "CF-07", otherDetail: "Field Supplies", amount: 12400 }
+        ],
+        reconciliations: [
+          {
+            id: "REC-01",
+            date: "2026-12-10",
+            bankStatement: 4935000,
+            bookBank: 4935000,
+            physicalCash: 142500,
+            bookCash: 142500,
+            approved: true,
+            approvedBy: "Fatuma Ali"
+          }
+        ],
+        onlineSync: {
+          endpointUrl: "",
+          authToken: "",
+          lastSyncAt: "",
+          lastSyncStatus: "Offline Ready"
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const init = buildDefaultState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+          return init;
+        }
+        const parsed = JSON.parse(raw);
+        const def = buildDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          onlineSync: { ...def.onlineSync, ...(parsed.onlineSync || {}) }
+        };
+      } catch (err) {
+        console.error("Load state error:", err);
+        return buildDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Save state error:", err);
+        showToast("Could not save data to storage.", "error");
+      }
+    }
+
+    /* =========================================================================
+       4. NAVIGATION, HELPERS & FORMATTING
+       ========================================================================= */
+    const NAV_LIST = [
+      { id: "dashboard", am: "ዳሽቦርድ", en: "Dashboard", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "offices", am: "34 ጽ/ቤቶች", en: "34 Offices", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "employees", am: "ሰራተኞች ምዝገባ", en: "Employees", roles: ["team_leader", "accountant"] },
+      { id: "payroll", am: "ደመወዝ / Payroll", en: "Payroll", roles: ["team_leader", "accountant"] },
+      { id: "reconciliation", am: "ማስታረቅና ማጽደቅ", en: "Reconciliation & Approve", roles: ["team_leader", "accountant"] },
+      { id: "revenue", am: "ገቢ", en: "Revenue", roles: ["team_leader", "accountant"] },
+      { id: "expenditure", am: "ወጪ", en: "Expenditure", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "cashflow", am: "Cashflow (በየጽ/ቤት)", en: "Cashflow", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "reports", am: "ሪፖርት", en: "Reports", roles: ["team_leader", "accountant", "cashier"] },
+      { id: "period", am: "ጊዜና ፈቃድ", en: "Period & Permissions", roles: ["team_leader", "accountant"] },
+      { id: "settings", am: "ቅንብር", en: "Settings", roles: ["team_leader"] }
+    ];
+
+    function currentUser() {
+      return state.users.find(u => u.email === state.currentUserEmail) || null;
+    }
+
+    function officeByCode(code) {
+      return WOREDA_OFFICES.find(o => o.code === code) || { code, am: code, en: code };
+    }
+
+    function officeText(code) {
+      const o = officeByCode(code);
+      return state.lang === "am" ? `${o.code} - ${o.am}` : `${o.code} - ${o.en}`;
+    }
+
+    function categoryText(code) {
+      const c = CASHFLOW_CATEGORIES.find(x => x.code === code);
+      if (!c) return code;
+      return state.lang === "am" ? `${c.code} - ${c.am}` : `${c.code} - ${c.en}`;
+    }
+
+    function fmtBirr(n) {
+      return (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ብር";
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const cls = {
+        success: "bg-emerald-900 text-white border-emerald-400",
+        error: "bg-red-800 text-white border-red-400",
+        warn: "bg-amber-800 text-white border-amber-400",
+        info: "bg-slate-900 text-white border-slate-500"
+      };
+      el.className = `px-4 py-2.5 rounded-xl border-l-4 shadow-lg text-xs font-bold ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function escapeCsv(v) {
+      const s = String(v ?? "");
+      if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+      return s;
+    }
+
+    function exportCsv(filename, headers, rows) {
+      const lines = [headers.map(escapeCsv).join(","), ...rows.map(r => r.map(escapeCsv).join(","))];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`, "success");
+    }
+
+    /* =========================================================================
+       5. BRANDING & LANGUAGE
+       ========================================================================= */
+    function renderSeal(px = 64) {
+      if (state.customLogoDataUrl) {
+        return `<img src="${state.customLogoDataUrl}" alt="Logo" style="width:${px}px;height:${px}px;object-fit:contain;border-radius:9999px;border:2px solid #d97706;background:#ffffff;padding:2px;" onerror="this.style.display='none'" />`;
+      }
+      return OFFICIAL_SEAL_SVG.replace(/width="64"\s+height="64"/, `width="${px}" height="${px}"`);
+    }
+
+    function applyVisuals() {
+      document.getElementById("login-seal").innerHTML = renderSeal(108);
+      document.getElementById("sidebar-seal").innerHTML = renderSeal(48);
+      document.getElementById("print-seal").innerHTML = renderSeal(62);
+
+      const wm = document.getElementById("watermark-layer");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'>
+        <circle cx='150' cy='135' r='76' fill='none' stroke='#064e3b' stroke-width='2.5'/>
+        <text x='150' y='132' text-anchor='middle' font-size='12' font-weight='800' fill='#064e3b'>አውራ ወረዳ ፋይናንስ</text>
+        <text x='150' y='150' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>AWRA WOREDA FINANCE</text>
+      </svg>`;
+      wm.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "am" ? "en" : "am";
+      saveState();
+      if (currentUser()) renderApp();
+      else document.getElementById("lang-label").textContent = state.lang === "am" ? "English" : "አማርኛ";
+    }
+
+    function fillCredentials(email, pass) {
+      document.getElementById("login-email").value = email;
+      document.getElementById("login-password").value = pass;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+      if (!user) {
+        errEl.textContent = "Invalid email or password / የተሳሳተ ኢሜይል ወይም የይለፍ ቃል";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      state.currentUserEmail = user.email;
+      const allowed = NAV_LIST.filter(n => n.roles.includes(user.role)).map(n => n.id);
+      if (!allowed.includes(state.activeTab)) state.activeTab = "dashboard";
+      saveState();
+      renderApp();
+      showToast(`Welcome, ${user.name}`, "success");
+    }
+
+    function logout() {
+      state.currentUserEmail = null;
+      saveState();
+      document.getElementById("app-view").classList.add("hidden");
+      document.getElementById("login-view").classList.remove("hidden");
+    }
+
+    function toggleSidebar(force) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      const next = typeof force === "boolean" ? force : !sb.classList.contains("open");
+      sb.classList.toggle("open", next);
+      bd.classList.toggle("open", next);
+    }
+
+    function goTab(id) {
+      const u = currentUser();
+      if (!u) return;
+      if (!NAV_LIST.some(n => n.id === id && n.roles.includes(u.role))) {
+        showToast("Access not permitted for this role.", "warn");
+        return;
+      }
+      state.activeTab = id;
+      saveState();
+      toggleSidebar(false);
+      renderApp();
+    }
+
+    /* =========================================================================
+       6. PAYROLL TAX & PENSION ENGINE
+       - Progressive tax above 14,000: 35% * Basic - 2,050
+       - 11% employer pension added to Gross only; never deducted from Net Pay
+       - Deductions (Tax + 7% Pension + 1% Afar + 1% HIV + 1% Sport + Extra)
+         subtracted from Basic Salary only
+       ========================================================================= */
+    function calcTax(basic) {
+      const b = Math.max(0, Number(basic) || 0);
+      if (b <= 600) return 0;
+      if (b <= 1650) return b * 0.10 - 60;
+      if (b <= 3200) return b * 0.15 - 142.5;
+      if (b <= 5250) return b * 0.20 - 302.5;
+      if (b <= 7800) return b * 0.25 - 565;
+      if (b <= 10900) return b * 0.30 - 955;
+      if (b <= 14000) return b * 0.325 - 1227.5;
+      return 0.35 * b - 2050;
+    }
+
+    function calcPayrollRow(emp) {
+      const basic = Math.max(0, Number(emp.basicSalary) || 0);
+      const extra = Math.max(0, Number(emp.extraDeduction) || 0);
+      const pension11 = basic * 0.11; // Employer share: Gross only, never Net Pay
+      const gross = basic + pension11;
+      const tax = Math.max(0, calcTax(basic));
+      const pension7 = basic * 0.07;
+      const afar1 = basic * 0.01;
+      const hiv1 = basic * 0.01;
+      const sport1 = basic * 0.01;
+      const deductions = tax + pension7 + afar1 + hiv1 + sport1 + extra;
+      const netPay = basic - deductions;
+      return { basic, pension11, gross, tax, pension7, afar1, hiv1, sport1, extra, deductions, netPay };
+    }
+
+    /* =========================================================================
+       7. FINANCIAL & CASHFLOW AGGREGATORS
+       ========================================================================= */
+    function getTotals() {
+      const totalRevenue = state.revenues.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const regionalGrant = state.revenues.filter(r => r.source === "ከክልል መርጃ").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const internalRevenue = state.revenues.filter(r => r.source === "ገቢዎች").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const bankFunds = state.revenues.filter(r => r.custody === "ባንክ ላይ ያለ").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const cashFunds = state.revenues.filter(r => r.custody === "ካዝና ላይ ያለ").reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      const expTotal = state.expenditures.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const cfExpTotal = state.cashflowExpenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+      const payroll = state.employees.reduce((acc, emp) => {
+        const r = calcPayrollRow(emp);
+        acc.basic += r.basic;
+        acc.pension11 += r.pension11;
+        acc.gross += r.gross;
+        acc.tax += r.tax;
+        acc.pension7 += r.pension7;
+        acc.afar1 += r.afar1;
+        acc.hiv1 += r.hiv1;
+        acc.sport1 += r.sport1;
+        acc.extra += r.extra;
+        acc.deductions += r.deductions;
+        acc.netPay += r.netPay;
+        return acc;
+      }, { basic: 0, pension11: 0, gross: 0, tax: 0, pension7: 0, afar1: 0, hiv1: 0, sport1: 0, extra: 0, deductions: 0, netPay: 0 });
+
+      return { totalRevenue, regionalGrant, internalRevenue, bankFunds, cashFunds, expTotal, cfExpTotal, payroll };
+    }
+
+    function getCashflowRows(officeFilter = "ALL") {
+      const offices = officeFilter === "ALL" ? WOREDA_OFFICES : WOREDA_OFFICES.filter(o => o.code === officeFilter);
+      const rows = [];
+      let sumBudget = 0, sumMonthly = 0, sumSpent = 0, sumRemaining = 0;
+
+      offices.forEach(off => {
+        const bMap = state.cashflowBudgets[off.code] || {};
+        CASHFLOW_CATEGORIES.forEach(cat => {
+          const budget = Number(bMap[cat.code] ?? 0);
+          const perMonth = budget / 12;
+          const matches = state.cashflowExpenses.filter(e => e.officeCode === off.code && e.categoryCode === cat.code);
+          const spent = matches.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+          const remaining = budget - spent;
+          const note = matches.map(x => x.otherDetail).filter(Boolean).join(", ");
+
+          sumBudget += budget;
+          sumMonthly += perMonth;
+          sumSpent += spent;
+          sumRemaining += remaining;
+
+          rows.push({
+            officeCode: off.code,
+            officeName: state.lang === "am" ? off.am : off.en,
+            categoryCode: cat.code,
+            categoryName: state.lang === "am" ? cat.am : cat.en,
+            budget,
+            perMonth,
+            spent,
+            remaining,
+            note
+          });
+        });
+      });
+
+      return { rows, totals: { sumBudget, sumMonthly, sumSpent, sumRemaining } };
+    }
+
+    function allowWrite() {
+      const u = currentUser();
+      if (!u) return false;
+      if (u.role === "team_leader") return true;
+      if (!state.period.isOpen) {
+        showToast("Period is CLOSED.", "warn");
+        return false;
+      }
+      return true;
+    }
+
+    function allowRegistration() {
+      const u = currentUser();
+      if (!u) return false;
+      if (u.role === "team_leader") return true;
+      if (!state.period.isOpen) {
+        showToast("Period is CLOSED.", "warn");
+        return false;
+      }
+      if (state.period.registrationLocked) {
+        showToast("Registration is LOCKED.", "warn");
+        return false;
+      }
+      return true;
+    }
+
+    /* =========================================================================
+       8. MAIN RENDERER & VIEWS
+       ========================================================================= */
+    function renderApp() {
+      applyVisuals();
+      document.getElementById("lang-label").textContent = state.lang === "am" ? "English" : "አማርኛ";
+      document.getElementById("tb-lang-text").textContent = state.lang === "am" ? "EN / አማ" : "አማ / EN";
+
+      const u = currentUser();
+      if (!u) {
+        document.getElementById("app-view").classList.add("hidden");
+        document.getElementById("login-view").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("app-view").classList.remove("hidden");
+
+      const pBadge = document.getElementById("sb-period-badge");
+      pBadge.textContent = state.period.isOpen ? "OPEN" : "CLOSED";
+      pBadge.className = `px-2 py-0.5 rounded-full font-bold text-white ${state.period.isOpen ? "bg-emerald-600" : "bg-red-700"}`;
+
+      const rBadge = document.getElementById("sb-reg-badge");
+      rBadge.textContent = state.period.registrationLocked ? "LOCKED" : "OPEN";
+      rBadge.className = `px-2 py-0.5 rounded-full font-bold text-white ${state.period.registrationLocked ? "bg-red-700" : "bg-amber-600"}`;
+
+      document.getElementById("sb-user-name").textContent = u.name;
+      document.getElementById("sb-user-role").textContent = u.role.replace("_", " ");
+      document.getElementById("tb-period-label").textContent = `📅 ${state.period.label}`;
+
+      const allowed = NAV_LIST.filter(n => n.roles.includes(u.role));
+      if (!allowed.some(n => n.id === state.activeTab)) state.activeTab = allowed[0].id;
+
+      document.getElementById("sidebar-nav").innerHTML = allowed.map(n => `
+        <button type="button" onclick="goTab('${n.id}')" class="nav-btn ${state.activeTab === n.id ? "active" : ""}">
+          <span class="shrink-0">${PAGE_ICONS[n.id] || ""}</span>
+          <span class="truncate">${state.lang === "am" ? n.am : n.en}</span>
+        </button>
+      `).join("");
+
+      const activeMeta = allowed.find(n => n.id === state.activeTab) || allowed[0];
+      const title = state.lang === "am" ? activeMeta.am : activeMeta.en;
+      document.getElementById("tb-page-icon").innerHTML = PAGE_ICONS[activeMeta.id] || "";
+      document.getElementById("tb-page-title").textContent = title;
+      document.getElementById("print-title").textContent = title;
+      document.getElementById("print-meta").textContent = `${state.period.label} | ${u.name} (${u.role})`;
+
+      const ws = document.getElementById("workspace");
+      if (u.role === "cashier") {
+        renderCashierView(ws, u);
+        return;
+      }
+
+      const views = {
+        dashboard: () => renderDashboard(ws, u),
+        offices: () => renderOffices(ws),
+        employees: () => renderEmployees(ws, u),
+        payroll: () => renderPayroll(ws),
+        reconciliation: () => renderReconciliation(ws, u),
+        revenue: () => renderRevenue(ws),
+        expenditure: () => renderExpenditure(ws),
+        cashflow: () => renderCashflow(ws),
+        reports: () => renderReports(ws, u),
+        period: () => renderPeriod(ws, u),
+        settings: () => renderSettings(ws, u)
+      };
+      (views[state.activeTab] || views.dashboard)();
+    }
+
+    function renderCashierView(ws, u) {
+      const cf = getCashflowRows("ALL");
+      const summary = {};
+      WOREDA_OFFICES.forEach(o => {
+        summary[o.code] = {
+          code: o.code,
+          name: state.lang === "am" ? o.am : o.en,
+          cfBudget: 0,
+          cfSpent: 0,
+          expAmt: 0
+        };
+      });
+      cf.rows.forEach(r => {
+        if (summary[r.officeCode]) {
+          summary[r.officeCode].cfBudget += r.budget;
+          summary[r.officeCode].cfSpent += r.spent;
+        }
+      });
+      state.expenditures.forEach(e => {
+        if (summary[e.officeCode]) {
+          summary[e.officeCode].expAmt += Number(e.amount) || 0;
+        }
+      });
+      const list = Object.values(summary);
+      const sumBud = list.reduce((s, x) => s + x.cfBudget, 0);
+      const sumCfSp = list.reduce((s, x) => s + x.cfSpent, 0);
+      const sumExp = list.reduce((s, x) => s + x.expAmt, 0);
+
+      if (state.activeTab === "cashflow") {
+        renderCashflow(ws);
+        return;
+      }
+
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-4 bg-amber-50/70 border-amber-300 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-semibold text-amber-950">
+              <strong>${u.name} (Cashier):</strong> Revenue, salary/payroll lists, and bank balances are hidden. Summary displays Office Name, Budget Code, and Birr amounts.
+            </div>
+            <div class="flex gap-2 no-print">
+              <button type="button" onclick="exportCashierCsv()" class="btn-primary text-xs">📊 Excel / CSV Summary</button>
+              <button type="button" onclick="window.print()" class="btn-gold text-xs">📄 PDF / Print Summary</button>
+            </div>
+          </div>
+
+          ${state.activeTab === "expenditure" ? `
+            <div class="card p-5 space-y-4">
+              <h2 class="text-base font-extrabold text-emerald-950">Cashier Expenditure Entry / ወጪ ምዝገባ</h2>
+              <form onsubmit="addCashierExp(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+                <select id="c-exp-off" class="field-select">
+                  ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+                </select>
+                <input id="c-exp-code" type="text" required class="field-input" placeholder="Budget Code / የበጀት ኮድ" />
+                <input id="c-exp-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
+                <button type="submit" class="btn-primary">➕ Save</button>
+              </form>
+            </div>
+          ` : ""}
+
+          <div class="card p-5 overflow-x-auto">
+            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Office Summary / የጽ/ቤቶች የበጀት ኮድና የብር ማጠቃለያ</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Budget Code / የበጀት ኮድ</th>
+                  <th>Office Name / ጽ/ቤት ስም</th>
+                  <th class="text-right">Cashflow Budget</th>
+                  <th class="text-right">Cashflow Spent</th>
+                  <th class="text-right">Expenditure (Birr)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((row, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td class="font-mono font-bold">${row.code}</td>
+                    <td class="font-semibold">${row.name}</td>
+                    <td class="text-right">${fmtBirr(row.cfBudget)}</td>
+                    <td class="text-right">${fmtBirr(row.cfSpent)}</td>
+                    <td class="text-right font-bold">${fmtBirr(row.expAmt)}</td>
+                  </tr>
+                `).join("")}
+                <tr class="total-row">
+                  <td colspan="3" class="text-right">ድምር / Total</td>
+                  <td class="text-right">${fmtBirr(sumBud)}</td>
+                  <td class="text-right">${fmtBirr(sumCfSp)}</td>
+                  <td class="text-right">${fmtBirr(sumExp)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCashierExp(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const off = document.getElementById("c-exp-off").value;
+      const bCode = document.getElementById("c-exp-code").value.trim() || off;
+      const amt = Number(document.getElementById("c-exp-amt").value) || 0;
+      if (amt <= 0) return;
+      state.expenditures.unshift({
+        id: "EXP-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        officeCode: off,
+        budgetCode: bCode,
+        description: `Cashier (${bCode})`,
+        amount: amt
+      });
+      saveState();
+      renderApp();
+      showToast("Expenditure recorded.", "success");
+    }
+
+    function exportCashierCsv() {
+      const cf = getCashflowRows("ALL");
+      const map = {};
+      WOREDA_OFFICES.forEach(o => {
+        map[o.code] = { code: o.code, name: state.lang === "am" ? o.am : o.en, bud: 0, sp: 0, exp: 0 };
+      });
+      cf.rows.forEach(r => {
+        if (map[r.officeCode]) {
+          map[r.officeCode].bud += r.budget;
+          map[r.officeCode].sp += r.spent;
+        }
+      });
+      state.expenditures.forEach(e => {
+        if (map[e.officeCode]) map[e.officeCode].exp += Number(e.amount) || 0;
+      });
+      exportCsv(
+        "awra_woreda_cashier_summary.csv",
+        ["#", "Budget Code", "Office Name", "Cashflow Budget", "Cashflow Spent", "Expenditure"],
+        Object.values(map).map((x, i) => [i + 1, x.code, x.name, x.bud.toFixed(2), x.sp.toFixed(2), x.exp.toFixed(2)])
+      );
+    }
+
+    function renderDashboard(ws, u) {
+      const t = getTotals();
+      const cf = getCashflowRows("ALL");
+
+      ws.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="card p-4 border-l-4 border-emerald-700">
+            <div class="text-xs font-bold text-slate-500">ጠቅላላ ገቢ / Total Revenue</div>
+            <div class="text-xl font-extrabold text-emerald-950 mt-1">${fmtBirr(t.totalRevenue)}</div>
+            <div class="text-[11px] text-slate-500 mt-1">Bank: ${fmtBirr(t.bankFunds)} | Cash: ${fmtBirr(t.cashFunds)}</div>
+          </div>
+          <div class="card p-4 border-l-4 border-amber-600">
+            <div class="text-xs font-bold text-slate-500">ጠቅላላ ወጪ / Expenditure</div>
+            <div class="text-xl font-extrabold text-amber-800 mt-1">${fmtBirr(t.expTotal + t.cfExpTotal)}</div>
+            <div class="text-[11px] text-slate-500 mt-1">General: ${fmtBirr(t.expTotal)} | CF: ${fmtBirr(t.cfExpTotal)}</div>
+          </div>
+          <div class="card p-4 border-l-4 border-teal-700">
+            <div class="text-xs font-bold text-slate-500">Payroll Net Pay / የተጣራ ደመወዝ</div>
+            <div class="text-xl font-extrabold text-teal-900 mt-1">${fmtBirr(t.payroll.netPay)}</div>
+            <div class="text-[11px] text-slate-500 mt-1">11% Pension: ${fmtBirr(t.payroll.pension11)} (Gross Only)</div>
+          </div>
+          <div class="card p-4 border-l-4 border-emerald-950">
+            <div class="text-xs font-bold text-slate-500">Cashflow Remaining / ቀሪ በጀት</div>
+            <div class="text-xl font-extrabold text-emerald-950 mt-1">${fmtBirr(cf.totals.sumRemaining)}</div>
+            <div class="text-[11px] text-slate-500 mt-1">34 Offices • 7 Categories</div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Quick Navigation / ፈጣን ምናሌ</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            ${NAV_LIST.filter(n => n.roles.includes(u.role) && n.id !== "dashboard").map(n => `
+              <button type="button" onclick="goTab('${n.id}')" class="btn-secondary justify-start text-xs py-2.5">
+                <span class="shrink-0">${PAGE_ICONS[n.id] || ""}</span>
+                <span class="truncate">${state.lang === "am" ? n.am : n.en}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOffices(ws) {
+      ws.innerHTML = `
+        <div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-emerald-950">34 የወረዳ ጽ/ቤቶች / 34 Woreda Offices</h2>
+            <input type="text" oninput="filterOffices(this.value)" class="field-input max-w-xs" placeholder="Search / ፈልግ..." />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="data-table" id="tbl-offices">
+              <thead>
+                <tr><th>#</th><th>Code</th><th>አማርኛ</th><th>English</th></tr>
+              </thead>
+              <tbody>
+                ${WOREDA_OFFICES.map((o, i) => `
+                  <tr class="off-row">
+                    <td>${i + 1}</td>
+                    <td class="font-mono font-bold">${o.code}</td>
+                    <td class="font-semibold">${o.am}</td>
+                    <td>${o.en}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterOffices(q) {
+      const needle = (q || "").toLowerCase().trim();
+      document.querySelectorAll("#tbl-offices .off-row").forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(needle) ? "" : "none";
+      });
+    }
+
+    function renderEmployees(ws, u) {
+      const canAdd = u.role === "team_leader" || (state.period.isOpen && !state.period.registrationLocked);
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-emerald-950">ሰራተኞች ምዝገባ / Employees</h2>
+              <div class="flex gap-2 no-print">
+                <button type="button" onclick="downloadEmpTemplate()" class="btn-secondary text-xs">⬇ CSV Template</button>
+                <label class="btn-secondary text-xs cursor-pointer">
+                  ⬆ Import CSV
+                  <input type="file" accept=".csv,.txt" onchange="importEmpCsv(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <form onsubmit="addEmp(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <input id="e-name" type="text" required class="field-input" placeholder="Full Name / ሙሉ ስም" />
+              <select id="e-off" class="field-select">
+                ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+              </select>
+              <input id="e-basic" type="number" step="0.01" min="100" required class="field-input" placeholder="Basic Salary / መነሻ" />
+              <input id="e-extra" type="number" step="0.01" min="0" value="0" class="field-input" placeholder="Extra Deduction" />
+              <button type="submit" ${!canAdd ? "disabled" : ""} class="btn-primary">➕ Add</button>
+            </form>
+          </div>
+
+          <div class="card p-5 overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Office</th><th class="text-right">Basic Salary</th><th class="text-right">Extra Deduction</th><th class="no-print">Action</th></tr>
+              </thead>
+              <tbody>
+                ${state.employees.map(emp => `
+                  <tr>
+                    <td class="font-mono font-bold">${emp.id}</td>
+                    <td class="font-bold">${emp.name}</td>
+                    <td>${officeText(emp.officeCode)}</td>
+                    <td class="text-right font-bold">${fmtBirr(emp.basicSalary)}</td>
+                    <td class="text-right">${fmtBirr(emp.extraDeduction)}</td>
+                    <td class="no-print">
+                      <button type="button" onclick="delEmp('${emp.id}')" class="btn-danger px-2.5 py-1 text-xs">Delete</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addEmp(e) {
+      e.preventDefault();
+      if (!allowRegistration()) return;
+      state.employees.push({
+        id: "EMP-" + Date.now().toString().slice(-4),
+        name: document.getElementById("e-name").value.trim(),
+        officeCode: document.getElementById("e-off").value,
+        basicSalary: Number(document.getElementById("e-basic").value) || 0,
+        extraDeduction: Number(document.getElementById("e-extra").value) || 0
+      });
+      saveState();
+      renderApp();
+      showToast("Employee added.", "success");
+    }
+
+    function delEmp(id) {
+      if (!allowWrite()) return;
+      state.employees = state.employees.filter(x => x.id !== id);
+      saveState();
+      renderApp();
+      showToast("Employee deleted.", "info");
+    }
+
+    function downloadEmpTemplate() {
+      exportCsv("employees_template.csv", ["Name", "OfficeCode", "BasicSalary", "ExtraDeduction"], [
+        ["Selamawit Bekele", "BC-03", "14500", "200"],
+        ["Yohannes Girma", "BC-13", "11000", "0"]
+      ]);
+    }
+
+    function importEmpCsv(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (!allowRegistration()) {
+        ev.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const lines = String(evt.target.result || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          let count = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+            const name = cols[0];
+            const code = WOREDA_OFFICES.some(o => o.code === (cols[1] || "").toUpperCase()) ? cols[1].toUpperCase() : "BC-03";
+            const basic = parseFloat(cols[2]);
+            const extra = parseFloat(cols[3]) || 0;
+            if (name && !Number.isNaN(basic) && basic > 0) {
+              state.employees.push({
+                id: "EMP-" + (Date.now() + i).toString().slice(-4),
+                name,
+                officeCode: code,
+                basicSalary: basic,
+                extraDeduction: extra
+              });
+              count++;
+            }
+          }
+          saveState();
+          renderApp();
+          showToast(`Imported ${count} rows.`, "success");
+        } catch (err) {
+          console.error(err);
+          showToast("CSV import error.", "error");
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    /* =========================================================================
+       9. PAYROLL WITH 4 STANDALONE SIGN-OFFS (ያዘጋጀው, ያረጋገጠው, የከፈለው, ያፀደቀው)
+       ========================================================================= */
+    function renderPayroll(ws) {
+      const t = getTotals().payroll;
+      const s = state.payrollSignoffs;
+
+      const signOffOptions = [
+        { key: "preparedBy", labelAm: "ያዘጋጀው", labelEn: "Prepared By" },
+        { key: "verifiedBy", labelAm: "ያረጋገጠው", labelEn: "Verified By" },
+        { key: "paidBy", labelAm: "የከፈለው", labelEn: "Paid By" },
+        { key: "approvedBy", labelAm: "ያፀደቀው", labelEn: "Approved By" }
+      ];
+
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <!-- 4 Clean Sign-Off Options -->
+          <div class="card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-emerald-950">ደመወዝ / Payroll</h2>
+                <p class="text-xs text-slate-500">
+                  Tax (&gt;14,000: 35%×Basic − 2,050) &amp; deductions are taken from Basic Salary. 11% employer pension is separate from Net Pay.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${signOffOptions.map(opt => {
+                const entry = s[opt.key];
+                return `
+                  <div class="p-3 rounded-xl border ${entry.done ? "border-emerald-400 bg-emerald-50/70" : "border-slate-200 bg-slate-50/60"} flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-extrabold text-emerald-950">${opt.labelAm} (${opt.labelEn})</div>
+                      <input type="text" value="${entry.name}" onchange="setSignoffName('${opt.key}', this.value)" class="field-input text-xs mt-1.5" placeholder="Name" />
+                    </div>
+                    <button type="button" onclick="toggleSignoffDone('${opt.key}')" class="${entry.done ? "btn-primary" : "btn-secondary"} text-xs py-1.5">
+                      ${entry.done ? `✓ ${opt.labelAm}` : opt.labelAm}
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Payroll Table with Employee Signature Column -->
+          <div class="card p-4 overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Employee</th>
+                  <th>Office</th>
+                  <th class="text-right">Basic Salary</th>
+                  <th class="text-right">11% Pension (Gross)</th>
+                  <th class="text-right">Gross</th>
+                  <th class="text-right">Tax</th>
+                  <th class="text-right">7% Pension</th>
+                  <th class="text-right">1% Afar</th>
+                  <th class="text-right">1% HIV</th>
+                  <th class="text-right">1% Sport</th>
+                  <th class="text-right">Extra</th>
+                  <th class="text-right">Deductions</th>
+                  <th class="text-right">Net Pay</th>
+                  <th>የሰራተኛ ፊርማ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.employees.map((emp, idx) => {
+                  const r = calcPayrollRow(emp);
+                  return `
+                    <tr>
+                      <td>${idx + 1}</td>
+                      <td class="font-bold whitespace-nowrap">${emp.name}</td>
+                      <td class="whitespace-nowrap">${emp.officeCode}</td>
+                      <td class="text-right">${fmtBirr(r.basic)}</td>
+                      <td class="text-right text-emerald-800">${fmtBirr(r.pension11)}</td>
+                      <td class="text-right font-bold">${fmtBirr(r.gross)}</td>
+                      <td class="text-right text-red-700">${fmtBirr(r.tax)}</td>
+                      <td class="text-right">${fmtBirr(r.pension7)}</td>
+                      <td class="text-right">${fmtBirr(r.afar1)}</td>
+                      <td class="text-right">${fmtBirr(r.hiv1)}</td>
+                      <td class="text-right">${fmtBirr(r.sport1)}</td>
+                      <td class="text-right">${fmtBirr(r.extra)}</td>
+                      <td class="text-right font-bold text-red-800">${fmtBirr(r.deductions)}</td>
+                      <td class="text-right font-extrabold text-emerald-950 bg-emerald-50/70">${fmtBirr(r.netPay)}</td>
+                      <td class="whitespace-nowrap"><span class="sig-line"></span></td>
+                    </tr>
+                  `;
+                }).join("")}
+                <tr class="total-row">
+                  <td colspan="3" class="text-right">ድምር / Total</td>
+                  <td class="text-right">${fmtBirr(t.basic)}</td>
+                  <td class="text-right">${fmtBirr(t.pension11)}</td>
+                  <td class="text-right">${fmtBirr(t.gross)}</td>
+                  <td class="text-right">${fmtBirr(t.tax)}</td>
+                  <td class="text-right">${fmtBirr(t.pension7)}</td>
+                  <td class="text-right">${fmtBirr(t.afar1)}</td>
+                  <td class="text-right">${fmtBirr(t.hiv1)}</td>
+                  <td class="text-right">${fmtBirr(t.sport1)}</td>
+                  <td class="text-right">${fmtBirr(t.extra)}</td>
+                  <td class="text-right">${fmtBirr(t.deductions)}</td>
+                  <td class="text-right">${fmtBirr(t.netPay)}</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 4 Sign-Off Signature Lines -->
+          <div class="card p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              ${signOffOptions.map(opt => {
+                const entry = s[opt.key];
+                return `
+                  <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+                    <div class="font-extrabold text-emerald-950">${opt.labelAm} / ${opt.labelEn}</div>
+                    <div class="mt-1 font-semibold">${entry.name || "—"} ${entry.done ? "✓" : ""}</div>
+                    <div class="mt-3 text-slate-500">Signature: <span class="sig-line"></span></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSignoffName(key, val) {
+      if (!allowWrite()) return;
+      state.payrollSignoffs[key].name = val;
+      saveState();
+      renderApp();
+    }
+
+    function toggleSignoffDone(key) {
+      if (!allowWrite()) return;
+      state.payrollSignoffs[key].done = !state.payrollSignoffs[key].done;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================================
+       10. RECONCILIATION, REVENUE, EXPENDITURE, CASHFLOW, REPORTS, PERIOD, SETTINGS
+       ========================================================================= */
+    function renderReconciliation(ws, u) {
+      const t = getTotals();
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ማስታረቅና ማጽደቅ / Reconciliation &amp; Approve</h2>
+            <form onsubmit="addRec(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <input id="rec-bank" type="number" step="0.01" required value="${t.bankFunds}" class="field-input" placeholder="Bank Statement" />
+              <input id="rec-cash" type="number" step="0.01" required value="${t.cashFunds}" class="field-input" placeholder="Physical Cash" />
+              <button type="submit" class="btn-primary">➕ Prepare</button>
+            </form>
+          </div>
+
+          <div class="card p-5 overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Date</th><th class="text-right">Bank Statement</th><th class="text-right">Book Bank</th><th class="text-right">Physical Cash</th><th class="text-right">Book Cash</th><th>Status</th><th class="no-print">Approve</th></tr>
+              </thead>
+              <tbody>
+                ${state.reconciliations.map(r => `
+                  <tr>
+                    <td class="font-mono font-bold">${r.id}</td>
+                    <td>${r.date}</td>
+                    <td class="text-right">${fmtBirr(r.bankStatement)}</td>
+                    <td class="text-right">${fmtBirr(r.bookBank)}</td>
+                    <td class="text-right">${fmtBirr(r.physicalCash)}</td>
+                    <td class="text-right">${fmtBirr(r.bookCash)}</td>
+                    <td>${r.approved ? `Approved (${r.approvedBy})` : "Pending"}</td>
+                    <td class="no-print">
+                      ${u.role === "team_leader" && !r.approved ? `<button type="button" onclick="approveRec('${r.id}')" class="btn-gold px-2.5 py-1 text-xs">Approve</button>` : "—"}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addRec(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const t = getTotals();
+      state.reconciliations.unshift({
+        id: "REC-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        bankStatement: Number(document.getElementById("rec-bank").value) || 0,
+        bookBank: t.bankFunds,
+        physicalCash: Number(document.getElementById("rec-cash").value) || 0,
+        bookCash: t.cashFunds,
+        approved: false,
+        approvedBy: ""
+      });
+      saveState();
+      renderApp();
+      showToast("Reconciliation added.", "success");
+    }
+
+    function approveRec(id) {
+      const u = currentUser();
+      if (u?.role !== "team_leader") return;
+      const rec = state.reconciliations.find(x => x.id === id);
+      if (rec) {
+        rec.approved = true;
+        rec.approvedBy = u.name;
+        saveState();
+        renderApp();
+        showToast("Reconciliation approved.", "success");
+      }
+    }
+
+    function renderRevenue(ws) {
+      const t = getTotals();
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ከክልል መርጃ</div><div class="text-lg font-extrabold text-emerald-950 mt-1">${fmtBirr(t.regionalGrant)}</div></div>
+            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ገቢዎች</div><div class="text-lg font-extrabold text-amber-800 mt-1">${fmtBirr(t.internalRevenue)}</div></div>
+            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ባንክ ላይ ያለ</div><div class="text-lg font-extrabold text-teal-900 mt-1">${fmtBirr(t.bankFunds)}</div></div>
+            <div class="card p-4"><div class="text-xs font-bold text-slate-500">ካዝና ላይ ያለ</div><div class="text-lg font-extrabold text-emerald-900 mt-1">${fmtBirr(t.cashFunds)}</div></div>
+          </div>
+
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ገቢ / Revenue</h2>
+            <form onsubmit="addRev(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+              <select id="r-src" class="field-select">
+                <option value="ከክልል መርጃ">ከክልል መርጃ</option>
+                <option value="ገቢዎች">ገቢዎች</option>
+              </select>
+              <select id="r-cus" class="field-select">
+                <option value="ባንክ ላይ ያለ">ባንክ ላይ ያለ</option>
+                <option value="ካዝና ላይ ያለ">ካዝና ላይ ያለ</option>
+              </select>
+              <select id="r-off" class="field-select">
+                ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+              </select>
+              <input id="r-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
+              <button type="submit" class="btn-primary">➕ Save</button>
+            </form>
+
+            <div class="overflow-x-auto">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>Date</th><th>Source</th><th>Custody</th><th>Office</th><th class="text-right">Amount</th></tr>
+                </thead>
+                <tbody>
+                  ${state.revenues.map((r, i) => `
+                    <tr>
+                      <td>${i + 1}</td>
+                      <td>${r.date}</td>
+                      <td class="font-bold">${r.source}</td>
+                      <td>${r.custody}</td>
+                      <td>${officeText(r.officeCode)}</td>
+                      <td class="text-right font-bold">${fmtBirr(r.amount)}</td>
+                    </tr>
+                  `).join("")}
+                  <tr class="total-row">
+                    <td colspan="5" class="text-right">ድምር / Total</td>
+                    <td class="text-right">${fmtBirr(t.totalRevenue)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addRev(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      state.revenues.unshift({
+        id: "REV-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        source: document.getElementById("r-src").value,
+        custody: document.getElementById("r-cus").value,
+        officeCode: document.getElementById("r-off").value,
+        amount: Number(document.getElementById("r-amt").value) || 0
+      });
+      saveState();
+      renderApp();
+      showToast("Revenue saved.", "success");
+    }
+
+    function renderExpenditure(ws) {
+      const t = getTotals();
+      ws.innerHTML = `
+        <div class="card p-5 space-y-4">
+          <h2 class="text-base font-extrabold text-emerald-950">ወጪ / Expenditure</h2>
+          <form onsubmit="addExp(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 no-print">
+            <select id="x-off" class="field-select">
+              ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+            </select>
+            <input id="x-desc" type="text" required class="field-input" placeholder="Description / ዝርዝር" />
+            <input id="x-amt" type="number" step="0.01" min="0.01" required class="field-input" placeholder="Amount (Birr)" />
+            <button type="submit" class="btn-primary">➕ Save</button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Date</th><th>Office</th><th>Description</th><th class="text-right">Amount</th></tr>
+              </thead>
+              <tbody>
+                ${state.expenditures.map((x, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td>${x.date}</td>
+                    <td>${officeText(x.officeCode)}</td>
+                    <td>${x.description}</td>
+                    <td class="text-right font-bold">${fmtBirr(x.amount)}</td>
+                  </tr>
+                `).join("")}
+                <tr class="total-row">
+                  <td colspan="4" class="text-right">ድምር / Total</td>
+                  <td class="text-right">${fmtBirr(t.expTotal)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addExp(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const off = document.getElementById("x-off").value;
+      state.expenditures.unshift({
+        id: "EXP-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        officeCode: off,
+        budgetCode: off,
+        description: document.getElementById("x-desc").value.trim(),
+        amount: Number(document.getElementById("x-amt").value) || 0
+      });
+      saveState();
+      renderApp();
+      showToast("Expenditure saved.", "success");
+    }
+
+    let cfFilter = "ALL";
+
+    function renderCashflow(ws) {
+      const cf = getCashflowRows(cfFilter);
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-emerald-950">Cashflow (በየጽ/ቤት • 7 Categories)</h2>
+              <div class="flex gap-2 no-print">
+                <select onchange="cfFilter=this.value;renderApp()" class="field-select w-auto text-xs font-bold">
+                  <option value="ALL" ${cfFilter === "ALL" ? "selected" : ""}>All 34 Offices</option>
+                  ${WOREDA_OFFICES.map(o => `<option value="${o.code}" ${cfFilter === o.code ? "selected" : ""}>${officeText(o.code)}</option>`).join("")}
+                </select>
+                <button type="button" onclick="exportCfCsv()" class="btn-secondary text-xs">⬇ CSV</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
+              <form onsubmit="saveCfBudget(event)" class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+                <div class="text-xs font-extrabold text-emerald-950">ጠቅላላ በጀት / Set Annual Budget</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <select id="cfb-off" class="field-select text-xs">
+                    ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+                  </select>
+                  <select id="cfb-cat" class="field-select text-xs">
+                    ${CASHFLOW_CATEGORIES.map(c => `<option value="${c.code}">${categoryText(c.code)}</option>`).join("")}
+                  </select>
+                  <input id="cfb-amt" type="number" step="0.01" min="0" required class="field-input text-xs" placeholder="ጠቅላላ በጀት" />
+                </div>
+                <button type="submit" class="btn-primary text-xs">💾 Save Budget (÷ 12)</button>
+              </form>
+
+              <form onsubmit="addCfExpense(event)" class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2.5">
+                <div class="text-xs font-extrabold text-amber-950">የበጀት ወጪ / Record Cashflow Expense</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <select id="cfe-off" class="field-select text-xs">
+                    ${WOREDA_OFFICES.map(o => `<option value="${o.code}">${officeText(o.code)}</option>`).join("")}
+                  </select>
+                  <select id="cfe-cat" onchange="toggleCfOther()" class="field-select text-xs">
+                    ${CASHFLOW_CATEGORIES.map(c => `<option value="${c.code}">${categoryText(c.code)}</option>`).join("")}
+                  </select>
+                  <input id="cfe-amt" type="number" step="0.01" min="0.01" required class="field-input text-xs" placeholder="የበጀት ወጪ" />
+                </div>
+                <input id="cfe-other" type="text" class="field-input text-xs hidden" placeholder="ሌላ ካለ — Specify / ዝርዝር" />
+                <button type="submit" class="btn-gold text-xs">➕ Record Expense</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card p-4 overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ጽ/ቤት / Office</th>
+                  <th>አርዕስት / Category</th>
+                  <th class="text-right">ጠቅላላ በጀት</th>
+                  <th class="text-right">ለ12 ወር (÷ 12)</th>
+                  <th class="text-right">የበጀት ወጪ</th>
+                  <th class="text-right">ቀሪ</th>
+                  <th>ሌላ ካለ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${cf.rows.map((r, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td class="font-semibold whitespace-nowrap">${r.officeCode} — ${r.officeName}</td>
+                    <td class="font-bold whitespace-nowrap">${r.categoryCode} — ${r.categoryName}</td>
+                    <td class="text-right">${fmtBirr(r.budget)}</td>
+                    <td class="text-right">${fmtBirr(r.perMonth)}</td>
+                    <td class="text-right">${fmtBirr(r.spent)}</td>
+                    <td class="text-right font-bold">${fmtBirr(r.remaining)}</td>
+                    <td class="text-xs">${r.note || "—"}</td>
+                  </tr>
+                `).join("")}
+                <tr class="total-row">
+                  <td colspan="3" class="text-right">ድምር / Total</td>
+                  <td class="text-right">${fmtBirr(cf.totals.sumBudget)}</td>
+                  <td class="text-right">${fmtBirr(cf.totals.sumMonthly)}</td>
+                  <td class="text-right">${fmtBirr(cf.totals.sumSpent)}</td>
+                  <td class="text-right">${fmtBirr(cf.totals.sumRemaining)}</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      toggleCfOther();
+    }
+
+    function toggleCfOther() {
+      const sel = document.getElementById("cfe-cat")?.value;
+      const inp = document.getElementById("cfe-other");
+      if (inp) inp.classList.toggle("hidden", sel !== "CF-07");
+    }
+
+    function saveCfBudget(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const off = document.getElementById("cfb-off").value;
+      const cat = document.getElementById("cfb-cat").value;
+      const amt = Number(document.getElementById("cfb-amt").value) || 0;
+      if (!state.cashflowBudgets[off]) state.cashflowBudgets[off] = {};
+      state.cashflowBudgets[off][cat] = amt;
+      saveState();
+      renderApp();
+      showToast("Cashflow budget saved.", "success");
+    }
+
+    function addCfExpense(e) {
+      e.preventDefault();
+      if (!allowWrite()) return;
+      const off = document.getElementById("cfe-off").value;
+      const cat = document.getElementById("cfe-cat").value;
+      const amt = Number(document.getElementById("cfe-amt").value) || 0;
+      const other = cat === "CF-07" ? (document.getElementById("cfe-other")?.value || "").trim() : "";
+      if (amt <= 0) return;
+      state.cashflowExpenses.unshift({
+        id: "CFE-" + Date.now().toString().slice(-4),
+        date: new Date().toISOString().slice(0, 10),
+        officeCode: off,
+        categoryCode: cat,
+        otherDetail: other,
+        amount: amt
+      });
+      saveState();
+      renderApp();
+      showToast("Cashflow expense recorded.", "success");
+    }
+
+    function exportCfCsv() {
+      const cf = getCashflowRows(cfFilter);
+      exportCsv(
+        "cashflow_per_office.csv",
+        ["#", "Office Code", "Office Name", "Category Code", "Category", "Total Budget", "Per 12 Months", "Expenditure", "Remaining", "Other"],
+        cf.rows.map((r, i) => [i + 1, r.officeCode, r.officeName, r.categoryCode, r.categoryName, r.budget.toFixed(2), r.perMonth.toFixed(2), r.spent.toFixed(2), r.remaining.toFixed(2), r.note])
+      );
+    }
+
+    function renderReports(ws, u) {
+      if (u.role === "cashier") {
+        renderCashierView(ws, u);
+        return;
+      }
+      const t = getTotals();
+      const cf = getCashflowRows("ALL");
+      ws.innerHTML = `
+        <div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-emerald-950">ሪፖርት / Summary Report</h2>
+            <button type="button" onclick="window.print()" class="btn-gold text-xs no-print">🖨️ Print A4 Landscape</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Item</th><th class="text-right">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Total Revenue</td><td class="text-right font-bold">${fmtBirr(t.totalRevenue)}</td></tr>
+              <tr><td>General Expenditure</td><td class="text-right font-bold">${fmtBirr(t.expTotal)}</td></tr>
+              <tr><td>Cashflow Budget</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumBudget)}</td></tr>
+              <tr><td>Cashflow Expenditure</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumSpent)}</td></tr>
+              <tr><td>Cashflow Remaining</td><td class="text-right font-bold">${fmtBirr(cf.totals.sumRemaining)}</td></tr>
+              <tr><td>Payroll Net Pay</td><td class="text-right font-extrabold">${fmtBirr(t.payroll.netPay)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderPeriod(ws, u) {
+      const isTL = u.role === "team_leader";
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ጊዜ መክፈት/መዝጋት &amp; Registration Lock</h2>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" ${!isTL ? "disabled" : ""} onclick="setPeriod(true)" class="btn-primary text-xs">🔓 Open Period</button>
+              <button type="button" ${!isTL ? "disabled" : ""} onclick="setPeriod(false)" class="btn-danger text-xs">🔒 Close Period</button>
+              <button type="button" ${!isTL ? "disabled" : ""} onclick="setRegLock(false)" class="btn-gold text-xs">🔓 Registration Open</button>
+              <button type="button" ${!isTL ? "disabled" : ""} onclick="setRegLock(true)" class="btn-secondary text-xs">🔒 Registration Locked</button>
+              ${!isTL ? `<button type="button" onclick="reqPerm()" class="btn-gold text-xs">📩 Request Permission</button>` : ""}
+            </div>
+          </div>
+
+          <div class="card p-5 overflow-x-auto">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Permission Requests</h3>
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Requester</th><th>Reason</th><th>Status</th><th class="no-print">Action</th></tr></thead>
+              <tbody>
+                ${state.permissionRequests.map(req => `
+                  <tr>
+                    <td class="font-mono font-bold">${req.id}</td>
+                    <td>${req.requester}</td>
+                    <td>${req.reason}</td>
+                    <td>${req.status}</td>
+                    <td class="no-print">
+                      ${isTL && req.status === "pending" ? `
+                        <button type="button" onclick="decideReq('${req.id}','approved')" class="btn-primary px-2.5 py-1 text-xs">Approve</button>
+                        <button type="button" onclick="decideReq('${req.id}','rejected')" class="btn-danger px-2.5 py-1 text-xs">Reject</button>
+                      ` : "—"}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPeriod(isOpen) {
+      if (currentUser()?.role !== "team_leader") return;
+      state.period.isOpen = isOpen;
+      saveState();
+      renderApp();
+      showToast(isOpen ? "Period opened." : "Period closed.", "info");
+    }
+
+    function setRegLock(locked) {
+      if (currentUser()?.role !== "team_leader") return;
+      state.period.registrationLocked = locked;
+      saveState();
+      renderApp();
+      showToast(locked ? "Registration locked." : "Registration opened.", "info");
+    }
+
+    function reqPerm() {
+      const u = currentUser();
+      if (!u) return;
+      state.permissionRequests.unshift({
+        id: "REQ-" + Date.now().toString().slice(-4),
+        requester: `${u.name} (${u.role})`,
+        action: "Access Request",
+        reason: "Permission requested for period/registration",
+        status: "pending"
+      });
+      saveState();
+      renderApp();
+      showToast("Permission request sent.", "success");
+    }
+
+    function decideReq(id, status) {
+      if (currentUser()?.role !== "team_leader") return;
+      const req = state.permissionRequests.find(x => x.id === id);
+      if (req) {
+        req.status = status;
+        if (status === "approved") {
+          state.period.isOpen = true;
+          state.period.registrationLocked = false;
+        }
+        saveState();
+        renderApp();
+        showToast(`Request ${status}.`, "success");
+      }
+    }
+
+    function renderSettings(ws, u) {
+      if (u.role !== "team_leader") {
+        renderDashboard(ws, u);
+        return;
+      }
+      const sync = state.onlineSync || { endpointUrl: "", authToken: "", lastSyncAt: "", lastSyncStatus: "Offline Ready" };
+      ws.innerHTML = `
+        <div class="space-y-5">
+          <div class="card p-5 space-y-4">
+            <h2 class="text-base font-extrabold text-emerald-950">ቅንብር / Settings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+                <div class="text-xs font-extrabold">Office Logo</div>
+                <div class="flex items-center gap-3">
+                  ${renderSeal(64)}
+                  <div class="space-y-1.5">
+                    <label class="btn-secondary text-xs cursor-pointer">
+                      Upload Logo
+                      <input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" />
+                    </label>
+                    <button type="button" onclick="resetLogo()" class="btn-secondary text-xs">Reset Seal</button>
+                  </div>
+                </div>
+              </div>
+              <form onsubmit="savePeriodLabel(event)" class="p-4 rounded-xl border border-slate-200 space-y-2.5">
+                <div class="text-xs font-extrabold">Period Label</div>
+                <input id="p-label-inp" type="text" value="${state.period.label}" class="field-input text-xs" required />
+                <button type="submit" class="btn-primary text-xs">Save Period</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-emerald-950">Online Sync &amp; Cloud Backup / የኦንላይን ማመሳሰያና መጠባበቂያ</h3>
+                <p class="text-xs text-slate-500">
+                  Works seamlessly offline. Configure an optional REST or Firebase Realtime Database JSON endpoint to push/pull shared snapshots, or export/import JSON backups.
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
+                Status: ${sync.lastSyncStatus || "Offline Ready"}${sync.lastSyncAt ? ` (${sync.lastSyncAt})` : ""}
+              </span>
+            </div>
+
+            <form onsubmit="saveSyncConfig(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Firebase / REST Endpoint URL (optional)</label>
+                <input id="sync-url-inp" type="url" value="${sync.endpointUrl || ""}" class="field-input text-xs" placeholder="https://your-project.firebaseio.com/awra-finance.json" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Bearer Token / Auth Secret (optional)</label>
+                <input id="sync-token-inp" type="password" value="${sync.authToken || ""}" class="field-input text-xs" placeholder="Optional auth token" />
+              </div>
+              <div class="md:col-span-3 flex flex-wrap gap-2 pt-1">
+                <button type="submit" class="btn-primary text-xs">💾 Save Endpoint</button>
+                <button type="button" onclick="pushOnlineSnapshot()" class="btn-gold text-xs">⬆ Push to Online</button>
+                <button type="button" onclick="pullOnlineSnapshot()" class="btn-secondary text-xs">⬇ Pull from Online</button>
+                <button type="button" onclick="exportJsonSnapshot()" class="btn-secondary text-xs">📦 Export JSON Backup</button>
+                <label class="btn-secondary text-xs cursor-pointer">
+                  📥 Import JSON Backup
+                  <input type="file" accept=".json,application/json" onchange="importJsonSnapshot(event)" class="hidden" />
+                </label>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveSyncConfig(e) {
+      e.preventDefault();
+      if (currentUser()?.role !== "team_leader") return;
+      const endpointUrl = document.getElementById("sync-url-inp").value.trim();
+      const authToken = document.getElementById("sync-token-inp").value.trim();
+      state.onlineSync = {
+        ...state.onlineSync,
+        endpointUrl,
+        authToken,
+        lastSyncStatus: endpointUrl ? "Endpoint Configured" : "Offline Only"
+      };
+      saveState();
+      renderApp();
+      showToast("Sync configuration saved.", "success");
+    }
+
+    function buildSnapshotPayload() {
+      return {
+        exportedAt: new Date().toISOString(),
+        office: "Awra Da/Ma/Ma/Da/Ku/Buxa | አውራ ወረዳ ፋይ/ኢኮ/ልማት ፅ/ቤት | Awra Woreda Finance Office",
+        period: state.period,
+        users: state.users,
+        permissionRequests: state.permissionRequests,
+        employees: state.employees,
+        payrollSignoffs: state.payrollSignoffs,
+        revenues: state.revenues,
+        expenditures: state.expenditures,
+        cashflowBudgets: state.cashflowBudgets,
+        cashflowExpenses: state.cashflowExpenses,
+        reconciliations: state.reconciliations
+      };
+    }
+
+    function applySnapshotPayload(data) {
+      if (!data || typeof data !== "object") {
+        throw new Error("Invalid snapshot format");
+      }
+      const def = buildDefaultState();
+      state = {
+        ...state,
+        period: data.period ? { ...def.period, ...data.period } : state.period,
+        users: Array.isArray(data.users) && data.users.length ? data.users : state.users,
+        permissionRequests: Array.isArray(data.permissionRequests) ? data.permissionRequests : state.permissionRequests,
+        employees: Array.isArray(data.employees) ? data.employees : state.employees,
+        payrollSignoffs: data.payrollSignoffs ? { ...def.payrollSignoffs, ...data.payrollSignoffs } : state.payrollSignoffs,
+        revenues: Array.isArray(data.revenues) ? data.revenues : state.revenues,
+        expenditures: Array.isArray(data.expenditures) ? data.expenditures : state.expenditures,
+        cashflowBudgets: data.cashflowBudgets && typeof data.cashflowBudgets === "object" ? data.cashflowBudgets : state.cashflowBudgets,
+        cashflowExpenses: Array.isArray(data.cashflowExpenses) ? data.cashflowExpenses : state.cashflowExpenses,
+        reconciliations: Array.isArray(data.reconciliations) ? data.reconciliations : state.reconciliations
+      };
+      saveState();
+    }
+
+    async function pushOnlineSnapshot() {
+      if (currentUser()?.role !== "team_leader") return;
+      const url = (state.onlineSync?.endpointUrl || "").trim();
+      if (!url) {
+        showToast("Enter an endpoint URL first, or use Export JSON Backup.", "warn");
+        return;
+      }
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.onlineSync.authToken) {
+          headers["Authorization"] = `Bearer ${state.onlineSync.authToken}`;
+        }
+        const res = await fetch(url, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(buildSnapshotPayload())
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.onlineSync.lastSyncAt = new Date().toLocaleString();
+        state.onlineSync.lastSyncStatus = "Synced (Push OK)";
+        saveState();
+        renderApp();
+        showToast("Data pushed to online endpoint.", "success");
+      } catch (err) {
+        console.error("Push error:", err);
+        state.onlineSync.lastSyncStatus = "Offline / Push Failed";
+        saveState();
+        renderApp();
+        showToast("Online push failed; local offline data is safe.", "warn");
+      }
+    }
+
+    async function pullOnlineSnapshot() {
+      if (currentUser()?.role !== "team_leader") return;
+      const url = (state.onlineSync?.endpointUrl || "").trim();
+      if (!url) {
+        showToast("Enter an endpoint URL first, or use Import JSON Backup.", "warn");
+        return;
+      }
+      try {
+        const headers = {};
+        if (state.onlineSync.authToken) {
+          headers["Authorization"] = `Bearer ${state.onlineSync.authToken}`;
+        }
+        const res = await fetch(url, { method: "GET", headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applySnapshotPayload(data);
+        state.onlineSync.lastSyncAt = new Date().toLocaleString();
+        state.onlineSync.lastSyncStatus = "Synced (Pull OK)";
+        saveState();
+        renderApp();
+        showToast("Latest online data pulled and saved offline.", "success");
+      } catch (err) {
+        console.error("Pull error:", err);
+        state.onlineSync.lastSyncStatus = "Offline / Pull Failed";
+        saveState();
+        renderApp();
+        showToast("Could not reach online endpoint; continuing offline.", "warn");
+      }
+    }
+
+    function exportJsonSnapshot() {
+      try {
+        const blob = new Blob([JSON.stringify(buildSnapshotPayload(), null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `awra_woreda_finance_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("JSON backup exported.", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to export JSON backup.", "error");
+      }
+    }
+
+    function importJsonSnapshot(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (currentUser()?.role !== "team_leader") {
+        ev.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const parsed = JSON.parse(String(evt.target.result || "{}"));
+          applySnapshotPayload(parsed);
+          renderApp();
+          showToast("JSON backup restored.", "success");
+        } catch (err) {
+          console.error(err);
+          showToast("Invalid JSON backup file.", "error");
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    function resetLogo() {
+      state.customLogoDataUrl = null;
+      saveState();
+      renderApp();
+      showToast("Official seal restored.", "success");
+    }
+
+    function savePeriodLabel(e) {
+      e.preventDefault();
+      state.period.label = document.getElementById("p-label-inp").value.trim();
+      saveState();
+      renderApp();
+      showToast("Period updated.", "success");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderApp);
+  </script>
+</body>
+</html>
