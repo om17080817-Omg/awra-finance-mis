@@ -2640,3 +2640,71 @@
   </script>
 </body>
 </html>
+function calcProgressiveTax(basic) {
+  const b = Number(basic) || 0;
+  if (b <= 0) return 0;
+  if (b > 14000) return Math.max(0, 0.35 * b - 2050);
+  if (b > 10001) return Math.max(0, 0.30 * b - 1350);
+  if (b > 7001)  return Math.max(0, 0.25 * b - 850);
+  if (b > 4001)  return Math.max(0, 0.20 * b - 500);
+  if (b > 2001)  return Math.max(0, 0.15 * b - 300);
+  return 0;
+}
+
+function calcPayrollItem(emp) {
+  const basic = Number(emp.basicSalary) || 0;
+  const extra = Number(emp.extraDeduction) || 0;
+
+  // 1. መነሻ ደመወዝ + 11% ጡረታ = ጠቅላላ ደሞዝ
+  const pension11 = basic * 0.11;
+  const grossSalary = basic + pension11;
+
+  // 2. ተቀናናሾች (ግብር + 18% ጡረታ + 1% አፋር ልማት + 1% HIV + 1% Sport + ሌላ ካለ)
+  const incomeTax = calcProgressiveTax(basic);
+  const pension18 = basic * 0.18;
+  const afarDev1 = basic * 0.01;
+  const hiv1 = basic * 0.01;
+  const sport1 = basic * 0.01;
+
+  const totalDeductions = incomeTax + pension18 + afarDev1 + hiv1 + sport1 + extra;
+
+  // 3. የተጣራ ደሞዝ
+  const netPay = grossSalary - totalDeductions;
+
+  return {
+    basic,
+    pension11,
+    grossSalary,
+    incomeTax,
+    pension18,
+    afarDev1,
+    hiv1,
+    sport1,
+    extra,
+    totalDeductions,
+    netPay
+  };
+}
+    <!-- በሰንጠረዡ ራስጌ (thead) መጨረሻ -->
+<th>የተጣራ ደሞዝ</th>
+<th>ፊርማ (Signature)</th>
+
+<!-- በእያንዳንዱ ሰራተኛ ረድፍ (tbody) መጨረሻ -->
+<td><strong>${r.netPay.toFixed(2)}</strong></td>
+<td style="min-width:110px; border-bottom:1px dashed #666;"></td>
+
+<!-- ከሰንጠረዡ በታች የማጽደቂያ ፊርማ ቦታ -->
+<div class="print-signature-block" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:24px; text-align:center;">
+  <div>
+    <div><strong>ያዘጋጀው (ሂሳብ ባለሙያ)</strong></div>
+    <div style="margin-top:28px; border-top:1px solid #333; padding-top:4px;">ስምና ፊርማ / ቀን</div>
+  </div>
+  <div>
+    <div><strong>ያረጋገጠው (ገንዘብ ያዥ)</strong></div>
+    <div style="margin-top:28px; border-top:1px solid #333; padding-top:4px;">ስምና ፊርማ / ቀን</div>
+  </div>
+  <div>
+    <div><strong>ያጸደቀው (የቡድን መሪ)</strong></div>
+    <div style="margin-top:28px; border-top:1px solid #333; padding-top:4px;">ስምና ፊርማ / ቀን</div>
+  </div>
+</div>
