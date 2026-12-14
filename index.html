@@ -339,7 +339,51 @@
       .print-only-header { display: block !important; margin-bottom: 8px !important; padding-bottom: 6px !important; border-bottom: 2px solid #065f46 !important; }
       .print-signature-block { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; padding-top: 10px; font-size: 9pt; break-inside: avoid !important; }
     }
-  </style>
+  </style<!-- በ <style> ውስጥ ጨምር -->
+<style>
+  .app-shell { display: flex; min-height: calc(100vh - 95px); }
+  aside.side-nav {
+    width: 235px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .side-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #374151;
+    cursor: pointer;
+  }
+  .side-nav-btn:hover, .side-nav-btn.active {
+    background: #ecfdf5;
+    color: #065f46;
+  }
+  @media print { aside.side-nav { display: none !important; } }
+</style>
+
+<!-- <main class="container"> ከመጀመሩ በፊት ጨምር -->
+<div class="app-shell">
+  <aside class="side-nav no-print" id="left-sidebar">
+    <button type="button" class="side-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">📊 Dashboard (ዳሽቦርድ)</button>
+    <button type="button" class="side-nav-btn" data-tab="offices" onclick="switchTab('offices', this)">🏢 34 ጽ/ቤቶች & Cashflow</button>
+    <button type="button" class="side-nav-btn" data-tab="employees" onclick="switchTab('employees', this)">👥 ሰራተኞች</button>
+    <button type="button" class="side-nav-btn" data-tab="payroll" onclick="switchTab('payroll', this)">💵 ደመወዝ & Payroll</button>
+    <button type="button" class="side-nav-btn" data-tab="revenue" onclick="switchTab('revenue', this)">📈 ገቢ ምዝገባ</button>
+    <button type="button" class="side-nav-btn" data-tab="expenditure" onclick="switchTab('expenditure', this)">📉 ወጪ ምዝገባ</button>
+    <button type="button" class="side-nav-btn" data-tab="reports" onclick="switchTab('reports', this)">🖨️ ሪፖርት & በጀት ቀሪ</button>
+    <button type="button" class="side-nav-btn" data-tab="all-settings" onclick="switchTab('all-settings', this)">⚙️ All Settings</button>
+    <button type="button" class="side-nav-btn" data-tab="approve-recon" onclick="switchTab('approve-recon', this)">✅ Approve & Reconciliation</button>
+  </aside>>
 </head>
 <body>
   <div id="toast-container" aria-live="polite"></div>
@@ -431,7 +475,91 @@
 
     <main class="container">
       <!-- 1. DASHBOARD -->
-      <section id="tab-dashboard" class="tab-panel active">
+      <section id="tab-dashboard" class="tab-panel active"<!-- All Settings Panel -->
+<section id="tab-all-settings" class="tab-panel">
+  <div class="card">
+    <div class="card-header"><h3>⚙️ All Settings (አጠቃላይ ቅንብሮች)</h3></div>
+    <div class="form-grid">
+      <div>
+        <label>የተቋም / የወረዳ ስም (Header Title)</label>
+        <input type="text" id="set-org-title" placeholder="የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት" />
+      </div>
+      <div>
+        <label>የገንዘብ ምልክት (Currency)</label>
+        <input type="text" id="set-currency" value="ETB" />
+      </div>
+      <div>
+        <label>የሪፖርት ህትመት ወረቀት</label>
+        <select id="set-paper">
+          <option value="A4 Landscape">A4 Landscape</option>
+          <option value="A4 Portrait">A4 Portrait</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="saveAllSettings()">💾 ቅንብሮች አስቀምጥ</button>
+  </div>
+</section>
+
+<!-- Approve & Reconciliation Panel -->
+<section id="tab-approve-recon" class="tab-panel">
+  <div class="card">
+    <div class="card-header"><h3>✅ Approve & Reconciliation (ማጽደቂያ እና ማመሳከሪያ)</h3></div>
+    <div class="form-grid">
+      <div><label>ጠቅላላ Cashflow</label><input type="text" id="rec-cf" readonly /></div>
+      <div><label>ጠቅላላ ገቢ (Revenues)</label><input type="text" id="rec-rev" readonly /></div>
+      <div><label>ጠቅላላ ወጪ (Expenditures)</label><input type="text" id="rec-exp" readonly /></div>
+      <div><label>የማመሳከሪያ ልዩነት (Cashflow + Rev - Exp)</label><input type="text" id="rec-diff" readonly /></div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+      <button type="button" class="btn btn-primary" onclick="runReconciliationCheck()">🔄 አሁን አመሳክር (Reconcile)</button>
+      <button type="button" class="btn btn-outline" onclick="approveCurrentPeriod()">✅ የወቅቱን ሪፖርት አጽድቅ (Approve)</button>
+    </div>
+    <p id="recon-result-msg" style="margin-top:12px; font-weight:600;"></p>
+  </div>
+</section>
+
+<script>
+  function saveAllSettings() {
+    state.settings = {
+      orgTitle: document.getElementById('set-org-title').value.trim() || 'የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት',
+      currency: document.getElementById('set-currency').value.trim() || 'ETB',
+      paper: document.getElementById('set-paper').value
+    };
+    const h2 = document.querySelector('header.topbar h2');
+    if (h2) h2.textContent = state.settings.orgTitle + ' — Finance & Payroll MIS';
+    saveState();
+    notify('All Settings ተቀምጠዋል።');
+  }
+
+  function runReconciliationCheck() {
+    const cf = getTotalAllCashflow();
+    const rev = (state.revenues || []).reduce((s, r) => s + Number(r.amount || 0), 0);
+    const exp = (state.expenditures || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+    const netBalance = (cf + rev) - exp;
+    document.getElementById('rec-cf').value = fmt(cf);
+    document.getElementById('rec-rev').value = fmt(rev);
+    document.getElementById('rec-exp').value = fmt(exp);
+    document.getElementById('rec-diff').value = fmt(netBalance);
+    document.getElementById('recon-result-msg').textContent =
+      `ማመሳከሪያ ተጠናቋል፡ የተጣራ ቀሪ (Cashflow + ገቢ - ወጪ) = ${fmt(netBalance)}`;
+  }
+
+  function approveCurrentPeriod() {
+    if (!isTeamLeader()) {
+      notify('ማጽደቅ የሚችለው Team Leader ብቻ ነው።', true);
+      return;
+    }
+    state.approvedPeriod = {
+      period: `${state.period.year} - ${state.period.month} - ${state.period.week}`,
+      approvedBy: currentUser.name,
+      approvedAt: new Date().toLocaleString()
+    };
+    saveState();
+    document.getElementById('recon-result-msg').textContent =
+      `✅ ጸድቋል (${state.approvedPeriod.period}) በ ${state.approvedPeriod.approvedBy}`;
+    notify('የወቅቱ ሪፖርት ጸድቋል።');
+  }
+</script>>
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-title">ጠቅላላ ጽ/ቤቶች (Offices)</div>
@@ -791,6 +919,52 @@
 
       <!-- 7. REPORTS & BUDGET REMAINING -->
       <section id="tab-reports" class="tab-panel">
+        <!-- በ #tab-reports ውስጥ ከ #report-content በታች ጨምር -->
+<div id="detailed-rev-exp-reports" style="margin-top:16px;">
+  <h4>📈 የገቢ ሪፖርት በግል እና በዝርዝር (Individual & Detailed Revenue)</h4>
+  <div class="table-wrap" style="margin-top:6px;">
+    <table>
+      <thead><tr><th>ደረሰኝ</th><th>ጽ/ቤት</th><th>ምንጭ</th><th>ወር / ሳምንት</th><th>ቀን</th><th>መጠን</th></tr></thead>
+      <tbody id="rep-rev-detail-tbody"></tbody>
+    </table>
+  </div>
+
+  <h4 style="margin-top:16px;">📉 የወጪ ሪፖርት በግል እና በዝርዝር (Individual & Detailed Expenditure)</h4>
+  <div class="table-wrap" style="margin-top:6px;">
+    <table>
+      <thead><tr><th>ቫውቸር</th><th>ጽ/ቤት</th><th>ኮድ</th><th>የወሰደው ሰው</th><th>ምክንያት</th><th>ቀን</th><th>መጠን</th></tr></thead>
+      <tbody id="rep-exp-detail-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function renderIndividualAndDetailedRevExp(selMonth = 'ALL', selWeek = 'ALL') {
+    const revs = (state.revenues || []).filter(r =>
+      (selMonth === 'ALL' || r.month === selMonth) &&
+      (selWeek === 'ALL' || r.week === selWeek)
+    );
+    const exps = (state.expenditures || []).filter(x =>
+      (selMonth === 'ALL' || x.month === selMonth) &&
+      (selWeek === 'ALL' || x.week === selWeek)
+    );
+
+    const revBody = document.getElementById('rep-rev-detail-tbody');
+    const expBody = document.getElementById('rep-exp-detail-tbody');
+
+    if (revBody) {
+      revBody.innerHTML = revs.length
+        ? revs.map(r => `<tr><td>${r.ref}</td><td>${r.office}</td><td>${r.source}</td><td>${r.month || ''} / ${r.week || ''}</td><td>${r.date}</td><td><strong>${fmt(r.amount)}</strong></td></tr>`).join('')
+        : `<tr><td colspan="6" style="text-align:center;">የተመዘገበ ገቢ የለም።</td></tr>`;
+    }
+
+    if (expBody) {
+      expBody.innerHTML = exps.length
+        ? exps.map(x => `<tr><td>${x.ref}</td><td>${x.office}</td><td>${x.code || '-'}</td><td>${x.recipient || '-'}</td><td>${x.purpose}</td><td>${x.date}</td><td><strong>${fmt(x.amount)}</strong></td></tr>`).join('')
+        : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ወጪ የለም።</td></tr>`;
+    }
+  }
+</script>
         <div class="card">
           <div class="card-header">
             <h3>🖨️ የወር፣ የሳምንት ሪፖርት እና የበጀት ቀሪ ድምር</h3>
@@ -870,7 +1044,17 @@
 
     const CASHFLOW_CODES = ['አባል', 'ነዳጅ', 'ስጦታ', 'ጥገና', 'ዘመቻ', 'ካፒታል', 'ሌላ ካለ'];
 
-    const WOREDA_34_OFFICES = [
+    const WOREDA_34_OFFICES = [// በ <script> ውስጥ ከ WOREDA_34_OFFICES በታች ጨምር
+const GOV_CODES_BY_INDEX = [
+  '0101', '0102', '0103', '0201', '0202', '0203', '0204', '0205', '0206', '0207',
+  '0301', '0302', '0303', '0401', '0402', '0403', '0404', '0405', '0406', '0407',
+  '0501', '0502', '0601', '0602', '0603', '0604', '0605', '0606', '0607', '0701',
+  '0702', '0703', '0704', '0705'
+];
+
+function getOfficeGovCode(officeIndex) {
+  return GOV_CODES_BY_INDEX[officeIndex] || String(1000 + officeIndex + 1);
+}
       { code: 'afgubaxe', name: 'አፈ-ጉባኤ ጽ/ቤት (Afegubae)' },
       { code: 'mestdadir', name: 'አስተዳደር ጽ/ቤት (Administration)' },
       { code: 'setoch', name: 'ሴቶችና ህጻናት ጽ/ቤት (Women & Children)' },
