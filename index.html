@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -39,7 +38,6 @@
       min-height: 100vh;
     }
 
-    /* Buttons */
     .btn {
       padding: 8px 13px;
       border: none;
@@ -62,7 +60,6 @@
     .btn-warning { background: var(--warning); color: #fff; }
     .btn-sm { padding: 5px 9px; font-size: 11.5px; }
 
-    /* Form Controls */
     input, select {
       width: 100%;
       padding: 8px 10px;
@@ -87,7 +84,6 @@
       color: var(--text-muted);
     }
 
-    /* Toast Notifications */
     #toast-container {
       position: fixed;
       top: 16px;
@@ -115,7 +111,6 @@
 
     .toast-msg.error { background: #7f1d1d; border-left-color: #f87171; }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -137,7 +132,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Login Screen */
     #login-screen {
       min-height: 100vh;
       display: flex;
@@ -266,11 +260,7 @@
       color: #991b1b;
     }
 
-    /* Sidebar & App Shell Layout */
-    .app-shell {
-      display: flex;
-      min-height: calc(100vh - 95px);
-    }
+    .app-shell { display: flex; min-height: calc(100vh - 95px); }
 
     aside.side-nav {
       width: 248px;
@@ -309,25 +299,10 @@
       transition: 0.15s;
     }
 
-    .side-nav-btn:hover {
-      background: #f0fdf4;
-      color: var(--primary-dark);
-    }
+    .side-nav-btn:hover { background: #f0fdf4; color: var(--primary-dark); }
+    .side-nav-btn.active { background: var(--primary-soft); color: var(--primary); border-left: 4px solid var(--primary); }
 
-    .side-nav-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-left: 4px solid var(--primary);
-    }
-
-    main.container {
-      flex: 1;
-      min-width: 0;
-      max-width: 1560px;
-      margin: 18px auto;
-      padding: 0 18px;
-    }
-
+    main.container { flex: 1; min-width: 0; max-width: 1560px; margin: 18px auto; padding: 0 18px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -417,7 +392,6 @@
 
     .print-only-header, .print-signature-block { display: none; }
 
-    /* Brand Logos & Watermark Styling */
     .brand-logo-left {
       height: 46px;
       width: 46px;
@@ -437,24 +411,9 @@
       background: #fff;
     }
 
-    .login-logos-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 12px;
-    }
-
-    .topbar-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .payroll-watermark-wrap {
-      position: relative;
-      overflow: hidden;
-    }
+    .login-logos-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 12px; }
+    .topbar-brand-group { display: flex; align-items: center; gap: 12px; }
+    .payroll-watermark-wrap { position: relative; overflow: hidden; }
 
     .payroll-watermark-img {
       position: absolute;
@@ -468,17 +427,8 @@
       z-index: 0;
     }
 
-    .payroll-watermark-wrap > *:not(.payroll-watermark-img) {
-      position: relative;
-      z-index: 1;
-    }
-
-    .print-header-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
+    .payroll-watermark-wrap > *:not(.payroll-watermark-img) { position: relative; z-index: 1; }
+    .print-header-flex { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 
     @media (max-width: 860px) {
       .app-shell { flex-direction: column; }
@@ -556,13 +506,13 @@
     </div>
   </div>
 
-  <!-- 1. LOGIN SCREEN & PUBLIC PORTAL LANDING -->
+  <!-- 1. LOGIN SCREEN -->
   <div id="login-screen">
     <div class="login-card">
       <div class="login-header">
         <div class="login-logos-row">
-          <img src="87352.jpg" alt="አውራ ወረዳ ፋይናንስ ጽ/ቤት ሎጎ" class="brand-logo-left" style="width:60px; height:60px;" onerror="this.style.display='none'" />
-          <img src="87922.jpg" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" style="width:82px; height:52px;" onerror="this.style.display='none'" />
+          <img data-brand-logo="left" alt="አውራ ወረዳ ፋይናንስ ጽ/ቤት ሎጎ" class="brand-logo-left" style="width:60px; height:60px; display:none;" />
+          <img data-brand-logo="right" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" style="width:82px; height:52px; display:none;" />
         </div>
         <div class="login-badge">34 OFFICES • AWRA WOREDA FINANCE & PAYROLL MIS PORTAL</div>
         <h1 style="font-size:21px; color:var(--primary-dark);">የወረዳ ፋይናንስና ደመወዝ አስተዳደር MIS</h1>
@@ -604,18 +554,20 @@
   <div id="app-screen">
     <header class="topbar">
       <div class="topbar-brand-group">
-        <img src="87352.jpg" alt="አውራ ወረዳ ፋይናንስ ጽ/ቤት ሎጎ" class="brand-logo-left" onerror="this.style.display='none'" />
+        <img data-brand-logo="left" alt="አውራ ወረዳ ፋይናንስ ጽ/ቤት ሎጎ" class="brand-logo-left" style="display:none;" />
         <div>
           <h2 id="header-org-title" style="font-size:16.5px;">የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት — Finance & Payroll MIS</h2>
           <span style="font-size:11.5px; color:#a7f3d0;">34 ጽ/ቤቶች • 6000/1000 ኮዶች • በጀት ዝውውር • PV & ቼክ • Model 19/22 • ሙሉ ፔሮል & Audit</span>
         </div>
-        <img src="87922.jpg" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" onerror="this.style.display='none'" />
+        <img data-brand-logo="right" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" style="display:none;" />
       </div>
       <div class="top-actions">
         <div class="user-pill">
           <span id="current-user-name">User</span>
           <span class="role-tag" id="current-user-role">Role</span>
         </div>
+        <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="syncStateToSupabase(true)">☁️ Cloud Sync</button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:#fff;" onclick="loadStateFromSupabase(true)">☁️ Pull Cloud</button>
         <label class="btn btn-outline btn-sm" style="background:#fff; margin:0; cursor:pointer;">
           📤 Import Office Employees (.xls/.xlsx/.csv)
           <input type="file" accept=".xls,.xlsx,.csv,.tsv" style="display:none;" onchange="handleExcelImport(event)" />
@@ -640,7 +592,6 @@
       <div id="leader-alert-box"></div>
     </div>
 
-    <!-- APP SHELL WITH LEFT SIDEBAR -->
     <div class="app-shell">
       <aside class="side-nav no-print" id="left-sidebar">
         <div class="side-nav-title">ዋና ምናሌ (Navigation)</div>
@@ -706,19 +657,14 @@
           </div>
         </section>
 
-        <!-- 2. 34 OFFICES & CASHFLOW PER CODE (÷ 12 MONTHS) -->
+        <!-- 2. 34 OFFICES -->
         <section id="tab-offices" class="tab-panel">
           <div class="card no-print" id="cf-form-card">
-            <div class="card-header">
-              <h3>💰 የጽ/ቤት በጀት / Cashflow በመንግስት 6000 ኮድ መሙያ (ለ12 ወር ይካፈላል)</h3>
-            </div>
+            <div class="card-header"><h3>💰 የጽ/ቤት በጀት / Cashflow በመንግስት 6000 ኮድ መሙያ (ለ12 ወር ይካፈላል)</h3></div>
             <form id="cashflow-code-form">
               <div class="form-grid">
                 <div><label>ጽ/ቤት (Office & Gov Code)</label><select id="cf-office" onchange="loadOfficeCodeCashflowInput()"></select></div>
-                <div>
-                  <label>የመንግስት ወጪ ኮድ (Gov 6000 Chart of Accounts)</label>
-                  <select id="cf-code" onchange="loadOfficeCodeCashflowInput()"></select>
-                </div>
+                <div><label>የመንግስት ወጪ ኮድ (Gov 6000 Chart of Accounts)</label><select id="cf-code" onchange="loadOfficeCodeCashflowInput()"></select></div>
                 <div><label>የተመዘገበ ዓመታዊ በጀት / Cashflow (ETB)</label><input type="number" id="cf-amount" step="0.01" min="0" value="0" required /></div>
                 <div><label>ወርሃዊ ድርሻ (÷ 12 ወር)</label><input type="text" id="cf-monthly-preview" readonly value="0.00 ETB" /></div>
               </div>
@@ -738,16 +684,8 @@
               <table>
                 <thead>
                   <tr>
-                    <th>ተ.ቁ</th>
-                    <th>መንግስታዊ ኮድ</th>
-                    <th>መለያ ኮድ</th>
-                    <th>የጽ/ቤቱ ስም</th>
-                    <th>Cashflow ድምር (በኮድ)</th>
-                    <th>ወርሃዊ Cashflow (÷ 12)</th>
-                    <th>የወጪ ድምር</th>
-                    <th>የበጀት ቀሪ ድምር</th>
-                    <th>የኮድ ዝርዝር (÷12)</th>
-                    <th class="no-print">እርምጃ</th>
+                    <th>ተ.ቁ</th><th>መንግስታዊ ኮድ</th><th>መለያ ኮድ</th><th>የጽ/ቤቱ ስም</th><th>Cashflow ድምር (በኮድ)</th>
+                    <th>ወርሃዊ Cashflow (÷ 12)</th><th>የወጪ ድምር</th><th>የበጀት ቀሪ ድምር</th><th>የኮድ ዝርዝር (÷12)</th><th class="no-print">እርምጃ</th>
                   </tr>
                 </thead>
                 <tbody id="offices-tbody"></tbody>
@@ -756,12 +694,10 @@
           </div>
         </section>
 
-        <!-- 2B. BUDGET TRANSFER (VIREMENT) -->
+        <!-- 2B. BUDGET TRANSFER -->
         <section id="tab-budget-transfer" class="tab-panel">
           <div class="card no-print" id="transfer-form-card">
-            <div class="card-header">
-              <h3>🔄 የበጀት ዝውውር መመዝገቢያ (Budget Transfer / Virement)</h3>
-            </div>
+            <div class="card-header"><h3>🔄 የበጀት ዝውውር መመዝገቢያ (Budget Transfer / Virement)</h3></div>
             <form id="budget-transfer-form">
               <div class="form-grid">
                 <div><label>የዝውውር ደብዳቤ ቁጥር (Ref No.)</label><input type="text" id="tr-ref" required placeholder="TR-2018-001" /></div>
@@ -785,17 +721,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>ደብዳቤ ቁጥር</th>
-                    <th>ከጽ/ቤት</th>
-                    <th>ከኮድ</th>
-                    <th>ወደ ጽ/ቤት</th>
-                    <th>ወደ ኮድ</th>
-                    <th>መጠን (ETB)</th>
-                    <th>ምክንያት</th>
-                    <th>ቀን</th>
-                    <th>የፈጸመው</th>
-                  </tr>
+                  <tr><th>ደብዳቤ ቁጥር</th><th>ከጽ/ቤት</th><th>ከኮድ</th><th>ወደ ጽ/ቤት</th><th>ወደ ኮድ</th><th>መጠን (ETB)</th><th>ምክንያት</th><th>ቀን</th><th>የፈጸመው</th></tr>
                 </thead>
                 <tbody id="budget-transfer-tbody"></tbody>
               </table>
@@ -852,17 +778,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>ተ.ቁ</th>
-                    <th>የሰራተኛ ስም</th>
-                    <th>ጽ/ቤት</th>
-                    <th>የስራ መደብ</th>
-                    <th>መነሻ ደመወዝ</th>
-                    <th>የስራ ቀናት</th>
-                    <th>የባንክ አካውንት</th>
-                    <th>ተጨማሪ ቁርጥ</th>
-                    <th class="no-print">ባንክ/ቁርጥ አርም</th>
-                  </tr>
+                  <tr><th>ተ.ቁ</th><th>የሰራተኛ ስም</th><th>ጽ/ቤት</th><th>የስራ መደብ</th><th>መነሻ ደመወዝ</th><th>የስራ ቀናት</th><th>የባንክ አካውንት</th><th>ተጨማሪ ቁርጥ</th><th class="no-print">ባንክ/ቁርጥ አርም</th></tr>
                 </thead>
                 <tbody id="employees-tbody"></tbody>
               </table>
@@ -875,15 +791,10 @@
           <div class="card no-print">
             <div class="card-header">
               <h3>💵 የደመወዝ ዝግጅት & Total Payroll Payment</h3>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="printFullTotalPayroll()">🖨️ Print Total Payroll (Full A4 Landscape)</button>
-              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printFullTotalPayroll()">🖨️ Print Total Payroll (Full A4 Landscape)</button>
             </div>
             <div class="form-grid" style="align-items:end;">
-              <div>
-                <label>ወር (Month)</label>
-                <select id="pay-month" onchange="generatePayroll()"></select>
-              </div>
+              <div><label>ወር (Month)</label><select id="pay-month" onchange="generatePayroll()"></select></div>
               <div>
                 <label>ሳምንት (Week)</label>
                 <select id="pay-week" onchange="generatePayroll()">
@@ -902,15 +813,15 @@
           </div>
 
           <div class="card payroll-watermark-wrap" id="total-payroll-print-card">
-            <img src="87352.jpg" alt="Watermark" class="payroll-watermark-img" onerror="this.style.display='none'" />
+            <img data-brand-logo="left" alt="Watermark" class="payroll-watermark-img" style="display:none;" />
             <div class="print-only-header">
               <div class="print-header-flex">
-                <img src="87352.jpg" alt="አውራ ወረዳ ፋይናንስ ሎጎ" class="brand-logo-left" style="width:58px; height:58px; border-color:#065f46;" onerror="this.style.display='none'" />
+                <img data-brand-logo="left" alt="አውራ ወረዳ ፋይናንስ ሎጎ" class="brand-logo-left" style="width:58px; height:58px; border-color:#065f46; display:none;" />
                 <div style="text-align:center; flex:1;">
                   <h2 style="font-size:14pt; color:#064e3b;">የአውራ ወረዳ ፋይናንስና ኢኮኖሚ ልማት ጽ/ቤት — TOTAL PAYROLL PAYMENT SHEET</h2>
                   <p id="print-meta-line" style="font-size:9.5pt; color:#374151;"></p>
                 </div>
-                <img src="87922.jpg" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" style="width:76px; height:48px; border-color:#065f46;" onerror="this.style.display='none'" />
+                <img data-brand-logo="right" alt="የአፋር ክልል ሰንደቅ ዓላማ" class="brand-logo-right" style="width:76px; height:48px; border-color:#065f46; display:none;" />
               </div>
             </div>
 
@@ -926,24 +837,9 @@
               <table id="payroll-table">
                 <thead>
                   <tr>
-                    <th>ተ.ቁ</th>
-                    <th>የሰራተኛ ስም</th>
-                    <th>ጽ/ቤት</th>
-                    <th>የስራ መደብ</th>
-                    <th>የባንክ አካውንት</th>
-                    <th>መነሻ ደመወዝ</th>
-                    <th>ቀን</th>
-                    <th>11% ጡረታ</th>
-                    <th>ጠቅላላ ደሞዝ</th>
-                    <th>ግብር (Tax)</th>
-                    <th>18% ጡረታ</th>
-                    <th>1% አፋር</th>
-                    <th>1% HIV</th>
-                    <th>1% Sport</th>
-                    <th>ሌላ ቁርጥ</th>
-                    <th>ቁርጥ ድምር</th>
-                    <th>የተጣራ ደሞዝ</th>
-                    <th>ፊርማ (Signature)</th>
+                    <th>ተ.ቁ</th><th>የሰራተኛ ስም</th><th>ጽ/ቤት</th><th>የስራ መደብ</th><th>የባንክ አካውንት</th><th>መነሻ ደመወዝ</th><th>ቀን</th>
+                    <th>11% ጡረታ</th><th>ጠቅላላ ደሞዝ</th><th>ግብር (Tax)</th><th>18% ጡረታ</th><th>1% አፋር</th><th>1% HIV</th><th>1% Sport</th>
+                    <th>ሌላ ቁርጥ</th><th>ቁርጥ ድምር</th><th>የተጣራ ደሞዝ</th><th>ፊርማ (Signature)</th>
                   </tr>
                 </thead>
                 <tbody id="payroll-tbody"></tbody>
@@ -958,7 +854,6 @@
             </div>
           </div>
 
-          <!-- TAX & PENSION REMITTANCE SCHEDULE -->
           <div class="card">
             <div class="card-header">
               <h3>🏛️ የስራ ግብር እና የጡረታ መዋጮ ማጠቃለያ (Tax & Pension 29% Remittance Schedule)</h3>
@@ -966,14 +861,7 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr>
-                    <th>የተቀናሽ ዓይነት (Deduction Category)</th>
-                    <th>የሚገባበት ተቋም (Authority)</th>
-                    <th>የሰራተኞች ብዛት</th>
-                    <th>ጠቅላላ ተቀናሽ / መዋጮ (ETB)</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>የተቀናሽ ዓይነት</th><th>የሚገባበት ተቋም</th><th>የሰራተኞች ብዛት</th><th>ጠቅላላ ተቀናሽ / መዋጮ (ETB)</th></tr></thead>
                 <tbody id="remittance-tbody"></tbody>
               </table>
             </div>
@@ -1040,10 +928,7 @@
               <div class="form-grid">
                 <div><label>የክፍያ ማዘዣ ቁጥር (PV No.)</label><input type="text" id="exp-ref" required placeholder="PV-2018-001" /></div>
                 <div><label>ጽ/ቤት</label><select id="exp-office"></select></div>
-                <div>
-                  <label>የመንግስት ወጪ ኮድ (6000 Code)</label>
-                  <select id="exp-code"></select>
-                </div>
+                <div><label>የመንግስት ወጪ ኮድ (6000 Code)</label><select id="exp-code"></select></div>
                 <div>
                   <label>የክፍያ ዘዴ (Payment Mode)</label>
                   <select id="exp-pay-mode" onchange="toggleChequeInput()">
@@ -1052,7 +937,7 @@
                     <option value="Bank Transfer (ባንክ ዝውውር)">Bank Transfer (በባንክ ዝውውር)</option>
                   </select>
                 </div>
-                <div id="exp-cheque-wrap"><label>የቼክ / ትራንስፈር ቁጥር (Cheque / Ref No.)</label><input type="text" id="exp-cheque-no" placeholder="CHQ-009812" /></div>
+                <div id="exp-cheque-wrap"><label>የቼክ / ትራንስፈር ቁጥር</label><input type="text" id="exp-cheque-no" placeholder="CHQ-009812" /></div>
                 <div><label>ወር</label><select id="exp-month"></select></div>
                 <div>
                   <label>ሳምንት</label>
@@ -1063,18 +948,17 @@
                     <option value="ሳምንት 4">ሳምንት 4</option>
                   </select>
                 </div>
-                <div><label>ተከፋይ / የወሰደው ሰው (Payee / Recipient)</label><input type="text" id="exp-recipient" required placeholder="ገንዘቡን የወሰደው ሰው ወይም ድርጅት" /></div>
-                <div><label>የወጪ ምክንያት (Purpose)</label><input type="text" id="exp-purpose" required /></div>
+                <div><label>ተከፋይ / የወሰደው ሰው</label><input type="text" id="exp-recipient" required /></div>
+                <div><label>የወጪ ምክንያት</label><input type="text" id="exp-purpose" required /></div>
                 <div><label>መጠን (ETB)</label><input type="number" id="exp-amount" step="0.01" required /></div>
                 <div><label>ቀን</label><input type="date" id="exp-date" required /></div>
               </div>
               <button type="submit" class="btn btn-primary">+ ወጪ & PV መዝግብ</button>
             </form>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <h3>የወጪ እና የቼክ/ጥሬ ገንዘብ ክፍያ መዝገብ (PV & Cheque Register)</h3>
+              <h3>የወጪ እና የቼክ/ጥሬ ገንዘብ ክፍያ መዝገብ</h3>
               <div class="no-print" style="display:flex; gap:8px;">
                 <button class="btn btn-outline btn-sm" onclick="exportCSV('expenditures')">📥 Download Excel</button>
                 <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
@@ -1083,19 +967,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>PV ቁጥር</th>
-                    <th>ጽ/ቤት</th>
-                    <th>6000 ኮድ</th>
-                    <th>የክፍያ ዘዴ</th>
-                    <th>ቼክ ቁጥር</th>
-                    <th>ወር/ሳምንት</th>
-                    <th>ተከፋይ (Payee)</th>
-                    <th>ምክንያት</th>
-                    <th>መጠን (ETB)</th>
-                    <th>ቀን</th>
-                    <th>የመዘገበው</th>
-                  </tr>
+                  <tr><th>PV ቁጥር</th><th>ጽ/ቤት</th><th>6000 ኮድ</th><th>የክፍያ ዘዴ</th><th>ቼክ ቁጥር</th><th>ወር/ሳምንት</th><th>ተከፋይ</th><th>ምክንያት</th><th>መጠን (ETB)</th><th>ቀን</th><th>የመዘገበው</th></tr>
                 </thead>
                 <tbody id="expenditure-tbody"></tbody>
               </table>
@@ -1103,62 +975,46 @@
           </div>
         </section>
 
-        <!-- 6B. PROPERTY & STORE MANAGEMENT (MODEL 19 & MODEL 22) -->
+        <!-- 6B. ASSETS -->
         <section id="tab-assets" class="tab-panel">
           <div class="card no-print" id="asset-form-card">
-            <div class="card-header">
-              <h3>📦 የንብረት አስተዳደር (ገቢ ንብረት Model 19 እና ወጪ ንብረት Model 22)</h3>
-            </div>
+            <div class="card-header"><h3>📦 የንብረት አስተዳደር (ገቢ ንብረት Model 19 እና ወጪ ንብረት Model 22)</h3></div>
             <form id="asset-form">
               <div class="form-grid">
                 <div>
-                  <label>የሞዴል ዓይነት (Model Type)</label>
+                  <label>የሞዴል ዓይነት</label>
                   <select id="ast-model">
                     <option value="Model 19 (ገቢ ንብረት / Receiving)">Model 19 (ገቢ ንብረት / Receiving)</option>
                     <option value="Model 22 (ወጪ ንብረት / Issuing)">Model 22 (ወጪ ንብረት / Issuing)</option>
                     <option value="Fixed Asset (ቋሚ ንብረት)">Fixed Asset (ቋሚ ንብረት መዝገብ)</option>
                   </select>
                 </div>
-                <div><label>የሞዴል ቁጥር (Serial / Model No.)</label><input type="text" id="ast-ref" required placeholder="M19-0045" /></div>
-                <div><label>ጽ/ቤት (Office)</label><select id="ast-office"></select></div>
-                <div><label>የንብረቱ ስም (Item Name)</label><input type="text" id="ast-item" required placeholder="ለምሳሌ፡ ዴስክቶፕ ኮምፒውተር / ወረቀት" /></div>
-                <div><label>ብዛት (Quantity)</label><input type="number" id="ast-qty" min="1" value="1" required /></div>
-                <div><label>የአንዱ ዋጋ (Unit Price ETB)</label><input type="number" id="ast-price" step="0.01" min="0" required /></div>
-                <div><label>አስረካቢ / ተረካቢ (Handed By / Received By)</label><input type="text" id="ast-person" required /></div>
-                <div><label>ቀን (Date)</label><input type="date" id="ast-date" required /></div>
+                <div><label>የሞዴል ቁጥር</label><input type="text" id="ast-ref" required placeholder="M19-0045" /></div>
+                <div><label>ጽ/ቤት</label><select id="ast-office"></select></div>
+                <div><label>የንብረቱ ስም</label><input type="text" id="ast-item" required /></div>
+                <div><label>ብዛት</label><input type="number" id="ast-qty" min="1" value="1" required /></div>
+                <div><label>የአንዱ ዋጋ (ETB)</label><input type="number" id="ast-price" step="0.01" min="0" required /></div>
+                <div><label>አስረካቢ / ተረካቢ</label><input type="text" id="ast-person" required /></div>
+                <div><label>ቀን</label><input type="date" id="ast-date" required /></div>
               </div>
               <button type="submit" class="btn btn-primary">+ ንብረት መዝግብ</button>
             </form>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <h3>📋 የንብረት መዝገብ (Model 19, Model 22 & Fixed Assets)</h3>
+              <h3>📋 የንብረት መዝገብ</h3>
               <button type="button" class="btn btn-outline btn-sm no-print" onclick="exportCSV('assets')">📥 Download CSV</button>
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr>
-                    <th>ሞዴል</th>
-                    <th>ቁጥር</th>
-                    <th>ጽ/ቤት</th>
-                    <th>የንብረቱ ስም</th>
-                    <th>ብዛት</th>
-                    <th>የአንዱ ዋጋ</th>
-                    <th>ጠቅላላ ዋጋ (ETB)</th>
-                    <th>ተረካቢ / አስረካቢ</th>
-                    <th>ቀን</th>
-                    <th>የመዘገበው</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>ሞዴል</th><th>ቁጥር</th><th>ጽ/ቤት</th><th>የንብረቱ ስም</th><th>ብዛት</th><th>የአንዱ ዋጋ</th><th>ጠቅላላ ዋጋ (ETB)</th><th>ተረካቢ / አስረካቢ</th><th>ቀን</th><th>የመዘገበው</th></tr></thead>
                 <tbody id="assets-tbody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- 7. REPORTS: INDIVIDUAL & DETAILED REVENUE / EXPENDITURE -->
+        <!-- 7. REPORTS -->
         <section id="tab-reports" class="tab-panel">
           <div class="card">
             <div class="card-header">
@@ -1182,13 +1038,10 @@
                 <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print Report</button>
               </div>
             </div>
-
             <div id="report-content" style="line-height:1.8; font-size:13.5px;"></div>
-
-            <!-- በግል (Individual Summary per Office/Person) -->
             <div class="report-split-grid">
               <div>
-                <h4 style="color:var(--primary-dark); margin-bottom:6px;">📈 የገቢ ሪፖርት በግል (Individual Revenue by Office)</h4>
+                <h4 style="color:var(--primary-dark); margin-bottom:6px;">📈 የገቢ ሪፖርት በግል</h4>
                 <div class="table-wrap">
                   <table>
                     <thead><tr><th>ጽ/ቤት</th><th>መንግስታዊ ኮድ</th><th>የደረሰኝ ብዛት</th><th>የገቢ ድምር (ETB)</th></tr></thead>
@@ -1197,7 +1050,7 @@
                 </div>
               </div>
               <div>
-                <h4 style="color:var(--primary-dark); margin-bottom:6px;">📉 የወጪ ሪፖርት በግል (Individual Expenditure by Payee / Office)</h4>
+                <h4 style="color:var(--primary-dark); margin-bottom:6px;">📉 የወጪ ሪፖርት በግል</h4>
                 <div class="table-wrap">
                   <table>
                     <thead><tr><th>ተከፋይ / የወሰደው ሰው</th><th>የቫውቸር ብዛት</th><th>የወጪ ድምር (ETB)</th></tr></thead>
@@ -1206,10 +1059,8 @@
                 </div>
               </div>
             </div>
-
-            <!-- በዝርዝር (Detailed Line-by-Line Transactions) -->
             <div style="margin-top:18px;">
-              <h4 style="color:var(--primary-dark); margin-bottom:6px;">📋 የገቢ ዝርዝር ሪፖርት (Detailed Revenue Statement)</h4>
+              <h4 style="color:var(--primary-dark); margin-bottom:6px;">📋 የገቢ ዝርዝር ሪፖርት</h4>
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>ተ.ቁ</th><th>ደረሰኝ</th><th>ጽ/ቤት</th><th>የገቢ ኮድ</th><th>ወር</th><th>ሳምንት</th><th>የገቢ ምንጭ</th><th>መጠን (ETB)</th><th>ቀን</th><th>የመዘገበው</th></tr></thead>
@@ -1217,9 +1068,8 @@
                 </table>
               </div>
             </div>
-
             <div style="margin-top:18px;">
-              <h4 style="color:var(--primary-dark); margin-bottom:6px;">📋 የወጪ ዝርዝር ሪፖርት (Detailed Expenditure Statement)</h4>
+              <h4 style="color:var(--primary-dark); margin-bottom:6px;">📋 የወጪ ዝርዝር ሪፖርት</h4>
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>ተ.ቁ</th><th>PV ቁጥር</th><th>ጽ/ቤት</th><th>6000 ኮድ</th><th>የክፍያ ዘዴ</th><th>ወር/ሳምንት</th><th>ተከፋይ</th><th>የወጪ ምክንያት</th><th>መጠን (ETB)</th><th>ቀን</th><th>የመዘገበው</th></tr></thead>
@@ -1230,80 +1080,67 @@
           </div>
         </section>
 
-        <!-- 8. APPROVE & RECONCILIATION (BANK RECONCILIATION & CASH COUNT) -->
+        <!-- 8. RECON -->
         <section id="tab-approve-recon" class="tab-panel">
           <div class="card">
             <div class="card-header">
-              <h3>✅ Bank Reconciliation & Cash Count (የባንክ ማስታረቂያ እና የካዝና ቆጠራ)</h3>
+              <h3>✅ Bank Reconciliation & Cash Count</h3>
               <button type="button" class="btn btn-primary btn-sm" onclick="runReconciliationCheck()">🔄 አሁን አመሳክር (Reconcile)</button>
             </div>
             <div class="form-grid">
-              <div><label>ጠቅላላ የተመዘገበ በጀት / Cashflow (34 ጽ/ቤቶች)</label><input type="text" id="rec-cf" readonly /></div>
-              <div><label>ጠቅላላ ገቢ (Total Revenues)</label><input type="text" id="rec-rev" readonly /></div>
-              <div><label>ጠቅላላ ወጪ (Total Expenditures)</label><input type="text" id="rec-exp" readonly /></div>
-              <div><label>ጠቅላላ የተጣራ ደመወዝ (Total Net Payroll)</label><input type="text" id="rec-pay" readonly /></div>
-              <div><label>የመዝገብ ቀሪ ሂሳብ (Book Balance = CF + ገቢ - ወጪ)</label><input type="text" id="rec-diff" readonly /></div>
-              <div><label>የማጽደቂያ ሁኔታ (Approval Status)</label><input type="text" id="rec-approval-info" readonly /></div>
+              <div><label>ጠቅላላ የተመዘገበ በጀት / Cashflow</label><input type="text" id="rec-cf" readonly /></div>
+              <div><label>ጠቅላላ ገቢ</label><input type="text" id="rec-rev" readonly /></div>
+              <div><label>ጠቅላላ ወጪ</label><input type="text" id="rec-exp" readonly /></div>
+              <div><label>ጠቅላላ የተጣራ ደመወዝ</label><input type="text" id="rec-pay" readonly /></div>
+              <div><label>የመዝገብ ቀሪ ሂሳብ</label><input type="text" id="rec-diff" readonly /></div>
+              <div><label>የማጽደቂያ ሁኔታ</label><input type="text" id="rec-approval-info" readonly /></div>
             </div>
-
             <hr style="margin:14px 0; border:0; border-top:1px solid var(--border-gray);" />
-            <h4 style="color:var(--primary-dark); margin-bottom:10px;">🏦 የባንክ ስቴትመንት እና የካዝና ጥሬ ገንዘብ ማስታረቂያ (Bank & Cash Reconciliation)</h4>
             <div class="form-grid">
-              <div><label>የባንክ ስቴትመንት ቀሪ (Bank Statement Balance ETB)</label><input type="number" id="rec-bank-stmt" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
-              <div><label>ያልተወራረዱ ቼኮች (Outstanding Cheques - ETB)</label><input type="number" id="rec-out-cheques" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
-              <div><label>በመንገድ ላይ ያለ ተቀማጭ (Deposits in Transit + ETB)</label><input type="number" id="rec-in-transit" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
-              <div><label>በካዝና ያለ ጥሬ ገንዘብ ቆጠራ (Cash on Hand Count ETB)</label><input type="number" id="rec-cash-hand" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
-              <div><label>የተስተካከለ የባንክና ካዝና ድምር (Adjusted Bank + Cash)</label><input type="text" id="rec-adjusted-bank" readonly /></div>
-              <div><label>ልዩነት (Variance = Adjusted - Book Balance)</label><input type="text" id="rec-variance" readonly /></div>
+              <div><label>የባንክ ስቴትመንት ቀሪ</label><input type="number" id="rec-bank-stmt" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
+              <div><label>ያልተወራረዱ ቼኮች</label><input type="number" id="rec-out-cheques" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
+              <div><label>በመንገድ ላይ ያለ ተቀማጭ</label><input type="number" id="rec-in-transit" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
+              <div><label>በካዝና ያለ ጥሬ ገንዘብ ቆጠራ</label><input type="number" id="rec-cash-hand" step="0.01" value="0" oninput="runReconciliationCheck()" /></div>
+              <div><label>የተስተካከለ የባንክና ካዝና ድምር</label><input type="text" id="rec-adjusted-bank" readonly /></div>
+              <div><label>ልዩነት (Variance)</label><input type="text" id="rec-variance" readonly /></div>
             </div>
-
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
               <button type="button" class="btn btn-primary" onclick="saveBankReconValues()">💾 የባንክ ማስታረቂያ አስቀምጥ</button>
-              <button type="button" class="btn btn-primary" onclick="approveCurrentPeriod()">✅ የወቅቱን ሂሳብ አጽድቅ (Approve — Team Leader)</button>
-              <button type="button" class="btn btn-outline" onclick="clearApprovalStatus()">↩️ ማጽደቂያ መልስ (Reset Approval)</button>
+              <button type="button" class="btn btn-primary" onclick="approveCurrentPeriod()">✅ የወቅቱን ሂሳብ አጽድቅ</button>
+              <button type="button" class="btn btn-outline" onclick="clearApprovalStatus()">↩️ ማጽደቂያ መልስ</button>
             </div>
             <p id="recon-result-msg" style="margin-top:12px; font-weight:600; color:var(--primary-dark);"></p>
           </div>
         </section>
 
-        <!-- 8B. AUDIT TRAIL & INTERNAL AUDITOR -->
+        <!-- 8B. AUDIT LOG -->
         <section id="tab-audit-log" class="tab-panel">
           <div class="card no-print">
-            <div class="card-header">
-              <h3>🛡️ የውስጥ ኦዲት አስተያየት እና ግኝት መመዝገቢያ (Internal Audit Findings & Remarks)</h3>
-            </div>
+            <div class="card-header"><h3>🛡️ የውስጥ ኦዲት አስተያየት መመዝገቢያ</h3></div>
             <form id="audit-remark-form">
               <div class="form-grid">
-                <div><label>የኦዲት ርዕስ / ክፍል (Audit Area)</label><input type="text" id="aud-area" required placeholder="ለምሳሌ፡ የነዳጅ ወጪ / ፔሮል / ንብረት" /></div>
+                <div><label>የኦዲት ርዕስ / ክፍል</label><input type="text" id="aud-area" required /></div>
                 <div>
-                  <label>የኦዲት ውሳኔ (Finding Status)</label>
+                  <label>የኦዲት ውሳኔ</label>
                   <select id="aud-status">
                     <option value="Clean / ትክክለኛ">Clean / ትክክለኛ</option>
                     <option value="Observation / ማሻሻያ የሚያስፈልገው">Observation / ማሻሻያ የሚያስፈልገው</option>
                     <option value="Query / ማብራሪያ የሚጠይቅ">Query / ማብራሪያ የሚጠይቅ</option>
                   </select>
                 </div>
-                <div><label>ዝርዝር የኦዲት አስተያየት (Remark)</label><input type="text" id="aud-note" required placeholder="የኦዲት ግኝት ወይም ማረጋገጫ..." /></div>
+                <div><label>ዝርዝር አስተያየት</label><input type="text" id="aud-note" required /></div>
               </div>
               <button type="submit" class="btn btn-primary">+ የኦዲት አስተያየት መዝግብ</button>
             </form>
           </div>
-
           <div class="card">
             <div class="card-header">
-              <h3>📜 የሲስተም እንቅስቃሴ ታሪክ (System Audit Trail Log)</h3>
+              <h3>📜 የሲስተም እንቅስቃሴ ታሪክ</h3>
               <button type="button" class="btn btn-outline btn-sm no-print" onclick="exportCSV('auditLogs')">📥 Download Audit Log CSV</button>
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr>
-                    <th>ሰዓትና ቀን (Timestamp)</th>
-                    <th>ተጠቃሚ (User & Role)</th>
-                    <th>ተግባር (Action)</th>
-                    <th>ዝርዝር መረጃ (Details)</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>ሰዓትና ቀን</th><th>ተጠቃሚ</th><th>ተግባር</th><th>ዝርዝር</th></tr></thead>
                 <tbody id="audit-log-tbody"></tbody>
               </table>
             </div>
@@ -1313,23 +1150,19 @@
         <!-- 9. ALL SETTINGS -->
         <section id="tab-all-settings" class="tab-panel">
           <div class="card">
-            <div class="card-header"><h3>⚙️ All Settings (አጠቃላይ የሲስተም ቅንብሮች)</h3></div>
+            <div class="card-header"><h3>⚙️ All Settings</h3></div>
             <div class="form-grid">
+              <div><label>የተቋም ስም</label><input type="text" id="set-org-title" value="የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት" /></div>
+              <div><label>የገንዘብ ምልክት</label><input type="text" id="set-currency" value="ETB" /></div>
               <div>
-                <label>የተቋም / የወረዳ ጽ/ቤት ስም (Header Title)</label>
-                <input type="text" id="set-org-title" value="የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት" />
-              </div>
-              <div>
-                <label>የገንዘብ ምልክት (Currency)</label>
-                <input type="text" id="set-currency" value="ETB" />
-              </div>
-              <div>
-                <label>የህትመት ገጽ አቀማመጥ (Print Layout)</label>
+                <label>የህትመት ገጽ</label>
                 <select id="set-paper">
                   <option value="A4 Landscape">A4 Landscape</option>
                   <option value="A4 Portrait">A4 Portrait</option>
                 </select>
               </div>
+              <div><label>የግራ ሎጎ URL (Optional)</label><input type="text" id="set-logo-left" placeholder="https://.../logo.png ወይም 87352.jpg" /></div>
+              <div><label>የቀኝ ሰንደቅ ዓላማ URL (Optional)</label><input type="text" id="set-logo-right" placeholder="https://.../flag.png ወይም 87922.jpg" /></div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" onclick="saveAllSettings()">💾 All Settings አስቀምጥ</button>
@@ -1342,15 +1175,15 @@
           </div>
         </section>
 
-        <!-- 10. PERIOD & PERMISSION CONTROL (Team Leader Only) -->
+        <!-- 10. PERIOD CONTROL -->
         <section id="tab-period" class="tab-panel">
           <div class="card" id="leader-only-controls">
             <div class="card-header"><h3>🔐 የዓመት፣ ወር እና ሳምንት መክፈቻ/መዝጊያ (Team Leader Only)</h3></div>
             <div class="form-grid">
-              <div><label>ዓመት (Year)</label><input type="text" id="cfg-year" value="2018 ዓ.ም" /></div>
-              <div><label>ወር (Month)</label><select id="cfg-month"></select></div>
+              <div><label>ዓመት</label><input type="text" id="cfg-year" value="2018 ዓ.ም" /></div>
+              <div><label>ወር</label><select id="cfg-month"></select></div>
               <div>
-                <label>ሳምንት (Week)</label>
+                <label>ሳምንት</label>
                 <select id="cfg-week">
                   <option value="ሳምንት 1">ሳምንት 1</option>
                   <option value="ሳምንት 2">ሳምንት 2</option>
@@ -1360,25 +1193,22 @@
               </div>
             </div>
             <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="setPeriodStatus(true)">🔓 Open Period (ጊዜ ክፈት)</button>
-              <button class="btn btn-danger" onclick="setPeriodStatus(false)">🔒 Close Period (ጊዜ ዝጋ)</button>
+              <button class="btn btn-primary" onclick="setPeriodStatus(true)">🔓 Open Period</button>
+              <button class="btn btn-danger" onclick="setPeriodStatus(false)">🔒 Close Period</button>
             </div>
             <hr style="margin:16px 0; border:0; border-top:1px solid #ddd;" />
-            <h3 style="font-size:15px; color:var(--primary-dark); margin-bottom:10px;">👥 የሰራተኞች ምዝገባ ፈቃድ (Staff Registration Permission)</h3>
             <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
               <button class="btn btn-primary" onclick="setRegPerm(true)">✅ ለAccountant እና Cashier ፈቃድ ስጥ</button>
               <button class="btn btn-danger" onclick="setRegPerm(false)">⛔ ፈቃድ ዝጋ</button>
             </div>
             <hr style="margin:16px 0; border:0; border-top:1px solid #ddd;" />
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <h3 style="font-size:15px; color:var(--primary-dark);">🔑 የተጠቃሚ አካውንት እና የይለፍ ቃል አስተዳደር (Team Leader Only)</h3>
+              <h3 style="font-size:15px; color:var(--primary-dark);">🔑 የተጠቃሚ አካውንት እና የይለፍ ቃል</h3>
               <button type="button" class="btn btn-outline btn-sm" onclick="toggleLeaderPasswords()">👁️ Show / Hide Passwords</button>
             </div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>ሚና (Role)</th><th>ስም (Name)</th><th>ኢሜይል (Email)</th><th>የይለፍ ቃል (Password)</th><th>እርምጃ</th></tr>
-                </thead>
+                <thead><tr><th>ሚና</th><th>ስም</th><th>ኢሜይል</th><th>የይለፍ ቃል</th><th>እርምጃ</th></tr></thead>
                 <tbody id="leader-users-tbody"></tbody>
               </table>
             </div>
@@ -1388,11 +1218,21 @@
     </div>
 
     <footer class="portal-footer no-print">
-      <strong>የወረዳ ፋይናንስና ደመወዝ አስተዳደር MIS (Woreda Finance & Payroll Web Portal)</strong> • 34 ጽ/ቤቶች • መንግስታዊ በጀት (6000/1000)፣ Model 19/22 እና የደመወዝ አስተዳደር ሲስተም
+      <strong>የወረዳ ፋይናንስና ደመወዝ አስተዳደር MIS</strong> • 34 ጽ/ቤቶች • Supabase Cloud Sync Ready
     </footer>
   </div>
 
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
+    const SUPABASE_URL = 'https://hnoyepxbpvntzuzrdvzm.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE';
+
+    const supabaseClient = (window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const ETHIOPIAN_MONTHS = [
       'መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ',
       'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ',
@@ -1400,18 +1240,13 @@
     ];
 
     const CASHFLOW_CODES = [
-      '6111 - ደመወዝ (Salaries)',
-      '6212 - የጽህፈት መሳሪያ (Stationery)',
-      '6217 - ነዳጅና ቅባት (Fuel & Lubricants)',
-      '6231 - ውሎ አበልና ትራንስፖርት (Per Diem)',
-      '6241 - ጥገናና እድሳት (Maintenance)',
-      '6251 - ዘመቻና ስልጠና (Campaign & Training)',
-      '6311 - ካፒታል ወጪ (Capital Expenditure)',
-      '6411 - ስጦታና ድጎማ (Grants & Subsidies)',
+      '6111 - ደመወዝ (Salaries)', '6212 - የጽህፈት መሳሪያ (Stationery)',
+      '6217 - ነዳጅና ቅባት (Fuel & Lubricants)', '6231 - ውሎ አበልና ትራንስፖርት (Per Diem)',
+      '6241 - ጥገናና እድሳት (Maintenance)', '6251 - ዘመቻና ስልጠና (Campaign & Training)',
+      '6311 - ካፒታል ወጪ (Capital Expenditure)', '6411 - ስጦታና ድጎማ (Grants & Subsidies)',
       '6299 - ሌላ መደበኛ ወጪ (Other Recurrent)'
     ];
 
-    // 34 ጽ/ቤቶች ከመንግስታዊ በጀት ኮድ (govCode) ጋር
     const WOREDA_34_OFFICES = [
       { govCode: '01-01-01', code: 'afgubaxe', name: 'አፈ-ጉባኤ ጽ/ቤት (Afegubae)' },
       { govCode: '01-01-02', code: 'mestdadir', name: 'አስተዳደር ጽ/ቤት (Administration)' },
@@ -1450,7 +1285,6 @@
     ];
 
     const STORAGE_KEY = 'woreda_mis_clean_v5';
-
     const DEFAULT_USERS = [
       { role: 'Team Leader', name: 'የቡድን መሪ (Team Leader)', email: 'teamleader@woreda.gov.et', password: 'leader123' },
       { role: 'Accountant', name: 'የሂሳብ ባለሙያ (Accountant)', email: 'accountant@woreda.gov.et', password: 'account123' },
@@ -1462,71 +1296,45 @@
       const map = {};
       WOREDA_34_OFFICES.forEach(o => {
         map[o.name] = {};
-        CASHFLOW_CODES.forEach(c => {
-          map[o.name][c] = 0;
-        });
+        CASHFLOW_CODES.forEach(c => { map[o.name][c] = 0; });
       });
       return map;
     }
 
-    function cloneDefaultUsers() {
-      return DEFAULT_USERS.map(u => ({ ...u }));
-    }
-
     function loadInitialState() {
-      const zeroMap = buildZeroCashflowByOffice();
       const fallback = {
         period: { year: '2018 ዓ.ም', month: 'መስከረም', week: 'ሳምንት 1', isOpen: true },
         regPermGranted: false,
         regPermRequestedBy: '',
         approvedPeriod: null,
         bankRecon: { bankStmt: 0, outCheques: 0, inTransit: 0, cashHand: 0 },
-        settings: { orgTitle: 'የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት', currency: 'ETB', paper: 'A4 Landscape' },
-        users: cloneDefaultUsers(),
-        cashflowByOffice: zeroMap,
-        budgetTransfers: [],
-        employees: [],
-        payroll: [],
-        revenues: [],
-        expenditures: [],
-        assets: [],
-        auditLogs: []
+        settings: { orgTitle: 'የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት', currency: 'ETB', paper: 'A4 Landscape', logoLeft: '', logoRight: '' },
+        users: DEFAULT_USERS.map(u => ({ ...u })),
+        cashflowByOffice: buildZeroCashflowByOffice(),
+        budgetTransfers: [], employees: [], payroll: [], revenues: [], expenditures: [], assets: [], auditLogs: []
       };
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('woreda_mis_clean_v4');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         const mergedCf = buildZeroCashflowByOffice();
-        if (parsed.cashflowByOffice && typeof parsed.cashflowByOffice === 'object') {
+        if (parsed.cashflowByOffice) {
           WOREDA_34_OFFICES.forEach(o => {
-            const srcOff = parsed.cashflowByOffice[o.name] || {};
             CASHFLOW_CODES.forEach(c => {
-              mergedCf[o.name][c] = Number(srcOff[c] || 0);
+              mergedCf[o.name][c] = Number(((parsed.cashflowByOffice[o.name] || {})[c]) || 0);
             });
           });
         }
-        const loadedUsers = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : cloneDefaultUsers();
-        if (!loadedUsers.some(u => u.role === 'Internal Auditor')) {
-          loadedUsers.push({ role: 'Internal Auditor', name: 'የውስጥ ኦዲተር (Internal Auditor)', email: 'auditor@woreda.gov.et', password: 'auditor123' });
-        }
         return {
+          ...fallback,
+          ...parsed,
           period: { ...fallback.period, ...(parsed.period || {}) },
-          regPermGranted: Boolean(parsed.regPermGranted),
-          regPermRequestedBy: parsed.regPermRequestedBy || '',
-          approvedPeriod: parsed.approvedPeriod || null,
           bankRecon: { ...fallback.bankRecon, ...(parsed.bankRecon || {}) },
           settings: { ...fallback.settings, ...(parsed.settings || {}) },
-          users: loadedUsers,
           cashflowByOffice: mergedCf,
-          budgetTransfers: Array.isArray(parsed.budgetTransfers) ? parsed.budgetTransfers : [],
-          employees: Array.isArray(parsed.employees) ? parsed.employees : [],
-          payroll: Array.isArray(parsed.payroll) ? parsed.payroll : [],
-          revenues: Array.isArray(parsed.revenues) ? parsed.revenues : [],
-          expenditures: Array.isArray(parsed.expenditures) ? parsed.expenditures : [],
-          assets: Array.isArray(parsed.assets) ? parsed.assets : [],
-          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : []
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users
         };
-      } catch (err) {
+      } catch {
         return fallback;
       }
     }
@@ -1536,29 +1344,22 @@
     let editingEmployeeId = null;
     let editingUserPasswordIdx = null;
     let showLeaderPasswords = false;
+    let cloudSyncTimer = null;
 
-    function isTeamLeader() {
-      return Boolean(currentUser && currentUser.role === 'Team Leader');
-    }
-
-    function isAuditor() {
-      return Boolean(currentUser && currentUser.role === 'Internal Auditor');
-    }
+    function isTeamLeader() { return Boolean(currentUser && currentUser.role === 'Team Leader'); }
+    function isAuditor() { return Boolean(currentUser && currentUser.role === 'Internal Auditor'); }
 
     function logAudit(action, details) {
-      if (!state.auditLogs) state.auditLogs = [];
       state.auditLogs.unshift({
         timestamp: new Date().toLocaleString(),
         user: currentUser ? `${currentUser.name} (${currentUser.role})` : 'System',
-        action,
-        details
+        action, details
       });
       if (state.auditLogs.length > 500) state.auditLogs.length = 500;
     }
 
     function notify(message, isError = false) {
       const container = document.getElementById('toast-container');
-      if (!container) return;
       const div = document.createElement('div');
       div.className = 'toast-msg' + (isError ? ' error' : '');
       const span = document.createElement('span');
@@ -1567,37 +1368,98 @@
       closeBtn.type = 'button';
       closeBtn.textContent = '✕';
       closeBtn.style.cssText = 'background:none;border:none;color:#fff;font-weight:700;cursor:pointer;';
-      closeBtn.addEventListener('click', () => div.remove());
-      div.appendChild(span);
-      div.appendChild(closeBtn);
+      closeBtn.onclick = () => div.remove();
+      div.append(span, closeBtn);
       container.appendChild(div);
-      setTimeout(() => { if (div.parentElement) div.remove(); }, 4200);
+      setTimeout(() => div.remove(), 4200);
+    }
+
+    async function syncStateToSupabase(showToast = false) {
+      if (!supabaseClient) {
+        if (showToast) notify('በቅድሚያ SUPABASE_ANON_KEY በ index.html ውስጥ ያስገቡ።', true);
+        return;
+      }
+      const { error } = await supabaseClient
+        .from('mis_backups')
+        .upsert({
+          id: 'woreda_main_state',
+          payload: state,
+          updated_by: currentUser ? currentUser.email : 'system',
+          updated_at: new Date().toISOString()
+        });
+      if (error) {
+        if (showToast) notify('Cloud Sync ስህተት፡ ' + error.message, true);
+      } else if (showToast) {
+        notify('☁️ ዳታ ወደ Supabase ተቀምጧል።');
+      }
+    }
+
+    async function loadStateFromSupabase(showToast = false) {
+      if (!supabaseClient) {
+        if (showToast) notify('በቅድሚያ SUPABASE_ANON_KEY በ index.html ውስጥ ያስገቡ።', true);
+        return;
+      }
+      const { data, error } = await supabaseClient
+        .from('mis_backups')
+        .select('payload')
+        .eq('id', 'woreda_main_state')
+        .maybeSingle();
+      if (error) {
+        if (showToast) notify('ከ Cloud ማንበብ አልተቻለም፡ ' + error.message, true);
+        return;
+      }
+      if (data && data.payload && data.payload.period) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data.payload));
+        state = loadInitialState();
+        applySettingsToUI();
+        populateDropdowns();
+        refreshAll();
+        if (showToast) notify('☁️ የቅርብ ጊዜ ዳታ ከ Supabase ተመልሷል።');
+      }
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
+      } catch {
         notify('LocalStorage ማስቀመጥ አልተቻለም።', true);
       }
       refreshAll();
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => syncStateToSupabase(false), 800);
     }
 
-    // 1. LOGIN & LOGOUT
+    function applyBrandLogos() {
+      const leftUrl = (state.settings && state.settings.logoLeft || '').trim();
+      const rightUrl = (state.settings && state.settings.logoRight || '').trim();
+      document.querySelectorAll('img[data-brand-logo="left"]').forEach(img => {
+        if (!leftUrl) { img.style.display = 'none'; return; }
+        img.src = leftUrl;
+        img.style.display = '';
+        img.onerror = () => { img.style.display = 'none'; };
+      });
+      document.querySelectorAll('img[data-brand-logo="right"]').forEach(img => {
+        if (!rightUrl) { img.style.display = 'none'; return; }
+        img.src = rightUrl;
+        img.style.display = '';
+        img.onerror = () => { img.style.display = 'none'; };
+      });
+    }
+
     function fillDemoLogin(email, password) {
       document.getElementById('login-email').value = email;
       document.getElementById('login-password').value = password;
       document.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
     }
 
-    document.getElementById('login-form').addEventListener('submit', e => {
+    document.getElementById('login-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if (supabaseClient && !localStorage.getItem(STORAGE_KEY)) {
+        await loadStateFromSupabase(false);
+      }
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass = document.getElementById('login-password').value;
-      const usersList = Array.isArray(state.users) && state.users.length ? state.users : DEFAULT_USERS;
-      const found = usersList.find(
-        u => String(u.email).trim().toLowerCase() === email && String(u.password) === pass
-      );
+      const found = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
       if (!found) {
         const err = document.getElementById('login-error');
         err.textContent = 'ስህተት፡ Email ወይም Password ትክክል አይደለም!';
@@ -1606,7 +1468,6 @@
       }
       document.getElementById('login-error').style.display = 'none';
       currentUser = found;
-      showLeaderPasswords = false;
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app-screen').style.display = 'block';
       document.getElementById('current-user-name').textContent = found.name;
@@ -1620,24 +1481,16 @@
 
     function logout() {
       currentUser = null;
-      showLeaderPasswords = false;
       document.getElementById('login-password').value = '';
       document.getElementById('app-screen').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
     }
 
-    // 2. SIDEBAR NAVIGATION
     function switchTab(id, btn) {
-      if (id === 'period' && !isTeamLeader()) {
-        notify('ይህ ክፍል ለቡድን መሪ (Team Leader) ብቻ የተፈቀደ ነው።', true);
-        return;
-      }
+      if (id === 'period' && !isTeamLeader()) return notify('ለቡድን መሪ ብቻ የተፈቀደ ነው።', true);
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.side-nav-btn').forEach(b => {
-        b.classList.toggle('active', b === btn || b.dataset.tab === id);
-      });
-      const targetPanel = document.getElementById('tab-' + id);
-      if (targetPanel) targetPanel.classList.add('active');
+      document.querySelectorAll('.side-nav-btn').forEach(b => b.classList.toggle('active', b === btn || b.dataset.tab === id));
+      document.getElementById('tab-' + id)?.classList.add('active');
       if (id === 'reports') renderReport();
       if (id === 'approve-recon') runReconciliationCheck();
       if (id === 'period' && isTeamLeader()) renderLeaderUsers();
@@ -1647,14 +1500,10 @@
       if (id === 'budget-transfer') renderBudgetTransfers();
     }
 
-    // 3. DROPDOWNS & HELPERS
     function populateDropdowns() {
       const monthOpts = ETHIOPIAN_MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
-      document.getElementById('pay-month').innerHTML = monthOpts;
-      document.getElementById('rev-month').innerHTML = monthOpts;
-      document.getElementById('exp-month').innerHTML = monthOpts;
+      ['pay-month', 'rev-month', 'exp-month', 'cfg-month'].forEach(id => document.getElementById(id).innerHTML = monthOpts);
       document.getElementById('rep-month').innerHTML = `<option value="ALL">ሁሉም ወራት (12 Months)</option>` + monthOpts;
-      document.getElementById('cfg-month').innerHTML = monthOpts;
 
       document.getElementById('pay-month').value = state.period.month;
       document.getElementById('pay-week').value = state.period.week;
@@ -1671,94 +1520,51 @@
       const allOpts = `<option value="ALL">ሁሉም 34 ጽ/ቤቶች (All 34 Offices)</option>` + opts;
       const codeOpts = CASHFLOW_CODES.map(c => `<option value="${c}">${c}</option>`).join('');
 
-      document.getElementById('emp-office').innerHTML = opts;
-      document.getElementById('emp-office-filter').innerHTML = allOpts;
-      document.getElementById('payroll-office-select').innerHTML = allOpts;
-      document.getElementById('rev-office').innerHTML = opts;
-      document.getElementById('exp-office').innerHTML = opts;
-      document.getElementById('exp-code').innerHTML = codeOpts;
-      document.getElementById('cf-office').innerHTML = opts;
-      document.getElementById('cf-code').innerHTML = codeOpts;
-      document.getElementById('tr-from-office').innerHTML = opts;
-      document.getElementById('tr-to-office').innerHTML = opts;
-      document.getElementById('tr-from-code').innerHTML = codeOpts;
-      document.getElementById('tr-to-code').innerHTML = codeOpts;
-      document.getElementById('ast-office').innerHTML = opts;
-      document.getElementById('rep-office').innerHTML = allOpts;
+      ['emp-office', 'rev-office', 'exp-office', 'cf-office', 'tr-from-office', 'tr-to-office', 'ast-office'].forEach(id => document.getElementById(id).innerHTML = opts);
+      ['emp-office-filter', 'payroll-office-select', 'rep-office'].forEach(id => document.getElementById(id).innerHTML = allOpts);
+      ['exp-code', 'cf-code', 'tr-from-code', 'tr-to-code'].forEach(id => document.getElementById(id).innerHTML = codeOpts);
 
-      if (state.bankRecon) {
-        document.getElementById('rec-bank-stmt').value = state.bankRecon.bankStmt || 0;
-        document.getElementById('rec-out-cheques').value = state.bankRecon.outCheques || 0;
-        document.getElementById('rec-in-transit').value = state.bankRecon.inTransit || 0;
-        document.getElementById('rec-cash-hand').value = state.bankRecon.cashHand || 0;
-      }
+      document.getElementById('rec-bank-stmt').value = state.bankRecon.bankStmt || 0;
+      document.getElementById('rec-out-cheques').value = state.bankRecon.outCheques || 0;
+      document.getElementById('rec-in-transit').value = state.bankRecon.inTransit || 0;
+      document.getElementById('rec-cash-hand').value = state.bankRecon.cashHand || 0;
       loadOfficeCodeCashflowInput();
     }
 
-    function fmt(n) {
-      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
+    function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function getOfficeObjByName(name) { return WOREDA_34_OFFICES.find(o => o.name === name) || { govCode: '-', code: '-', name }; }
+    function getOfficeCashflowTotal(name) { return CASHFLOW_CODES.reduce((s, c) => s + Number(((state.cashflowByOffice[name] || {})[c]) || 0), 0); }
+    function getOfficeExpenditureTotal(name) { return state.expenditures.filter(x => x.office === name).reduce((s, x) => s + Number(x.amount || 0), 0); }
+    function getTotalAllCashflow() { return WOREDA_34_OFFICES.reduce((s, o) => s + getOfficeCashflowTotal(o.name), 0); }
 
-    function getOfficeObjByName(officeName) {
-      return WOREDA_34_OFFICES.find(o => o.name === officeName) || { govCode: '-', code: '-', name: officeName };
-    }
-
-    function getOfficeCashflowTotal(officeName) {
-      const codesMap = (state.cashflowByOffice && state.cashflowByOffice[officeName]) || {};
-      return CASHFLOW_CODES.reduce((sum, c) => sum + Number(codesMap[c] || 0), 0);
-    }
-
-    function getOfficeExpenditureTotal(officeName) {
-      return state.expenditures
-        .filter(x => x.office === officeName)
-        .reduce((sum, x) => sum + Number(x.amount || 0), 0);
-    }
-
-    function getTotalAllCashflow() {
-      return WOREDA_34_OFFICES.reduce((sum, o) => sum + getOfficeCashflowTotal(o.name), 0);
-    }
-
-    // 4. CASHFLOW PER CODE (÷ 12)
     function loadOfficeCodeCashflowInput() {
-      const offEl = document.getElementById('cf-office');
-      const codeEl = document.getElementById('cf-code');
-      const amtEl = document.getElementById('cf-amount');
-      const prevEl = document.getElementById('cf-monthly-preview');
-      if (!offEl || !codeEl || !amtEl || !prevEl) return;
-      const val = Number((((state.cashflowByOffice || {})[offEl.value] || {})[codeEl.value]) || 0);
-      amtEl.value = val.toFixed(2);
-      prevEl.value = `${fmt(val / 12)} ETB / ወር`;
+      const off = document.getElementById('cf-office')?.value;
+      const code = document.getElementById('cf-code')?.value;
+      if (!off || !code) return;
+      const val = Number(((state.cashflowByOffice[off] || {})[code]) || 0);
+      document.getElementById('cf-amount').value = val.toFixed(2);
+      document.getElementById('cf-monthly-preview').value = `${fmt(val / 12)} ETB / ወር`;
     }
 
     document.getElementById('cf-amount').addEventListener('input', e => {
-      const v = Number(e.target.value || 0);
-      document.getElementById('cf-monthly-preview').value = `${fmt(v / 12)} ETB / ወር`;
+      document.getElementById('cf-monthly-preview').value = `${fmt((Number(e.target.value) || 0) / 12)} ETB / ወር`;
     });
 
     document.getElementById('cashflow-code-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (!currentUser) return;
-      if (isAuditor()) {
-        notify('Internal Auditor ዳታ መቀየር አይችልም (Read-Only Access)።', true);
-        return;
-      }
-      const offName = document.getElementById('cf-office').value;
+      if (isAuditor()) return notify('Internal Auditor ዳታ መቀየር አይችልም።', true);
+      const off = document.getElementById('cf-office').value;
       const code = document.getElementById('cf-code').value;
       const amount = Math.max(0, parseFloat(document.getElementById('cf-amount').value) || 0);
-      if (!state.cashflowByOffice[offName]) state.cashflowByOffice[offName] = {};
-      state.cashflowByOffice[offName][code] = amount;
-      logAudit('Budget Allocation', `${offName} | ${code} = ${fmt(amount)} ETB`);
+      state.cashflowByOffice[off][code] = amount;
+      logAudit('Budget Allocation', `${off} | ${code} = ${fmt(amount)} ETB`);
       saveState();
-      notify(`${offName} — [${code}] በጀት ${fmt(amount)} (ወርሃዊ ÷12: ${fmt(amount / 12)}) ተቀምጧል።`);
+      notify('በጀት በኮድ ተቀምጧል።');
     });
 
-    // 4B. BUDGET TRANSFER (VIREMENT)
     document.getElementById('budget-transfer-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (isAuditor()) {
-        notify('Internal Auditor የበጀት ዝውውር መመዝገብ አይችልም።', true);
-        return;
-      }
+      if (isAuditor()) return notify('Internal Auditor ዝውውር መመዝገብ አይችልም።', true);
       const ref = document.getElementById('tr-ref').value.trim();
       const fromOffice = document.getElementById('tr-from-office').value;
       const fromCode = document.getElementById('tr-from-code').value;
@@ -1767,60 +1573,31 @@
       const amount = parseFloat(document.getElementById('tr-amount').value) || 0;
       const reason = document.getElementById('tr-reason').value.trim();
       const date = document.getElementById('tr-date').value;
-
-      if (fromOffice === toOffice && fromCode === toCode) {
-        notify('ከተመሳሳይ ጽ/ቤት እና ተመሳሳይ ኮድ ወደ ራሱ ማዛወር አይቻልም።', true);
-        return;
-      }
+      if (fromOffice === toOffice && fromCode === toCode) return notify('ወደ ተመሳሳይ ኮድ ማዛወር አይቻልም።', true);
       const available = Number(((state.cashflowByOffice[fromOffice] || {})[fromCode]) || 0);
-      if (amount > available) {
-        notify(`በቂ በጀት የለም! በ ${fromOffice} (${fromCode}) ያለው ቀሪ ${fmt(available)} ETB ብቻ ነው።`, true);
-        return;
-      }
-
+      if (amount > available) return notify(`በቂ በጀት የለም! ቀሪ፡ ${fmt(available)} ETB`, true);
       state.cashflowByOffice[fromOffice][fromCode] = available - amount;
-      if (!state.cashflowByOffice[toOffice]) state.cashflowByOffice[toOffice] = {};
       state.cashflowByOffice[toOffice][toCode] = Number(state.cashflowByOffice[toOffice][toCode] || 0) + amount;
-
-      state.budgetTransfers.unshift({
-        ref, fromOffice, fromCode, toOffice, toCode, amount, reason, date,
-        recordedBy: currentUser.role
-      });
-      logAudit('Budget Transfer', `${ref}: ${fmt(amount)} ETB ከ ${fromOffice} (${fromCode}) ወደ ${toOffice} (${toCode})`);
+      state.budgetTransfers.unshift({ ref, fromOffice, fromCode, toOffice, toCode, amount, reason, date, recordedBy: currentUser.role });
+      logAudit('Budget Transfer', `${ref}: ${fmt(amount)} ETB`);
       e.target.reset();
       saveState();
-      notify(`✅ ${fmt(amount)} ETB የበጀት ዝውውር ተፈጽሟል።`);
+      notify('የበጀት ዝውውር ተፈጽሟል።');
     });
 
     function renderBudgetTransfers() {
       const tbody = document.getElementById('budget-transfer-tbody');
-      if (!tbody) return;
-      const list = state.budgetTransfers || [];
-      tbody.innerHTML = list.length
-        ? list.map(t => `
-            <tr>
-              <td><strong>${t.ref}</strong></td>
-              <td>${t.fromOffice}</td>
-              <td><span class="badge badge-yellow">${t.fromCode}</span></td>
-              <td>${t.toOffice}</td>
-              <td><span class="badge badge-green">${t.toCode}</span></td>
-              <td><strong>${fmt(t.amount)}</strong></td>
-              <td>${t.reason}</td>
-              <td>${t.date}</td>
-              <td>${t.recordedBy}</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">ምንም የተፈጸመ የበጀት ዝውውር የለም።</td></tr>`;
+      tbody.innerHTML = state.budgetTransfers.length
+        ? state.budgetTransfers.map(t => `<tr><td><strong>${t.ref}</strong></td><td>${t.fromOffice}</td><td>${t.fromCode}</td><td>${t.toOffice}</td><td>${t.toCode}</td><td><strong>${fmt(t.amount)}</strong></td><td>${t.reason}</td><td>${t.date}</td><td>${t.recordedBy}</td></tr>`).join('')
+        : `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);">ምንም ዝውውር የለም።</td></tr>`;
     }
 
-    // 5. PAYROLL ENGINE
     function calculatePayrollTax(d8) {
-      const amount = Number(d8 || 0);
-      if (amount > 14000) return 0.35 * amount - 2050;
-      if (amount > 10001) return 0.30 * amount - 1350;
-      if (amount > 7001)  return 0.25 * amount - 850;
-      if (amount > 4001)  return 0.20 * amount - 500;
-      if (amount > 2001)  return 0.15 * amount - 300;
+      if (d8 > 14000) return 0.35 * d8 - 2050;
+      if (d8 > 10001) return 0.30 * d8 - 1350;
+      if (d8 > 7001)  return 0.25 * d8 - 850;
+      if (d8 > 4001)  return 0.20 * d8 - 500;
+      if (d8 > 2001)  return 0.15 * d8 - 300;
       return 0;
     }
 
@@ -1836,103 +1613,53 @@
       const sport1 = d8 * 0.01;
       const extra = Number(e.extraDeduction || 0);
       const totalDed = payrollTax + pen18 + afar1 + hiv1 + sport1 + extra;
-      const netPay = gross - totalDed;
-
       return {
-        no: idx + 1,
-        month: month || state.period.month,
-        week: week || state.period.week,
-        name: e.name,
-        office: e.office,
-        role: e.role,
-        bankAccount: e.bankAccount || '-',
-        basicSalary: d8.toFixed(2),
-        workingDays: days,
-        add11: add11.toFixed(2),
-        gross: gross.toFixed(2),
-        payrollTax: payrollTax.toFixed(2),
-        pen18: pen18.toFixed(2),
-        afar1: afar1.toFixed(2),
-        hiv1: hiv1.toFixed(2),
-        sport1: sport1.toFixed(2),
-        extra: extra.toFixed(2),
-        totalDed: totalDed.toFixed(2),
-        netPay: netPay.toFixed(2)
+        no: idx + 1, month: month || state.period.month, week: week || state.period.week,
+        name: e.name, office: e.office, role: e.role, bankAccount: e.bankAccount || '-',
+        basicSalary: d8.toFixed(2), workingDays: days, add11: add11.toFixed(2), gross: gross.toFixed(2),
+        payrollTax: payrollTax.toFixed(2), pen18: pen18.toFixed(2), afar1: afar1.toFixed(2), hiv1: hiv1.toFixed(2), sport1: sport1.toFixed(2),
+        extra: extra.toFixed(2), totalDed: totalDed.toFixed(2), netPay: (gross - totalDed).toFixed(2)
       };
     }
 
     function syncPayrollFromEmployees(selectedOffice = null) {
-      const selectEl = document.getElementById('payroll-office-select');
-      const office = selectedOffice || (selectEl ? selectEl.value : 'ALL') || 'ALL';
-      const month = (document.getElementById('pay-month')?.value) || state.period.month;
-      const week = (document.getElementById('pay-week')?.value) || state.period.week;
+      const office = selectedOffice || document.getElementById('payroll-office-select')?.value || 'ALL';
+      const month = document.getElementById('pay-month')?.value || state.period.month;
+      const week = document.getElementById('pay-week')?.value || state.period.week;
       const emps = state.employees.filter(e => office === 'ALL' || e.office === office);
-      state.payroll = emps.map((e, idx) => computeEmployeePayrollRow(e, idx, month, week));
-      const headingEl = document.getElementById('payroll-heading');
-      if (headingEl) {
-        headingEl.textContent = `Total Payroll Payment — ${month} (${week}) (${office === 'ALL' ? 'ሁሉም 34 ጽ/ቤቶች' : office} — ${emps.length} ሰራተኞች)`;
-      }
+      state.payroll = emps.map((e, i) => computeEmployeePayrollRow(e, i, month, week));
+      const h = document.getElementById('payroll-heading');
+      if (h) h.textContent = `Total Payroll Payment — ${month} (${week}) (${office === 'ALL' ? 'ሁሉም 34 ጽ/ቤቶች' : office} — ${emps.length} ሰራተኞች)`;
     }
 
-    // 6. REFRESH ALL & UI RENDERS
     function refreshAll() {
       if (!currentUser) return;
       const leader = isTeamLeader();
       const isOpen = Boolean(state.period.isOpen);
-
-      document.querySelectorAll('.leader-only').forEach(el => {
-        el.style.display = leader ? '' : 'none';
-      });
-
-      const banner = document.getElementById('period-banner');
-      banner.className = 'period-banner' + (isOpen ? '' : ' closed');
+      document.querySelectorAll('.leader-only').forEach(el => el.style.display = leader ? '' : 'none');
+      document.getElementById('period-banner').className = 'period-banner' + (isOpen ? '' : ' closed');
       document.getElementById('active-period-text').textContent = `${state.period.year} — ${state.period.month} — ${state.period.week}`;
       const badge = document.getElementById('period-status-badge');
       badge.textContent = isOpen ? 'OPEN' : 'CLOSED';
       badge.className = 'badge ' + (isOpen ? 'badge-green' : 'badge-red');
-
       const permBadge = document.getElementById('reg-perm-status');
       permBadge.textContent = state.regPermGranted ? 'Staff Registration: APPROVED' : 'Staff Registration: LOCKED';
       permBadge.className = 'badge ' + (state.regPermGranted ? 'badge-green' : 'badge-yellow');
-
       const appBadge = document.getElementById('approval-status-badge');
-      if (state.approvedPeriod) {
-        appBadge.textContent = `APPROVED (${state.approvedPeriod.period})`;
-        appBadge.className = 'badge badge-green';
-      } else {
-        appBadge.textContent = 'Unapproved';
-        appBadge.className = 'badge badge-yellow';
-      }
-
-      const alertBox = document.getElementById('leader-alert-box');
-      if (leader && state.regPermRequestedBy && !state.regPermGranted) {
-        alertBox.innerHTML = `<span style="color:#92400e; font-weight:700;">📩 ${state.regPermRequestedBy} የምዝገባ ፈቃድ ጠይቋል!</span> <button class="btn btn-primary btn-sm" onclick="setRegPerm(true)">✓ ፈቃድ ስጥ</button>`;
-      } else {
-        alertBox.innerHTML = '';
-      }
+      appBadge.textContent = state.approvedPeriod ? `APPROVED (${state.approvedPeriod.period})` : 'Unapproved';
+      appBadge.className = 'badge ' + (state.approvedPeriod ? 'badge-green' : 'badge-yellow');
 
       const canRegister = isOpen && !isAuditor() && (leader || state.regPermGranted);
       document.getElementById('reg-permission-gate').style.display = (!leader && !isAuditor() && !state.regPermGranted && isOpen) ? 'block' : 'none';
-      document.getElementById('employee-form-card').style.display = canRegister ? 'block' : 'none';
-      document.getElementById('cf-form-card').style.display = (isOpen && !isAuditor()) ? 'block' : 'none';
-      document.getElementById('rev-form-card').style.display = (isOpen && !isAuditor()) ? 'block' : 'none';
-      document.getElementById('exp-form-card').style.display = (isOpen && !isAuditor()) ? 'block' : 'none';
-      const trCard = document.getElementById('transfer-form-card');
-      if (trCard) trCard.style.display = (isOpen && !isAuditor()) ? 'block' : 'none';
-      const astCard = document.getElementById('asset-form-card');
-      if (astCard) astCard.style.display = (isOpen && !isAuditor()) ? 'block' : 'none';
+      ['employee-form-card', 'cf-form-card', 'rev-form-card', 'exp-form-card', 'transfer-form-card', 'asset-form-card'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = id === 'employee-form-card' ? (canRegister ? 'block' : 'none') : ((isOpen && !isAuditor()) ? 'block' : 'none');
+      });
 
       syncPayrollFromEmployees();
-      renderOffices();
-      renderBudgetTransfers();
-      renderEmployees();
-      renderPayroll();
-      renderRevenues();
-      renderExpenditures();
-      renderAssets();
-      renderReport();
-      runReconciliationCheck();
-      renderAuditLogs();
+      renderOffices(); renderBudgetTransfers(); renderEmployees(); renderPayroll();
+      renderRevenues(); renderExpenditures(); renderAssets(); renderReport();
+      runReconciliationCheck(); renderAuditLogs();
       if (leader) renderLeaderUsers();
       updateKPIs();
     }
@@ -1941,154 +1668,74 @@
       const totCf = getTotalAllCashflow();
       const totRev = state.revenues.reduce((s, r) => s + Number(r.amount || 0), 0);
       const totExp = state.expenditures.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const budgetRemaining = totCf - totExp;
-      const allPayrollRows = state.employees.map((e, i) => computeEmployeePayrollRow(e, i));
-      const totNetAll = allPayrollRows.reduce((s, r) => s + Number(r.netPay || 0), 0);
-
+      const totNet = state.employees.map((e, i) => computeEmployeePayrollRow(e, i)).reduce((s, r) => s + Number(r.netPay || 0), 0);
       document.getElementById('tab-emp-cnt').textContent = state.employees.length;
       document.getElementById('kpi-total-cashflow').textContent = fmt(totCf) + ' ETB';
       document.getElementById('kpi-monthly-cashflow').textContent = `ወርሃዊ (÷12): ${fmt(totCf / 12)} ETB`;
       document.getElementById('kpi-total-rev').textContent = fmt(totRev) + ' ETB';
       document.getElementById('kpi-total-exp').textContent = fmt(totExp) + ' ETB';
-      document.getElementById('kpi-budget-remaining').textContent = fmt(budgetRemaining) + ' ETB';
-      document.getElementById('kpi-total-net').textContent = fmt(totNetAll) + ' ETB';
+      document.getElementById('kpi-budget-remaining').textContent = fmt(totCf - totExp) + ' ETB';
+      document.getElementById('kpi-total-net').textContent = fmt(totNet) + ' ETB';
     }
 
     function renderOffices() {
-      const dashGrid = document.getElementById('dashboard-offices-grid');
-      const offBody = document.getElementById('offices-tbody');
-      dashGrid.innerHTML = '';
-      offBody.innerHTML = '';
-
+      const grid = document.getElementById('dashboard-offices-grid');
+      const tbody = document.getElementById('offices-tbody');
+      grid.innerHTML = ''; tbody.innerHTML = '';
       WOREDA_34_OFFICES.forEach((o, i) => {
-        const cfTotal = getOfficeCashflowTotal(o.name);
-        const cfMonthly = cfTotal / 12;
-        const expTotal = getOfficeExpenditureTotal(o.name);
-        const remaining = cfTotal - expTotal;
-        const codesObj = (state.cashflowByOffice && state.cashflowByOffice[o.name]) || {};
-        const codeSummary = CASHFLOW_CODES
-          .filter(c => Number(codesObj[c] || 0) > 0)
-          .map(c => `${c.split(' ')[0]}:${fmt(Number(codesObj[c]) / 12)}`)
-          .join(' | ') || '0.00';
-
+        const cf = getOfficeCashflowTotal(o.name);
+        const exp = getOfficeExpenditureTotal(o.name);
+        const rem = cf - exp;
         const chip = document.createElement('div');
         chip.className = 'office-chip';
-        chip.innerHTML = `<span><strong>${i + 1}. [${o.govCode}]</strong> ${o.name}</span><span class="badge badge-green">ቀሪ: ${fmt(remaining)}</span>`;
-        chip.addEventListener('click', () => jumpToOfficePayroll(o.name));
-        dashGrid.appendChild(chip);
+        chip.innerHTML = `<span><strong>${i + 1}. [${o.govCode}]</strong> ${o.name}</span><span class="badge badge-green">ቀሪ: ${fmt(rem)}</span>`;
+        chip.onclick = () => jumpToOfficePayroll(o.name);
+        grid.appendChild(chip);
 
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${i + 1}</td>
-          <td><span class="badge badge-green">${o.govCode}</span></td>
-          <td><code>${o.code}</code></td>
-          <td><strong>${o.name}</strong></td>
-          <td><strong>${fmt(cfTotal)}</strong></td>
-          <td><span class="badge badge-green">${fmt(cfMonthly)}</span></td>
-          <td>${fmt(expTotal)}</td>
-          <td><strong style="color:${remaining < 0 ? '#b91c1c' : '#065f46'};">${fmt(remaining)} ETB</strong></td>
-          <td style="font-size:11px; color:var(--text-muted);">${codeSummary}</td>
-          <td class="no-print"></td>
-        `;
-        const payBtn = document.createElement('button');
-        payBtn.type = 'button';
-        payBtn.className = 'btn btn-primary btn-sm';
-        payBtn.textContent = '💵 ፔሮል';
-        payBtn.addEventListener('click', () => jumpToOfficePayroll(o.name));
-        tr.lastElementChild.appendChild(payBtn);
-        offBody.appendChild(tr);
+        tr.innerHTML = `<td>${i + 1}</td><td><span class="badge badge-green">${o.govCode}</span></td><td><code>${o.code}</code></td><td><strong>${o.name}</strong></td><td><strong>${fmt(cf)}</strong></td><td><span class="badge badge-green">${fmt(cf / 12)}</span></td><td>${fmt(exp)}</td><td><strong>${fmt(rem)} ETB</strong></td><td style="font-size:11px;">${CASHFLOW_CODES.filter(c => Number((state.cashflowByOffice[o.name] || {})[c] || 0) > 0).map(c => `${c.split(' ')[0]}:${fmt(Number(state.cashflowByOffice[o.name][c]) / 12)}`).join(' | ') || '0.00'}</td><td class="no-print"><button class="btn btn-primary btn-sm" onclick="jumpToOfficePayroll('${o.name.replace(/'/g, "\\'")}')">💵 ፔሮል</button></td>`;
+        tbody.appendChild(tr);
       });
     }
 
-    function jumpToOfficePayroll(officeName) {
-      document.getElementById('payroll-office-select').value = officeName;
+    function jumpToOfficePayroll(name) {
+      document.getElementById('payroll-office-select').value = name;
       switchTab('payroll', document.querySelector('.side-nav-btn[data-tab="payroll"]'));
       generatePayroll();
     }
 
-    function selectAllOfficesAndGenerate() {
-      document.getElementById('payroll-office-select').value = 'ALL';
-      generatePayroll();
-    }
+    function selectAllOfficesAndGenerate() { document.getElementById('payroll-office-select').value = 'ALL'; generatePayroll(); }
 
-    // 7. EMPLOYEES CRUD & IMPORT
     document.getElementById('employee-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (isAuditor()) {
-        notify('Internal Auditor ሰራተኛ መመዝገብ አይችልም።', true);
-        return;
-      }
-      const empName = document.getElementById('emp-name').value.trim();
-      const empOffice = document.getElementById('emp-office').value;
-      const empSalary = parseFloat(document.getElementById('emp-salary').value) || 0;
+      if (isAuditor()) return notify('Internal Auditor ሰራተኛ መመዝገብ አይችልም።', true);
       state.employees.unshift({
         id: Date.now() + Math.random(),
-        name: empName,
-        office: empOffice,
+        name: document.getElementById('emp-name').value.trim(),
+        office: document.getElementById('emp-office').value,
         role: document.getElementById('emp-role').value.trim(),
-        basicSalary: empSalary,
+        basicSalary: parseFloat(document.getElementById('emp-salary').value) || 0,
         workingDays: parseInt(document.getElementById('emp-days').value, 10) || 30,
         bankAccount: document.getElementById('emp-bank').value.trim() || '-',
         extraDeduction: parseFloat(document.getElementById('emp-extra').value) || 0,
         extraReason: document.getElementById('emp-extra-reason').value.trim(),
         recordedBy: currentUser.role
       });
-      logAudit('Register Employee', `${empName} (${empOffice}) — መነሻ ደመወዝ: ${fmt(empSalary)}`);
-      e.target.reset();
-      document.getElementById('emp-days').value = 30;
-      document.getElementById('emp-extra').value = 0;
-      saveState();
-      notify('ሰራተኛ በተሳካ ሁኔታ ተመዝግቧል።');
+      logAudit('Register Employee', document.getElementById('emp-name').value.trim());
+      e.target.reset(); document.getElementById('emp-days').value = 30; document.getElementById('emp-extra').value = 0;
+      saveState(); notify('ሰራተኛ ተመዝግቧል።');
     });
 
-    function clearAllEmployees() {
-      if (isAuditor()) return;
-      state.employees = [];
-      state.payroll = [];
-      logAudit('Clear Employees', 'ሁሉም ሰራተኞች እና ፔሮል ዝርዝር ጸድቷል');
-      saveState();
-      notify('የሰራተኞች እና የፔሮል ዝርዝር ተጸድቷል።');
-    }
+    function clearAllEmployees() { if (!isAuditor()) { state.employees = []; state.payroll = []; saveState(); } }
 
     function renderEmployees() {
       const off = document.getElementById('emp-office-filter').value || 'ALL';
       const q = (document.getElementById('emp-search').value || '').toLowerCase();
-      const list = state.employees.filter(e =>
-        (off === 'ALL' || e.office === off) &&
-        (e.name.toLowerCase().includes(q) || e.role.toLowerCase().includes(q) || e.office.toLowerCase().includes(q))
-      );
+      const list = state.employees.filter(e => (off === 'ALL' || e.office === off) && (e.name.toLowerCase().includes(q) || e.role.toLowerCase().includes(q)));
       document.getElementById('emp-list-title').textContent = `የተመዘገቡ ሰራተኞች ዝርዝር (${list.length} ሰራተኞች)`;
-      const tbody = document.getElementById('employees-tbody');
-      tbody.innerHTML = '';
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">ምንም ሰራተኛ አልገባም።</td></tr>`;
-        return;
-      }
-
-      list.forEach((emp, i) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${i + 1}</td>
-          <td><strong>${emp.name}</strong></td>
-          <td>${emp.office}</td>
-          <td>${emp.role}</td>
-          <td>${fmt(emp.basicSalary)}</td>
-          <td>${emp.workingDays} ቀን</td>
-          <td>${emp.bankAccount}</td>
-          <td>${fmt(emp.extraDeduction)} ${emp.extraReason ? '(' + emp.extraReason + ')' : ''}</td>
-          <td class="no-print"></td>
-        `;
-        if (!isAuditor()) {
-          const editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'btn btn-outline btn-sm';
-          editBtn.textContent = '✏️ Bank/ቁርጥ';
-          editBtn.addEventListener('click', () => editEmpBankAndExtra(emp.id));
-          tr.lastElementChild.appendChild(editBtn);
-        }
-        tbody.appendChild(tr);
-      });
+      document.getElementById('employees-tbody').innerHTML = list.length
+        ? list.map((emp, i) => `<tr><td>${i + 1}</td><td><strong>${emp.name}</strong></td><td>${emp.office}</td><td>${emp.role}</td><td>${fmt(emp.basicSalary)}</td><td>${emp.workingDays} ቀን</td><td>${emp.bankAccount}</td><td>${fmt(emp.extraDeduction)}</td><td class="no-print">${!isAuditor() ? `<button class="btn btn-outline btn-sm" onclick="editEmpBankAndExtra(${emp.id})">✏️ Bank/ቁርጥ</button>` : ''}</td></tr>`).join('')
+        : `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);">ምንም ሰራተኛ አልገባም።</td></tr>`;
     }
 
     function editEmpBankAndExtra(id) {
@@ -2101,806 +1748,288 @@
       document.getElementById('inline-editor-modal').style.display = 'flex';
     }
 
-    function closeEditModal() {
-      editingEmployeeId = null;
-      document.getElementById('inline-editor-modal').style.display = 'none';
-    }
+    function closeEditModal() { editingEmployeeId = null; document.getElementById('inline-editor-modal').style.display = 'none'; }
 
     document.getElementById('inline-edit-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (editingEmployeeId === null) return;
       const emp = state.employees.find(item => item.id === editingEmployeeId);
       if (emp) {
         emp.bankAccount = document.getElementById('modal-emp-bank').value.trim() || '-';
-        const parsedExtra = parseFloat(document.getElementById('modal-emp-extra').value);
-        emp.extraDeduction = Number.isNaN(parsedExtra) ? 0 : parsedExtra;
-        logAudit('Edit Employee Bank/Deduction', `${emp.name}: Bank=${emp.bankAccount}, Extra=${fmt(emp.extraDeduction)}`);
+        emp.extraDeduction = parseFloat(document.getElementById('modal-emp-extra').value) || 0;
         saveState();
-        notify(`${emp.name} መረጃ ታድሷል።`);
       }
       closeEditModal();
     });
 
-    function resolveOfficeName(rawOffice, sheetName) {
-      const candidates = [rawOffice, sheetName].filter(Boolean).map(s => String(s).trim().toLowerCase());
-      for (const c of candidates) {
-        const exact = WOREDA_34_OFFICES.find(o => o.name.toLowerCase() === c || o.code.toLowerCase() === c || o.govCode.toLowerCase() === c);
-        if (exact) return exact.name;
-      }
-      for (const c of candidates) {
-        const partial = WOREDA_34_OFFICES.find(o => o.name.toLowerCase().includes(c) || c.includes(o.code.toLowerCase()));
-        if (partial) return partial.name;
-      }
-      return rawOffice && String(rawOffice).trim() ? String(rawOffice).trim() : WOREDA_34_OFFICES[0].name;
-    }
-
-    function parseRowsToEmployees(rows, sheetName) {
-      const imported = [];
-      if (!rows || !rows.length) return imported;
-      const skipWords = ['total', 'ድምር', 'ጠቅላላ', 'ጠቅላላ ድምር', 'የዞረ ድምር', 'ጠ/ድምር', 'nan', 'undefined'];
-
-      rows.forEach((r, idx) => {
-        let name = '', office = '', role = 'ባለሙያ', salary = 0, days = 30, bank = '-', extra = 0, reason = '';
-        if (Array.isArray(r)) {
-          const cells = r.map(x => (x === null || x === undefined ? '' : String(x).trim()));
-          const firstLower = cells[0].toLowerCase();
-          if (idx === 0 && (firstLower.includes('no') || firstLower.includes('ተ.ቁ') || firstLower.includes('name') || firstLower.includes('ስም'))) return;
-          if (!Number.isNaN(parseFloat(cells[0])) && cells.length >= 4) {
-            name = cells[1];
-            role = cells[2] || 'ባለሙያ';
-            salary = parseFloat(String(cells[3]).replace(/,/g, ''));
-            days = parseInt(String(cells[4] || '30').replace(/\D/g, ''), 10) || 30;
-            bank = cells[5] || '-';
-            extra = parseFloat(String(cells[6] || '0').replace(/,/g, '')) || 0;
-            reason = cells[7] || '';
-            office = cells[8] || '';
-          } else {
-            name = cells[0];
-            office = cells[1] || '';
-            role = cells[2] || 'ባለሙያ';
-            salary = parseFloat(String(cells[3] || '0').replace(/,/g, ''));
-            days = parseInt(String(cells[4] || '30').replace(/\D/g, ''), 10) || 30;
-            bank = cells[5] || '-';
-            extra = parseFloat(String(cells[6] || '0').replace(/,/g, '')) || 0;
-            reason = cells[7] || '';
-          }
-        }
-        if (!name || Number.isNaN(salary) || salary <= 0) return;
-        const nLower = name.toLowerCase();
-        if (skipWords.some(w => nLower === w || nLower.includes('ድምር'))) return;
-        imported.push({
-          id: Date.now() + Math.random() + idx,
-          name,
-          office: resolveOfficeName(office, sheetName),
-          role,
-          basicSalary: salary,
-          workingDays: Math.min(31, Math.max(1, days)),
-          bankAccount: bank,
-          extraDeduction: Number.isNaN(extra) ? 0 : extra,
-          extraReason: reason,
-          recordedBy: `${currentUser ? currentUser.role : 'User'} (XLS Import)`
-        });
-      });
-      return imported;
-    }
-
     function handleExcelImport(event) {
-      const inputEl = event.target;
-      const file = inputEl.files && inputEl.files[0];
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         let added = [];
         try {
-          if (typeof XLSX !== 'undefined') {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            workbook.SheetNames.forEach(sName => {
-              const ws = workbook.Sheets[sName];
-              const sheetRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-              added = added.concat(parseRowsToEmployees(sheetRows, sName));
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          wb.SheetNames.forEach(sName => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, defval: '' });
+            rows.forEach((r, idx) => {
+              if (!Array.isArray(r) || r.length < 2) return;
+              const cells = r.map(x => String(x ?? '').trim());
+              if (idx === 0 && (cells[0].toLowerCase().includes('name') || cells[0].includes('ስም') || cells[1]?.includes('ስም'))) return;
+              const hasNo = !Number.isNaN(parseFloat(cells[0])) && cells.length >= 4;
+              const name = hasNo ? cells[1] : cells[0];
+              const role = hasNo ? (cells[2] || 'ባለሙያ') : (cells[2] || 'ባለሙያ');
+              const salary = parseFloat(String(hasNo ? cells[3] : cells[3] || '0').replace(/,/g, ''));
+              if (!name || Number.isNaN(salary) || salary <= 0) return;
+              added.push({
+                id: Date.now() + Math.random() + idx,
+                name, office: WOREDA_34_OFFICES[0].name, role, basicSalary: salary,
+                workingDays: parseInt(cells[4] || '30', 10) || 30, bankAccount: cells[5] || '-',
+                extraDeduction: parseFloat(cells[6] || '0') || 0, extraReason: cells[7] || '', recordedBy: 'XLS Import'
+              });
             });
-          } else {
-            const text = new TextDecoder('utf-8').decode(e.target.result);
-            const lines = text.split(/\r?\n/).filter(l => l.trim()).map(l => l.split(/,|\t/).map(c => c.replace(/^"|"$/g, '').trim()));
-            added = parseRowsToEmployees(lines, file.name);
-          }
+          });
         } catch (err) {
-          notify('ፋይሉን ማንበብ አልተቻለም፡ ' + err.message, true);
-          inputEl.value = '';
-          return;
+          return notify('ፋይሉን ማንበብ አልተቻለም፡ ' + err.message, true);
         }
-        if (!added.length) {
-          notify('በፋይሉ ውስጥ ትክክለኛ የሰራተኛ ስም እና ደመወዝ አልተገኘም።', true);
-          inputEl.value = '';
-          return;
-        }
+        if (!added.length) return notify('ሰራተኛ አልተገኘም።', true);
         state.employees = state.employees.concat(added);
         syncPayrollFromEmployees('ALL');
-        document.getElementById('payroll-office-select').value = 'ALL';
-        logAudit('Excel Import', `${added.length} ሰራተኞች ከ "${file.name}" ገብተዋል`);
         saveState();
-        notify(`✅ ${added.length} ሰራተኞች ከ "${file.name}" ገብተዋል።`);
-        inputEl.value = '';
+        notify(`✅ ${added.length} ሰራተኞች ገብተዋል።`);
+        event.target.value = '';
       };
       reader.readAsArrayBuffer(file);
     }
 
-    // 8. PAYROLL RENDER & PRINT
-    function generatePayroll() {
-      syncPayrollFromEmployees();
-      saveState();
-    }
+    function generatePayroll() { syncPayrollFromEmployees(); saveState(); }
 
     function renderPayroll() {
       const tbody = document.getElementById('payroll-tbody');
       const tfoot = document.getElementById('payroll-tfoot');
       const remBody = document.getElementById('remittance-tbody');
-      const metaLine = document.getElementById('print-meta-line');
-      const officeSel = document.getElementById('payroll-office-select').value || 'ALL';
-      const monthVal = document.getElementById('pay-month').value || state.period.month;
-      const weekVal = document.getElementById('pay-week').value || state.period.week;
-
       if (!state.payroll.length) {
-        tbody.innerHTML = `<tr><td colspan="18" style="text-align:center; color:var(--text-muted);">ምንም የፔሮል መረጃ የለም።</td></tr>`;
-        tfoot.innerHTML = '';
-        if (remBody) remBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">የግብርና ጡረታ መዋጮ መረጃ የለም።</td></tr>`;
-        if (metaLine) metaLine.textContent = `${state.period.year} | ${monthVal} | ${weekVal} | Office: ${officeSel}`;
+        tbody.innerHTML = `<tr><td colspan="18" style="text-align:center;color:var(--text-muted);">ምንም የፔሮል መረጃ የለም።</td></tr>`;
+        tfoot.innerHTML = ''; remBody.innerHTML = '';
         return;
       }
-
       let sBasic = 0, s11 = 0, sGross = 0, sTax = 0, s18 = 0, s1 = 0, sExt = 0, sDed = 0, sNet = 0;
       tbody.innerHTML = state.payroll.map((r, i) => {
-        sBasic += +r.basicSalary;
-        s11 += +r.add11;
-        sGross += +r.gross;
-        sTax += +r.payrollTax;
-        s18 += +r.pen18;
-        s1 += +r.afar1;
-        sExt += +r.extra;
-        sDed += +r.totalDed;
-        sNet += +r.netPay;
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.office}</td>
-            <td>${r.role}</td>
-            <td>${r.bankAccount}</td>
-            <td>${fmt(r.basicSalary)}</td>
-            <td>${r.workingDays}</td>
-            <td>${fmt(r.add11)}</td>
-            <td><strong>${fmt(r.gross)}</strong></td>
-            <td>${fmt(r.payrollTax)}</td>
-            <td>${fmt(r.pen18)}</td>
-            <td>${fmt(r.afar1)}</td>
-            <td>${fmt(r.hiv1)}</td>
-            <td>${fmt(r.sport1)}</td>
-            <td>${fmt(r.extra)}</td>
-            <td style="color:#b91c1c;"><strong>${fmt(r.totalDed)}</strong></td>
-            <td style="color:#065f46;"><strong>${fmt(r.netPay)}</strong></td>
-            <td>__________________</td>
-          </tr>
-        `;
+        sBasic += +r.basicSalary; s11 += +r.add11; sGross += +r.gross; sTax += +r.payrollTax;
+        s18 += +r.pen18; s1 += +r.afar1; sExt += +r.extra; sDed += +r.totalDed; sNet += +r.netPay;
+        return `<tr><td>${i + 1}</td><td><strong>${r.name}</strong></td><td>${r.office}</td><td>${r.role}</td><td>${r.bankAccount}</td><td>${fmt(r.basicSalary)}</td><td>${r.workingDays}</td><td>${fmt(r.add11)}</td><td><strong>${fmt(r.gross)}</strong></td><td>${fmt(r.payrollTax)}</td><td>${fmt(r.pen18)}</td><td>${fmt(r.afar1)}</td><td>${fmt(r.hiv1)}</td><td>${fmt(r.sport1)}</td><td>${fmt(r.extra)}</td><td><strong>${fmt(r.totalDed)}</strong></td><td><strong>${fmt(r.netPay)}</strong></td><td>________</td></tr>`;
       }).join('');
-
-      tfoot.innerHTML = `
-        <tr>
-          <td colspan="5">ጠቅላላ ድምር (TOTAL PAYROLL PAYMENT)</td>
-          <td>${fmt(sBasic)}</td>
-          <td></td>
-          <td>${fmt(s11)}</td>
-          <td>${fmt(sGross)}</td>
-          <td>${fmt(sTax)}</td>
-          <td>${fmt(s18)}</td>
-          <td>${fmt(s1)}</td>
-          <td>${fmt(s1)}</td>
-          <td>${fmt(s1)}</td>
-          <td>${fmt(sExt)}</td>
-          <td>${fmt(sDed)}</td>
-          <td>${fmt(sNet)} ETB</td>
-          <td></td>
-        </tr>
-      `;
-
-      if (metaLine) {
-        metaLine.textContent = `${state.period.year} | ${monthVal} | ${weekVal} | Office: ${officeSel === 'ALL' ? 'All 34 Offices' : officeSel} | Net Pay: ${fmt(sNet)} ETB`;
-      }
-
-      if (remBody) {
-        const cnt = state.payroll.length;
-        remBody.innerHTML = `
-          <tr>
-            <td><strong>የስራ ግብር (Employment Income Tax)</strong></td>
-            <td>የወረዳ ገቢዎች ጽ/ቤት (Revenues Office)</td>
-            <td>${cnt}</td>
-            <td><strong>${fmt(sTax)} ETB</strong></td>
-          </tr>
-          <tr>
-            <td><strong>የጡረታ መዋጮ 29% (11% ሰራተኛ + 18% መንግስት)</strong></td>
-            <td>የመንግስት ሰራተኞች ማህበራዊ ዋስትና ኤጀንሲ (POESSA)</td>
-            <td>${cnt}</td>
-            <td><strong>${fmt(s11 + s18)} ETB</strong> (11%: ${fmt(s11)} + 18%: ${fmt(s18)})</td>
-          </tr>
-          <tr>
-            <td><strong>1% የአፋር / ልማት መዋጮ</strong></td>
-            <td>ልማት ፈንድ (Development Fund)</td>
-            <td>${cnt}</td>
-            <td><strong>${fmt(s1)} ETB</strong></td>
-          </tr>
-          <tr>
-            <td><strong>1% HIV/AIDS ፈንድ</strong></td>
-            <td>የጤና / HIV ጽ/ቤት</td>
-            <td>${cnt}</td>
-            <td><strong>${fmt(s1)} ETB</strong></td>
-          </tr>
-          <tr>
-            <td><strong>1% ስፖርት መዋጮ</strong></td>
-            <td>ወጣቶችና ስፖርት ጽ/ቤት</td>
-            <td>${cnt}</td>
-            <td><strong>${fmt(s1)} ETB</strong></td>
-          </tr>
-        `;
-      }
+      tfoot.innerHTML = `<tr><td colspan="5">ጠቅላላ ድምር</td><td>${fmt(sBasic)}</td><td></td><td>${fmt(s11)}</td><td>${fmt(sGross)}</td><td>${fmt(sTax)}</td><td>${fmt(s18)}</td><td>${fmt(s1)}</td><td>${fmt(s1)}</td><td>${fmt(s1)}</td><td>${fmt(sExt)}</td><td>${fmt(sDed)}</td><td>${fmt(sNet)} ETB</td><td></td></tr>`;
+      const cnt = state.payroll.length;
+      remBody.innerHTML = `
+        <tr><td>የስራ ግብር</td><td>ገቢዎች ጽ/ቤት</td><td>${cnt}</td><td><strong>${fmt(sTax)} ETB</strong></td></tr>
+        <tr><td>ጡረታ 29%</td><td>POESSA</td><td>${cnt}</td><td><strong>${fmt(s11 + s18)} ETB</strong></td></tr>
+        <tr><td>1% ልማት / 1% HIV / 1% ስፖርት</td><td>የሚመለከታቸው ክፍሎች</td><td>${cnt}</td><td><strong>${fmt(s1 * 3)} ETB</strong></td></tr>`;
+      document.getElementById('print-meta-line').textContent = `${state.period.year} | ${state.period.month} | ${state.period.week} | Net Pay: ${fmt(sNet)} ETB`;
     }
 
-    function printFullTotalPayroll() {
-      if (state.employees.length > 0 && state.payroll.length === 0) {
-        syncPayrollFromEmployees('ALL');
-        renderPayroll();
-      }
-      switchTab('payroll', document.querySelector('.side-nav-btn[data-tab="payroll"]'));
-      renderPayroll();
-      setTimeout(() => { window.print(); }, 120);
-    }
-
-    // 9. REVENUE & EXPENDITURE
-    function toggleChequeInput() {
-      const mode = document.getElementById('exp-pay-mode').value;
-      const wrap = document.getElementById('exp-cheque-wrap');
-      if (!wrap) return;
-      wrap.style.opacity = mode.includes('Petty Cash') ? '0.55' : '1';
-    }
+    function printFullTotalPayroll() { syncPayrollFromEmployees('ALL'); renderPayroll(); setTimeout(() => window.print(), 120); }
+    function toggleChequeInput() { document.getElementById('exp-cheque-wrap').style.opacity = document.getElementById('exp-pay-mode').value.includes('Petty Cash') ? '0.55' : '1'; }
 
     document.getElementById('revenue-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (isAuditor()) {
-        notify('Internal Auditor ገቢ መመዝገብ አይችልም።', true);
-        return;
-      }
-      const ref = document.getElementById('rev-ref').value.trim();
-      const office = document.getElementById('rev-office').value;
-      const revCode = document.getElementById('rev-code').value;
-      const amount = parseFloat(document.getElementById('rev-amount').value) || 0;
+      if (isAuditor()) return notify('Internal Auditor ገቢ መመዝገብ አይችልም።', true);
       state.revenues.push({
-        ref,
-        office,
-        revCode,
-        month: document.getElementById('rev-month').value,
-        week: document.getElementById('rev-week').value,
-        source: document.getElementById('rev-source').value.trim(),
-        amount,
-        date: document.getElementById('rev-date').value,
+        ref: document.getElementById('rev-ref').value.trim(), office: document.getElementById('rev-office').value,
+        revCode: document.getElementById('rev-code').value, month: document.getElementById('rev-month').value,
+        week: document.getElementById('rev-week').value, source: document.getElementById('rev-source').value.trim(),
+        amount: parseFloat(document.getElementById('rev-amount').value) || 0, date: document.getElementById('rev-date').value,
         recordedBy: currentUser.role
       });
-      logAudit('Register Revenue', `Receipt ${ref} | ${office} | ${revCode} = ${fmt(amount)} ETB`);
-      e.target.reset();
-      document.getElementById('rev-month').value = state.period.month;
-      document.getElementById('rev-week').value = state.period.week;
-      saveState();
-      notify('ገቢ በተሳካ ሁኔታ ተመዝግቧል።');
+      e.target.reset(); saveState(); notify('ገቢ ተመዝግቧል።');
     });
 
     function renderRevenues() {
-      document.getElementById('revenue-tbody').innerHTML = state.revenues.map(r => `
-        <tr><td>${r.ref}</td><td>${r.office}</td><td><span class="badge badge-green">${r.revCode || '1489'}</span></td><td>${r.month || ''}</td><td>${r.week || ''}</td><td>${r.source}</td><td><strong>${fmt(r.amount)}</strong></td><td>${r.date}</td><td>${r.recordedBy}</td></tr>
-      `).join('');
+      document.getElementById('revenue-tbody').innerHTML = state.revenues.map(r => `<tr><td>${r.ref}</td><td>${r.office}</td><td>${r.revCode}</td><td>${r.month}</td><td>${r.week}</td><td>${r.source}</td><td><strong>${fmt(r.amount)}</strong></td><td>${r.date}</td><td>${r.recordedBy}</td></tr>`).join('');
     }
 
     document.getElementById('expenditure-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (isAuditor()) {
-        notify('Internal Auditor ወጪ መመዝገብ አይችልም።', true);
-        return;
-      }
-      const ref = document.getElementById('exp-ref').value.trim();
-      const office = document.getElementById('exp-office').value;
-      const code = document.getElementById('exp-code').value;
-      const payMode = document.getElementById('exp-pay-mode').value;
-      const chequeNo = document.getElementById('exp-cheque-no').value.trim() || '-';
-      const recipient = document.getElementById('exp-recipient').value.trim();
-      const amount = parseFloat(document.getElementById('exp-amount').value) || 0;
-
+      if (isAuditor()) return notify('Internal Auditor ወጪ መመዝገብ አይችልም።', true);
       state.expenditures.push({
-        ref,
-        office,
-        code,
-        payMode,
-        chequeNo,
-        month: document.getElementById('exp-month').value,
-        week: document.getElementById('exp-week').value,
-        recipient,
-        purpose: document.getElementById('exp-purpose').value.trim(),
-        amount,
-        date: document.getElementById('exp-date').value,
-        recordedBy: currentUser.role
+        ref: document.getElementById('exp-ref').value.trim(), office: document.getElementById('exp-office').value,
+        code: document.getElementById('exp-code').value, payMode: document.getElementById('exp-pay-mode').value,
+        chequeNo: document.getElementById('exp-cheque-no').value.trim() || '-', month: document.getElementById('exp-month').value,
+        week: document.getElementById('exp-week').value, recipient: document.getElementById('exp-recipient').value.trim(),
+        purpose: document.getElementById('exp-purpose').value.trim(), amount: parseFloat(document.getElementById('exp-amount').value) || 0,
+        date: document.getElementById('exp-date').value, recordedBy: currentUser.role
       });
-      logAudit('Register Expenditure (PV)', `PV ${ref} | ${office} | ${code} | ${payMode} (${chequeNo}) -> ${recipient}: ${fmt(amount)} ETB`);
-      e.target.reset();
-      document.getElementById('exp-month').value = state.period.month;
-      document.getElementById('exp-week').value = state.period.week;
-      saveState();
-      notify('ወጪ፣ PV እና የክፍያ ዘዴ ተመዝግቧል።');
+      e.target.reset(); saveState(); notify('ወጪ ተመዝግቧል።');
     });
 
     function renderExpenditures() {
-      document.getElementById('expenditure-tbody').innerHTML = state.expenditures.map(x => `
-        <tr>
-          <td><strong>${x.ref}</strong></td>
-          <td>${x.office}</td>
-          <td><span class="badge badge-yellow">${x.code || '-'}</span></td>
-          <td>${x.payMode || 'Petty Cash'}</td>
-          <td><code>${x.chequeNo || '-'}</code></td>
-          <td>${x.month || ''} / ${x.week || ''}</td>
-          <td><strong>${x.recipient || '-'}</strong></td>
-          <td>${x.purpose}</td>
-          <td><strong>${fmt(x.amount)}</strong></td>
-          <td>${x.date}</td>
-          <td>${x.recordedBy}</td>
-        </tr>
-      `).join('');
+      document.getElementById('expenditure-tbody').innerHTML = state.expenditures.map(x => `<tr><td>${x.ref}</td><td>${x.office}</td><td>${x.code}</td><td>${x.payMode}</td><td>${x.chequeNo}</td><td>${x.month}/${x.week}</td><td>${x.recipient}</td><td>${x.purpose}</td><td><strong>${fmt(x.amount)}</strong></td><td>${x.date}</td><td>${x.recordedBy}</td></tr>`).join('');
     }
 
-    // 9B. ASSETS & STORE (MODEL 19 & MODEL 22)
     document.getElementById('asset-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (isAuditor()) {
-        notify('Internal Auditor ንብረት መመዝገብ አይችልም።', true);
-        return;
-      }
-      const model = document.getElementById('ast-model').value;
-      const ref = document.getElementById('ast-ref').value.trim();
-      const office = document.getElementById('ast-office').value;
-      const item = document.getElementById('ast-item').value.trim();
+      if (isAuditor()) return notify('Internal Auditor ንብረት መመዝገብ አይችልም።', true);
       const qty = parseInt(document.getElementById('ast-qty').value, 10) || 1;
       const price = parseFloat(document.getElementById('ast-price').value) || 0;
-      const total = qty * price;
-      const person = document.getElementById('ast-person').value.trim();
-      const date = document.getElementById('ast-date').value;
-
       state.assets.unshift({
-        model, ref, office, item, qty, price, total, person, date,
-        recordedBy: currentUser.role
+        model: document.getElementById('ast-model').value, ref: document.getElementById('ast-ref').value.trim(),
+        office: document.getElementById('ast-office').value, item: document.getElementById('ast-item').value.trim(),
+        qty, price, total: qty * price, person: document.getElementById('ast-person').value.trim(),
+        date: document.getElementById('ast-date').value, recordedBy: currentUser.role
       });
-      logAudit('Asset / Store Entry', `${model} (${ref}) | ${office} | ${item} x${qty} = ${fmt(total)} ETB`);
-      e.target.reset();
-      document.getElementById('ast-qty').value = 1;
-      saveState();
-      notify(`${model} (${ref}) በተሳካ ሁኔታ ተመዝግቧል።`);
+      e.target.reset(); document.getElementById('ast-qty').value = 1; saveState(); notify('ንብረት ተመዝግቧል።');
     });
 
     function renderAssets() {
-      const tbody = document.getElementById('assets-tbody');
-      if (!tbody) return;
-      const list = state.assets || [];
-      tbody.innerHTML = list.length
-        ? list.map(a => `
-            <tr>
-              <td><span class="badge ${a.model.includes('19') ? 'badge-green' : 'badge-yellow'}">${a.model}</span></td>
-              <td><strong>${a.ref}</strong></td>
-              <td>${a.office}</td>
-              <td>${a.item}</td>
-              <td>${a.qty}</td>
-              <td>${fmt(a.price)}</td>
-              <td><strong>${fmt(a.total)}</strong></td>
-              <td>${a.person}</td>
-              <td>${a.date}</td>
-              <td>${a.recordedBy}</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">ምንም የንብረት (Model 19 / 22) ምዝገባ የለም።</td></tr>`;
+      document.getElementById('assets-tbody').innerHTML = state.assets.length
+        ? state.assets.map(a => `<tr><td>${a.model}</td><td>${a.ref}</td><td>${a.office}</td><td>${a.item}</td><td>${a.qty}</td><td>${fmt(a.price)}</td><td><strong>${fmt(a.total)}</strong></td><td>${a.person}</td><td>${a.date}</td><td>${a.recordedBy}</td></tr>`).join('')
+        : `<tr><td colspan="10" style="text-align:center;color:var(--text-muted);">ምንም ንብረት የለም።</td></tr>`;
     }
 
-    // 10. REPORTS: INDIVIDUAL & DETAILED REVENUE / EXPENDITURE
     function renderReport() {
-      const type = document.getElementById('rep-type').value;
-      const selOffice = document.getElementById('rep-office').value || 'ALL';
-      const selMonth = document.getElementById('rep-month').value || 'ALL';
-      const selWeek = document.getElementById('rep-week').value || 'ALL';
-
-      const totCf = selOffice === 'ALL' ? getTotalAllCashflow() : getOfficeCashflowTotal(selOffice);
-      const monthlyCf = totCf / 12;
-
-      const filteredExp = state.expenditures.filter(x =>
-        (selOffice === 'ALL' || x.office === selOffice) &&
-        (selMonth === 'ALL' || x.month === selMonth) &&
-        (selWeek === 'ALL' || x.week === selWeek)
-      );
-      const filteredRev = state.revenues.filter(r =>
-        (selOffice === 'ALL' || r.office === selOffice) &&
-        (selMonth === 'ALL' || r.month === selMonth) &&
-        (selWeek === 'ALL' || r.week === selWeek)
-      );
-
-      const totExpAll = state.expenditures
-        .filter(x => selOffice === 'ALL' || x.office === selOffice)
-        .reduce((s, x) => s + Number(x.amount || 0), 0);
-      const filteredExpSum = filteredExp.reduce((s, x) => s + Number(x.amount || 0), 0);
-      const filteredRevSum = filteredRev.reduce((s, r) => s + Number(r.amount || 0), 0);
-      const budgetRemaining = totCf - totExpAll;
-      const totNet = state.payroll.reduce((s, p) => s + Number(p.netPay || 0), 0);
-
-      document.getElementById('report-content').innerHTML = `
-        <p><strong>የሪፖርት ዓይነት:</strong> ${type} | <strong>ጽ/ቤት:</strong> ${selOffice === 'ALL' ? 'ሁሉም 34 ጽ/ቤቶች' : selOffice} | <strong>ወር:</strong> ${selMonth} | <strong>ሳምንት:</strong> ${selWeek}</p>
-        <hr style="margin:10px 0;" />
-        <p>• የተመዘገበ በጀት / Cashflow: <strong>${fmt(totCf)} ETB</strong> (ወርሃዊ ÷ 12: <strong>${fmt(monthlyCf)} ETB</strong>)</p>
-        <p>• የተመረጠ ጊዜ ገቢ ድምር: <strong>${fmt(filteredRevSum)} ETB</strong></p>
-        <p>• የተመረጠ ጊዜ ወጪ ድምር: <strong>${fmt(filteredExpSum)} ETB</strong> (ጠቅላላ ወጪ: <strong>${fmt(totExpAll)} ETB</strong>)</p>
-        <p>• Total Payroll Payment የተጣራ ክፍያ (Net Pay): <strong>${fmt(totNet)} ETB</strong></p>
-        <p style="font-size:15px; color:${budgetRemaining < 0 ? '#b91c1c' : '#065f46'};">
-          • <strong>የበጀት ቀሪ ድምር (Budget Remaining Balance): ${fmt(budgetRemaining)} ETB</strong>
-        </p>
-      `;
-
-      // በግል ገቢ
-      const revByOffice = {};
-      filteredRev.forEach(r => {
-        if (!revByOffice[r.office]) revByOffice[r.office] = { count: 0, total: 0 };
-        revByOffice[r.office].count += 1;
-        revByOffice[r.office].total += Number(r.amount || 0);
-      });
-      const revIndEntries = Object.entries(revByOffice);
-      document.getElementById('rep-rev-individual-tbody').innerHTML = revIndEntries.length
-        ? revIndEntries.map(([offName, info]) => {
-            const gov = getOfficeObjByName(offName).govCode;
-            return `<tr><td><strong>${offName}</strong></td><td><span class="badge badge-green">${gov}</span></td><td>${info.count}</td><td><strong>${fmt(info.total)}</strong></td></tr>`;
-          }).join('')
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">ምንም የገቢ መረጃ የለም።</td></tr>`;
-
-      // በግል ወጪ
-      const expByPerson = {};
-      filteredExp.forEach(x => {
-        const key = `${x.recipient || 'ያልተገለጸ'} — (${x.office})`;
-        if (!expByPerson[key]) expByPerson[key] = { count: 0, total: 0 };
-        expByPerson[key].count += 1;
-        expByPerson[key].total += Number(x.amount || 0);
-      });
-      const expIndEntries = Object.entries(expByPerson);
-      document.getElementById('rep-exp-individual-tbody').innerHTML = expIndEntries.length
-        ? expIndEntries.map(([label, info]) =>
-            `<tr><td><strong>${label}</strong></td><td>${info.count}</td><td><strong>${fmt(info.total)}</strong></td></tr>`
-          ).join('')
-        : `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">ምንም የወጪ መረጃ የለም።</td></tr>`;
-
-      // በዝርዝር ገቢ
-      document.getElementById('rep-rev-detail-tbody').innerHTML = filteredRev.length
-        ? filteredRev.map((r, idx) => `
-            <tr><td>${idx + 1}</td><td>${r.ref}</td><td>${r.office}</td><td><span class="badge badge-green">${r.revCode || '1489'}</span></td><td>${r.month || ''}</td><td>${r.week || ''}</td><td>${r.source}</td><td><strong>${fmt(r.amount)}</strong></td><td>${r.date}</td><td>${r.recordedBy}</td></tr>
-          `).join('')
-        : `<tr><td colspan="10" style="text-align:center; color:var(--text-muted);">ዝርዝር የገቢ መረጃ የለም።</td></tr>`;
-
-      // በዝርዝር ወጪ
-      document.getElementById('rep-exp-detail-tbody').innerHTML = filteredExp.length
-        ? filteredExp.map((x, idx) => `
-            <tr><td>${idx + 1}</td><td>${x.ref}</td><td>${x.office}</td><td><span class="badge badge-yellow">${x.code || '-'}</span></td><td>${x.payMode || 'Petty Cash'}</td><td>${x.month || ''} / ${x.week || ''}</td><td><strong>${x.recipient || '-'}</strong></td><td>${x.purpose}</td><td><strong>${fmt(x.amount)}</strong></td><td>${x.date}</td><td>${x.recordedBy}</td></tr>
-          `).join('')
-        : `<tr><td colspan="11" style="text-align:center; color:var(--text-muted);">ዝርዝር የወጪ መረጃ የለም።</td></tr>`;
+      const off = document.getElementById('rep-office').value || 'ALL';
+      const mon = document.getElementById('rep-month').value || 'ALL';
+      const wk = document.getElementById('rep-week').value || 'ALL';
+      const totCf = off === 'ALL' ? getTotalAllCashflow() : getOfficeCashflowTotal(off);
+      const fRev = state.revenues.filter(r => (off === 'ALL' || r.office === off) && (mon === 'ALL' || r.month === mon) && (wk === 'ALL' || r.week === wk));
+      const fExp = state.expenditures.filter(x => (off === 'ALL' || x.office === off) && (mon === 'ALL' || x.month === mon) && (wk === 'ALL' || x.week === wk));
+      const expAll = state.expenditures.filter(x => off === 'ALL' || x.office === off).reduce((s, x) => s + Number(x.amount || 0), 0);
+      document.getElementById('report-content').innerHTML = `<p>በጀት፡ <strong>${fmt(totCf)} ETB</strong> | ገቢ፡ <strong>${fmt(fRev.reduce((s, r) => s + +r.amount, 0))} ETB</strong> | ወጪ፡ <strong>${fmt(fExp.reduce((s, x) => s + +x.amount, 0))} ETB</strong> | ቀሪ በጀት፡ <strong>${fmt(totCf - expAll)} ETB</strong></p>`;
+      document.getElementById('rep-rev-detail-tbody').innerHTML = fRev.map((r, i) => `<tr><td>${i + 1}</td><td>${r.ref}</td><td>${r.office}</td><td>${r.revCode}</td><td>${r.month}</td><td>${r.week}</td><td>${r.source}</td><td>${fmt(r.amount)}</td><td>${r.date}</td><td>${r.recordedBy}</td></tr>`).join('');
+      document.getElementById('rep-exp-detail-tbody').innerHTML = fExp.map((x, i) => `<tr><td>${i + 1}</td><td>${x.ref}</td><td>${x.office}</td><td>${x.code}</td><td>${x.payMode}</td><td>${x.month}/${x.week}</td><td>${x.recipient}</td><td>${x.purpose}</td><td>${fmt(x.amount)}</td><td>${x.date}</td><td>${x.recordedBy}</td></tr>`).join('');
     }
 
-    // 11. APPROVE & RECONCILIATION (BANK & CASH RECONCILIATION)
     function runReconciliationCheck() {
       const cf = getTotalAllCashflow();
-      const rev = (state.revenues || []).reduce((s, r) => s + Number(r.amount || 0), 0);
-      const exp = (state.expenditures || []).reduce((s, x) => s + Number(x.amount || 0), 0);
-      const pay = (state.payroll || []).reduce((s, p) => s + Number(p.netPay || 0), 0);
-      const netBalance = (cf + rev) - exp;
-
-      const elCf = document.getElementById('rec-cf');
-      if (!elCf) return;
-      elCf.value = fmt(cf) + ' ETB';
+      const rev = state.revenues.reduce((s, r) => s + +r.amount, 0);
+      const exp = state.expenditures.reduce((s, x) => s + +x.amount, 0);
+      const pay = state.payroll.reduce((s, p) => s + +p.netPay, 0);
+      const book = (cf + rev) - exp;
+      document.getElementById('rec-cf').value = fmt(cf) + ' ETB';
       document.getElementById('rec-rev').value = fmt(rev) + ' ETB';
       document.getElementById('rec-exp').value = fmt(exp) + ' ETB';
       document.getElementById('rec-pay').value = fmt(pay) + ' ETB';
-      document.getElementById('rec-diff').value = fmt(netBalance) + ' ETB';
-
-      const bankStmt = parseFloat(document.getElementById('rec-bank-stmt')?.value) || 0;
-      const outCheques = parseFloat(document.getElementById('rec-out-cheques')?.value) || 0;
-      const inTransit = parseFloat(document.getElementById('rec-in-transit')?.value) || 0;
-      const cashHand = parseFloat(document.getElementById('rec-cash-hand')?.value) || 0;
-
-      const adjustedTotal = (bankStmt - outCheques + inTransit) + cashHand;
-      const variance = adjustedTotal - netBalance;
-
-      document.getElementById('rec-adjusted-bank').value = fmt(adjustedTotal) + ' ETB';
-      document.getElementById('rec-variance').value = fmt(variance) + ' ETB';
-
-      document.getElementById('rec-approval-info').value = state.approvedPeriod
-        ? `✅ ጸድቋል (${state.approvedPeriod.period}) — በ ${state.approvedPeriod.approvedBy}`
-        : '⏳ ገና አልጸደቀም (Pending Approval)';
-      document.getElementById('recon-result-msg').textContent =
-        `ማመሳከሪያ ተጠናቋል፡ Book Balance = ${fmt(netBalance)} ETB | Adjusted Bank + Cash = ${fmt(adjustedTotal)} ETB | ልዩነት (Variance) = ${fmt(variance)} ETB`;
+      document.getElementById('rec-diff').value = fmt(book) + ' ETB';
+      const adj = ((parseFloat(document.getElementById('rec-bank-stmt').value) || 0) - (parseFloat(document.getElementById('rec-out-cheques').value) || 0) + (parseFloat(document.getElementById('rec-in-transit').value) || 0)) + (parseFloat(document.getElementById('rec-cash-hand').value) || 0);
+      document.getElementById('rec-adjusted-bank').value = fmt(adj) + ' ETB';
+      document.getElementById('rec-variance').value = fmt(adj - book) + ' ETB';
+      document.getElementById('rec-approval-info').value = state.approvedPeriod ? `✅ ጸድቋል (${state.approvedPeriod.period})` : '⏳ ገና አልጸደቀም';
     }
 
     function saveBankReconValues() {
-      if (isAuditor()) {
-        notify('Internal Auditor የባንክ ቁጥር መቀየር አይችልም።', true);
-        return;
-      }
+      if (isAuditor()) return notify('Internal Auditor መቀየር አይችልም።', true);
       state.bankRecon = {
         bankStmt: parseFloat(document.getElementById('rec-bank-stmt').value) || 0,
         outCheques: parseFloat(document.getElementById('rec-out-cheques').value) || 0,
         inTransit: parseFloat(document.getElementById('rec-in-transit').value) || 0,
         cashHand: parseFloat(document.getElementById('rec-cash-hand').value) || 0
       };
-      logAudit('Bank & Cash Reconciliation', `Bank=${fmt(state.bankRecon.bankStmt)}, Cash=${fmt(state.bankRecon.cashHand)}`);
-      saveState();
-      notify('የባንክ ስቴትመንት እና የካዝና ቆጠራ ተቀምጧል።');
+      saveState(); notify('የባንክ ማስታረቂያ ተቀምጧል።');
     }
 
-    // 11B. AUDIT TRAIL & INTERNAL AUDITOR REMARKS
     document.getElementById('audit-remark-form').addEventListener('submit', e => {
       e.preventDefault();
-      const area = document.getElementById('aud-area').value.trim();
-      const status = document.getElementById('aud-status').value;
-      const note = document.getElementById('aud-note').value.trim();
-      logAudit(`Audit Remark [${status}]`, `${area}: ${note}`);
-      e.target.reset();
-      saveState();
-      notify('የውስጥ ኦዲት አስተያየት ተመዝግቧል።');
+      logAudit(`Audit [${document.getElementById('aud-status').value}]`, `${document.getElementById('aud-area').value}: ${document.getElementById('aud-note').value}`);
+      e.target.reset(); saveState(); notify('የኦዲት አስተያየት ተመዝግቧል።');
     });
 
     function renderAuditLogs() {
-      const tbody = document.getElementById('audit-log-tbody');
-      if (!tbody) return;
-      const logs = state.auditLogs || [];
-      tbody.innerHTML = logs.length
-        ? logs.map(l => `
-            <tr>
-              <td>${l.timestamp}</td>
-              <td><strong>${l.user}</strong></td>
-              <td><span class="badge badge-green">${l.action}</span></td>
-              <td>${l.details}</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">ምንም የኦዲት እንቅስቃሴ ታሪክ የለም።</td></tr>`;
+      document.getElementById('audit-log-tbody').innerHTML = state.auditLogs.map(l => `<tr><td>${l.timestamp}</td><td>${l.user}</td><td>${l.action}</td><td>${l.details}</td></tr>`).join('');
     }
 
     function approveCurrentPeriod() {
-      if (!isTeamLeader()) {
-        notify('ማጽደቅ የሚችለው Team Leader ብቻ ነው።', true);
-        return;
-      }
-      state.approvedPeriod = {
-        period: `${state.period.year} - ${state.period.month} - ${state.period.week}`,
-        approvedBy: currentUser.name,
-        approvedAt: new Date().toLocaleString()
-      };
-      logAudit('Period Approved', `${state.approvedPeriod.period} ጸድቋል`);
-      saveState();
-      notify('የወቅቱ ሪፖርት እና ማመሳከሪያ ጸድቋል።');
+      if (!isTeamLeader()) return notify('Team Leader ብቻ ነው።', true);
+      state.approvedPeriod = { period: `${state.period.year} - ${state.period.month} - ${state.period.week}`, approvedBy: currentUser.name };
+      saveState(); notify('ጸድቋል።');
     }
 
     function clearApprovalStatus() {
-      if (!isTeamLeader()) {
-        notify('ይህን ማድረግ የሚችለው Team Leader ብቻ ነው።', true);
-        return;
-      }
-      state.approvedPeriod = null;
-      logAudit('Approval Reset', 'የማጽደቂያ ሁኔታ ተመልሷል');
-      saveState();
-      notify('የማጽደቂያ ሁኔታ ተመልሷል።');
+      if (!isTeamLeader()) return notify('Team Leader ብቻ ነው።', true);
+      state.approvedPeriod = null; saveState();
     }
 
-    // 12. ALL SETTINGS
     function applySettingsToUI() {
-      const s = state.settings || {};
-      const title = s.orgTitle || 'የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት';
-      const h2 = document.getElementById('header-org-title');
-      if (h2) h2.textContent = `${title} — Finance & Payroll MIS`;
-      const inpTitle = document.getElementById('set-org-title');
-      const inpCur = document.getElementById('set-currency');
-      const inpPaper = document.getElementById('set-paper');
-      if (inpTitle) inpTitle.value = title;
-      if (inpCur) inpCur.value = s.currency || 'ETB';
-      if (inpPaper) inpPaper.value = s.paper || 'A4 Landscape';
+      document.getElementById('header-org-title').textContent = `${state.settings.orgTitle} — Finance & Payroll MIS`;
+      document.getElementById('set-org-title').value = state.settings.orgTitle;
+      document.getElementById('set-currency').value = state.settings.currency;
+      document.getElementById('set-paper').value = state.settings.paper;
+      document.getElementById('set-logo-left').value = state.settings.logoLeft || '';
+      document.getElementById('set-logo-right').value = state.settings.logoRight || '';
+      applyBrandLogos();
     }
 
     function saveAllSettings() {
       state.settings = {
         orgTitle: document.getElementById('set-org-title').value.trim() || 'የወረዳ ፋይናንስ አስተዳደር ጽ/ቤት',
         currency: document.getElementById('set-currency').value.trim() || 'ETB',
-        paper: document.getElementById('set-paper').value || 'A4 Landscape'
+        paper: document.getElementById('set-paper').value || 'A4 Landscape',
+        logoLeft: document.getElementById('set-logo-left').value.trim(),
+        logoRight: document.getElementById('set-logo-right').value.trim()
       };
-      applySettingsToUI();
-      logAudit('Update Settings', `OrgTitle=${state.settings.orgTitle}`);
-      saveState();
-      notify('All Settings በተሳካ ሁኔታ ተቀምጠዋል።');
+      applySettingsToUI(); saveState(); notify('All Settings ተቀምጠዋል።');
     }
 
-    // 13. TEAM LEADER CONTROLS
-    function toggleLeaderPasswords() {
-      if (!isTeamLeader()) return;
-      showLeaderPasswords = !showLeaderPasswords;
-      renderLeaderUsers();
-    }
+    function toggleLeaderPasswords() { showLeaderPasswords = !showLeaderPasswords; renderLeaderUsers(); }
 
     function renderLeaderUsers() {
-      const tbody = document.getElementById('leader-users-tbody');
-      if (!tbody) return;
-      if (!isTeamLeader()) {
-        tbody.innerHTML = '';
-        return;
-      }
-      tbody.innerHTML = (state.users || []).map((u, idx) => `
-        <tr>
-          <td><strong>${u.role}</strong></td>
-          <td>${u.name}</td>
-          <td>${u.email}</td>
-          <td><code>${showLeaderPasswords ? u.password : '••••••••'}</code></td>
-          <td><button type="button" class="btn btn-outline btn-sm" onclick="openPasswordModal(${idx})">✏️ ቀይር</button></td>
-        </tr>
-      `).join('');
+      document.getElementById('leader-users-tbody').innerHTML = state.users.map((u, idx) => `<tr><td>${u.role}</td><td>${u.name}</td><td>${u.email}</td><td><code>${showLeaderPasswords ? u.password : '••••••••'}</code></td><td><button class="btn btn-outline btn-sm" onclick="openPasswordModal(${idx})">✏️ ቀይር</button></td></tr>`).join('');
     }
 
     function openPasswordModal(idx) {
-      if (!isTeamLeader()) {
-        notify('የይለፍ ቃል መቀየር የሚችለው Team Leader ብቻ ነው።', true);
-        return;
-      }
-      const target = state.users[idx];
-      if (!target) return;
       editingUserPasswordIdx = idx;
-      document.getElementById('modal-pass-title').textContent = `የይለፍ ቃል ቀይር — ${target.role} (${target.email})`;
-      document.getElementById('modal-new-password').value = target.password;
+      document.getElementById('modal-new-password').value = state.users[idx].password;
       document.getElementById('password-editor-modal').style.display = 'flex';
     }
 
-    function closePasswordModal() {
-      editingUserPasswordIdx = null;
-      document.getElementById('password-editor-modal').style.display = 'none';
-    }
+    function closePasswordModal() { editingUserPasswordIdx = null; document.getElementById('password-editor-modal').style.display = 'none'; }
 
     document.getElementById('password-edit-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (editingUserPasswordIdx === null || !isTeamLeader()) return;
-      const target = state.users[editingUserPasswordIdx];
-      const nextPass = document.getElementById('modal-new-password').value.trim();
-      if (target && nextPass) {
-        target.password = nextPass;
-        if (currentUser.email === target.email) currentUser.password = nextPass;
-        logAudit('Change Password', `${target.role} (${target.email}) የይለፍ ቃል ተቀይሯል`);
-        saveState();
-        notify(`${target.role} የይለፍ ቃል ተቀይሯል።`);
-      }
-      closePasswordModal();
+      state.users[editingUserPasswordIdx].password = document.getElementById('modal-new-password').value.trim();
+      closePasswordModal(); saveState(); notify('የይለፍ ቃል ተቀይሯል።');
     });
 
-    function requestRegPermission() {
-      state.regPermRequestedBy = currentUser.role;
-      logAudit('Request Registration Permission', `${currentUser.role} ፈቃድ ጠይቋል`);
-      saveState();
-      notify('ለቡድን መሪው (Team Leader) የምዝገባ ፈቃድ ጥያቄ ተልኳል።');
-    }
-
-    function setRegPerm(val) {
-      if (!isTeamLeader()) {
-        notify('ፈቃድ መስጠት ወይም መዝጋት የሚችለው Team Leader ብቻ ነው።', true);
-        return;
-      }
-      state.regPermGranted = val;
-      if (val) state.regPermRequestedBy = '';
-      logAudit('Staff Registration Permission', val ? 'ተፈቅዷል' : 'ተዘግቷል');
-      saveState();
-      notify(val ? 'የሰራተኞች ምዝገባ ፈቃድ ተሰጥቷል።' : 'የሰራተኞች ምዝገባ ፈቃድ ተዘግቷል።');
-    }
-
+    function requestRegPermission() { state.regPermRequestedBy = currentUser.role; saveState(); notify('ጥያቄ ተልኳል።'); }
+    function setRegPerm(val) { if (isTeamLeader()) { state.regPermGranted = val; if (val) state.regPermRequestedBy = ''; saveState(); } }
     function setPeriodStatus(isOpen) {
-      if (!isTeamLeader()) {
-        notify('የስራ ጊዜ መክፈት ወይም መዝጋት የሚችለው Team Leader ብቻ ነው።', true);
-        return;
-      }
-      state.period.year = document.getElementById('cfg-year').value || state.period.year;
-      state.period.month = document.getElementById('cfg-month').value || state.period.month;
-      state.period.week = document.getElementById('cfg-week').value || state.period.week;
+      if (!isTeamLeader()) return;
+      state.period.year = document.getElementById('cfg-year').value;
+      state.period.month = document.getElementById('cfg-month').value;
+      state.period.week = document.getElementById('cfg-week').value;
       state.period.isOpen = isOpen;
-      logAudit('Period Status', `${state.period.year} ${state.period.month} ${state.period.week} -> ${isOpen ? 'OPEN' : 'CLOSED'}`);
       saveState();
-      notify(isOpen ? 'የስራ ጊዜ ተከፍቷል (OPEN)።' : 'የስራ ጊዜ ተዘግቷል (CLOSED)።');
     }
 
-    // 14. EXPORTS (CSV & JSON)
     function exportOfficesCSV() {
-      const codeHeaders = CASHFLOW_CODES.flatMap(c => [`"${c}_Annual"`, `"${c}_Monthly_Div12"`]);
-      const headers = [
-        'No', 'GovBudgetCode', 'OfficeCode', 'OfficeName',
-        ...codeHeaders,
-        'CashflowTotal', 'MonthlyCashflowDiv12', 'ExpenditureTotal', 'BudgetRemaining'
-      ];
-
-      const rows = WOREDA_34_OFFICES.map((o, i) => {
-        const codesObj = (state.cashflowByOffice && state.cashflowByOffice[o.name]) || {};
-        const codeVals = CASHFLOW_CODES.flatMap(c => {
-          const annual = Number(codesObj[c] || 0);
-          return [annual.toFixed(2), (annual / 12).toFixed(2)];
-        });
-        const cf = getOfficeCashflowTotal(o.name);
-        const exp = getOfficeExpenditureTotal(o.name);
-        return [
-          i + 1, `"${o.govCode}"`, `"${o.code}"`, `"${o.name}"`,
-          ...codeVals,
-          cf.toFixed(2), (cf / 12).toFixed(2), exp.toFixed(2), (cf - exp).toFixed(2)
-        ].join(',');
-      });
-
-      const csv = [headers.join(','), ...rows].join('\n');
-      downloadFile(csv, 'Woreda_34_Offices_Budget_By_Code.csv', 'text/csv;charset=utf-8;');
+      const rows = WOREDA_34_OFFICES.map((o, i) => [i + 1, o.govCode, o.code, `"${o.name}"`, getOfficeCashflowTotal(o.name).toFixed(2), getOfficeExpenditureTotal(o.name).toFixed(2)].join(','));
+      downloadFile(['No,GovCode,Code,Office,Cashflow,Expenditure', ...rows].join('\n'), 'Woreda_34_Offices.csv', 'text/csv;charset=utf-8;');
     }
 
     function exportRevExpDetailedCSV() {
-      const lines = ['Type,Ref,Office,GovCode,AccountCode,PayMode,ChequeNo,Month,Week,PayeeOrSource,Purpose,Amount,Date,RecordedBy'];
-      state.revenues.forEach(r => {
-        const gov = getOfficeObjByName(r.office).govCode;
-        lines.push([
-          'REVENUE', `"${r.ref}"`, `"${r.office}"`, `"${gov}"`, `"${r.revCode || ''}"`, '""', '""',
-          `"${r.month || ''}"`, `"${r.week || ''}"`, `"${r.source}"`, '""',
-          Number(r.amount || 0).toFixed(2), `"${r.date}"`, `"${r.recordedBy}"`
-        ].join(','));
-      });
-      state.expenditures.forEach(x => {
-        const gov = getOfficeObjByName(x.office).govCode;
-        lines.push([
-          'EXPENDITURE', `"${x.ref}"`, `"${x.office}"`, `"${gov}"`, `"${x.code || ''}"`, `"${x.payMode || ''}"`, `"${x.chequeNo || ''}"`,
-          `"${x.month || ''}"`, `"${x.week || ''}"`, `"${x.recipient || ''}"`, `"${x.purpose}"`,
-          Number(x.amount || 0).toFixed(2), `"${x.date}"`, `"${x.recordedBy}"`
-        ].join(','));
-      });
-      if (lines.length === 1) {
-        notify('የሚወርድ የገቢ ወይም የወጪ መረጃ የለም።', true);
-        return;
-      }
-      downloadFile(lines.join('\n'), 'Woreda_Revenue_Expenditure_Detailed.csv', 'text/csv;charset=utf-8;');
+      const lines = ['Type,Ref,Office,Code,Amount,Date'];
+      state.revenues.forEach(r => lines.push(`REVENUE,"${r.ref}","${r.office}","${r.revCode}",${r.amount},"${r.date}"`));
+      state.expenditures.forEach(x => lines.push(`EXPENDITURE,"${x.ref}","${x.office}","${x.code}",${x.amount},"${x.date}"`));
+      downloadFile(lines.join('\n'), 'Rev_Exp.csv', 'text/csv;charset=utf-8;');
     }
 
     function exportCSV(key) {
       const rows = state[key];
-      if (!rows || !rows.length) {
-        notify('የሚወርድ መረጃ የለም።', true);
-        return;
-      }
+      if (!rows?.length) return notify('መረጃ የለም።', true);
       const headers = Object.keys(rows[0]);
-      const csv = [
-        headers.join(','),
-        ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
-      ].join('\n');
-      downloadFile(csv, `woreda_${key}.csv`, 'text/csv;charset=utf-8;');
+      downloadFile([headers.join(','), ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n'), `woreda_${key}.csv`, 'text/csv;charset=utf-8;');
     }
 
-    function exportJSON() {
-      downloadFile(JSON.stringify(state, null, 2), 'Woreda_Finance_MIS_Backup.json', 'application/json');
-    }
+    function exportJSON() { downloadFile(JSON.stringify(state, null, 2), 'Woreda_Finance_MIS_Backup.json', 'application/json'); }
 
     function importJSONBackup(event) {
-      const inputEl = event.target;
-      const file = inputEl.files && inputEl.files[0];
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.period) {
-            throw new Error('ትክክለኛ የMIS Backup ፋይል አይደለም።');
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          state = loadInitialState();
-          applySettingsToUI();
-          populateDropdowns();
-          refreshAll();
-          notify('✅ የሲስተም ዳታ Backup በተሳካ ሁኔታ ተመልሷል (Restored)።');
-        } catch (err) {
-          notify('Backup መመለስ አልተቻለም፡ ' + err.message, true);
-        } finally {
-          inputEl.value = '';
-        }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(e.target.result)));
+          state = loadInitialState(); applySettingsToUI(); populateDropdowns(); refreshAll();
+          notify('Backup ተመልሷል።');
+        } catch (err) { notify(err.message, true); }
       };
       reader.readAsText(file);
     }
@@ -2908,26 +2037,9 @@
     function downloadFile(content, filename, mime) {
       const blob = new Blob(['\uFEFF' + content], { type: mime });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
   </script>
-  <!-- 1. የ Supabase ላይብረሪን መጥሪያ -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- 2. ከፕሮጀክትህ ጋር ማገናኛ ኮድ -->
-<script>
-  const SUPABASE_URL = 'https://hnoyepxbpvntzuzrdvzm.supabase.co';
-  const SUPABASE_ANON_KEY = 'hnoyepxbpvntzuzrdvzm';
-
-  // ግንኙነቱን መፍጠር
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  console.log('Supabase ተገናኝቷል!', supabaseClient);
-</script>
 </body>
 </html>
-```
