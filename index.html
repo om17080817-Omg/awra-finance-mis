@@ -6,6 +6,8 @@
   <title>የወረዳ ፋይናንስና ደመወዝ አስተዳደር MIS</title>
   <!-- SheetJS for .xls / .xlsx / .csv imports -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --primary: #065f46;
@@ -611,7 +613,6 @@
       </aside>
 
       <main class="container">
-        <!-- 1. DASHBOARD -->
         <section id="tab-dashboard" class="tab-panel active">
           <div class="kpi-grid">
             <div class="kpi-card">
@@ -657,7 +658,6 @@
           </div>
         </section>
 
-        <!-- 2. 34 OFFICES -->
         <section id="tab-offices" class="tab-panel">
           <div class="card no-print" id="cf-form-card">
             <div class="card-header"><h3>💰 የጽ/ቤት በጀት / Cashflow በመንግስት 6000 ኮድ መሙያ (ለ12 ወር ይካፈላል)</h3></div>
@@ -694,7 +694,6 @@
           </div>
         </section>
 
-        <!-- 2B. BUDGET TRANSFER -->
         <section id="tab-budget-transfer" class="tab-panel">
           <div class="card no-print" id="transfer-form-card">
             <div class="card-header"><h3>🔄 የበጀት ዝውውር መመዝገቢያ (Budget Transfer / Virement)</h3></div>
@@ -729,7 +728,6 @@
           </div>
         </section>
 
-        <!-- 3. EMPLOYEES -->
         <section id="tab-employees" class="tab-panel">
           <div id="reg-permission-gate" class="card no-print" style="display:none; background:#fffbeb; border-color:#fcd34d;">
             <h3 style="color:#92400e; margin-bottom:6px;">🔒 የሰራተኞች ምዝገባ ፈቃድ ያስፈልጋል (Team Leader Permission Required)</h3>
@@ -786,7 +784,6 @@
           </div>
         </section>
 
-        <!-- 4. PAYROLL -->
         <section id="tab-payroll" class="tab-panel">
           <div class="card no-print">
             <div class="card-header">
@@ -868,7 +865,6 @@
           </div>
         </section>
 
-        <!-- 5. REVENUE -->
         <section id="tab-revenue" class="tab-panel">
           <div class="card no-print" id="rev-form-card">
             <div class="card-header"><h3>📈 የገቢ ምዝገባ (Revenue Registration — 1000 Series Codes)</h3></div>
@@ -920,7 +916,6 @@
           </div>
         </section>
 
-        <!-- 6. EXPENDITURE -->
         <section id="tab-expenditure" class="tab-panel">
           <div class="card no-print" id="exp-form-card">
             <div class="card-header"><h3>📉 የወጪ ምዝገባ & የክፍያ ማዘዣ (Payment Voucher / Cheque / Cash)</h3></div>
@@ -975,7 +970,6 @@
           </div>
         </section>
 
-        <!-- 6B. ASSETS -->
         <section id="tab-assets" class="tab-panel">
           <div class="card no-print" id="asset-form-card">
             <div class="card-header"><h3>📦 የንብረት አስተዳደር (ገቢ ንብረት Model 19 እና ወጪ ንብረት Model 22)</h3></div>
@@ -1014,7 +1008,6 @@
           </div>
         </section>
 
-        <!-- 7. REPORTS -->
         <section id="tab-reports" class="tab-panel">
           <div class="card">
             <div class="card-header">
@@ -1080,7 +1073,6 @@
           </div>
         </section>
 
-        <!-- 8. RECON -->
         <section id="tab-approve-recon" class="tab-panel">
           <div class="card">
             <div class="card-header">
@@ -1113,7 +1105,6 @@
           </div>
         </section>
 
-        <!-- 8B. AUDIT LOG -->
         <section id="tab-audit-log" class="tab-panel">
           <div class="card no-print">
             <div class="card-header"><h3>🛡️ የውስጥ ኦዲት አስተያየት መመዝገቢያ</h3></div>
@@ -1147,7 +1138,6 @@
           </div>
         </section>
 
-        <!-- 9. ALL SETTINGS -->
         <section id="tab-all-settings" class="tab-panel">
           <div class="card">
             <div class="card-header"><h3>⚙️ All Settings</h3></div>
@@ -1175,7 +1165,6 @@
           </div>
         </section>
 
-        <!-- 10. PERIOD CONTROL -->
         <section id="tab-period" class="tab-panel">
           <div class="card" id="leader-only-controls">
             <div class="card-header"><h3>🔐 የዓመት፣ ወር እና ሳምንት መክፈቻ/መዝጊያ (Team Leader Only)</h3></div>
@@ -1222,14 +1211,11 @@
     </footer>
   </div>
 
-  <!-- Supabase JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script>
     const SUPABASE_URL = 'https://hnoyepxbpvntzuzrdvzm.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE';
+    const SUPABASE_ANON_KEY = 'sb_publishable_5EZrVPohs922QZ52rTVb5w_NOfpGXHU';
 
-    const supabaseClient = (window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE'))
+    const supabaseClient = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
@@ -1376,45 +1362,53 @@
 
     async function syncStateToSupabase(showToast = false) {
       if (!supabaseClient) {
-        if (showToast) notify('በቅድሚያ SUPABASE_ANON_KEY በ index.html ውስጥ ያስገቡ።', true);
+        if (showToast) notify('Supabase client አልተዘጋጀም።', true);
         return;
       }
-      const { error } = await supabaseClient
-        .from('mis_backups')
-        .upsert({
-          id: 'woreda_main_state',
-          payload: state,
-          updated_by: currentUser ? currentUser.email : 'system',
-          updated_at: new Date().toISOString()
-        });
-      if (error) {
-        if (showToast) notify('Cloud Sync ስህተት፡ ' + error.message, true);
-      } else if (showToast) {
-        notify('☁️ ዳታ ወደ Supabase ተቀምጧል።');
+      try {
+        const { error } = await supabaseClient
+          .from('mis_backups')
+          .upsert({
+            id: 'woreda_main_state',
+            payload: state,
+            updated_by: currentUser ? currentUser.email : 'system',
+            updated_at: new Date().toISOString()
+          });
+        if (error) {
+          if (showToast) notify('Cloud Sync ስህተት፡ ' + error.message, true);
+        } else if (showToast) {
+          notify('☁️ ዳታ ወደ Supabase ተቀምጧል።');
+        }
+      } catch (err) {
+        if (showToast) notify('Cloud Sync አልተሳካም፡ ' + err.message, true);
       }
     }
 
     async function loadStateFromSupabase(showToast = false) {
       if (!supabaseClient) {
-        if (showToast) notify('በቅድሚያ SUPABASE_ANON_KEY በ index.html ውስጥ ያስገቡ።', true);
+        if (showToast) notify('Supabase client አልተዘጋጀም።', true);
         return;
       }
-      const { data, error } = await supabaseClient
-        .from('mis_backups')
-        .select('payload')
-        .eq('id', 'woreda_main_state')
-        .maybeSingle();
-      if (error) {
-        if (showToast) notify('ከ Cloud ማንበብ አልተቻለም፡ ' + error.message, true);
-        return;
-      }
-      if (data && data.payload && data.payload.period) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data.payload));
-        state = loadInitialState();
-        applySettingsToUI();
-        populateDropdowns();
-        refreshAll();
-        if (showToast) notify('☁️ የቅርብ ጊዜ ዳታ ከ Supabase ተመልሷል።');
+      try {
+        const { data, error } = await supabaseClient
+          .from('mis_backups')
+          .select('payload')
+          .eq('id', 'woreda_main_state')
+          .maybeSingle();
+        if (error) {
+          if (showToast) notify('ከ Cloud ማንበብ አልተቻለም፡ ' + error.message, true);
+          return;
+        }
+        if (data && data.payload && data.payload.period) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.payload));
+          state = loadInitialState();
+          applySettingsToUI();
+          populateDropdowns();
+          refreshAll();
+          if (showToast) notify('☁️ የቅርብ ጊዜ ዳታ ከ Supabase ተመልሷል።');
+        }
+      } catch (err) {
+        if (showToast) notify('Cloud Pull አልተሳካም፡ ' + err.message, true);
       }
     }
 
@@ -1446,27 +1440,23 @@
       });
     }
 
-    function fillDemoLogin(email, password) {
-      document.getElementById('login-email').value = email;
-      document.getElementById('login-password').value = password;
-      document.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-    }
+    async function performSignIn(rawEmail, rawPassword) {
+      const email = String(rawEmail || '').trim().toLowerCase();
+      const pass = String(rawPassword || '');
+      const errEl = document.getElementById('login-error');
 
-    document.getElementById('login-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      if (supabaseClient && !localStorage.getItem(STORAGE_KEY)) {
+      if (!localStorage.getItem(STORAGE_KEY) && supabaseClient) {
         await loadStateFromSupabase(false);
       }
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const pass = document.getElementById('login-password').value;
+
       const found = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
       if (!found) {
-        const err = document.getElementById('login-error');
-        err.textContent = 'ስህተት፡ Email ወይም Password ትክክል አይደለም!';
-        err.style.display = 'block';
+        errEl.textContent = 'ስህተት፡ Email ወይም Password ትክክል አይደለም!';
+        errEl.style.display = 'block';
         return;
       }
-      document.getElementById('login-error').style.display = 'none';
+
+      errEl.style.display = 'none';
       currentUser = found;
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app-screen').style.display = 'block';
@@ -1477,6 +1467,20 @@
       logAudit('Sign In', `ወደ ሲስተም ገብቷል (${found.email})`);
       saveState();
       notify(`እንኳን ደህና መጡ — ${found.name}`);
+    }
+
+    function fillDemoLogin(email, password) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = password;
+      performSignIn(email, password);
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      await performSignIn(
+        document.getElementById('login-email').value,
+        document.getElementById('login-password').value
+      );
     });
 
     function logout() {
@@ -2040,10 +2044,6 @@
       const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
-    
-<script>
-const SUPABASE_URL = 'https://hnoyepxbpvntzuzrdvzm.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_5EZrVPohs922QZ52rTVb5w_NOfpGXHU'; </script>
-</script>
+  </script>
 </body>
 </html>
