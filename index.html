@@ -2041,5 +2041,12 @@
       URL.revokeObjectURL(url);
     }
   </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://hnoyepxbpvntzuzrdvzm.supabase.co';
+  const SUPABASE_ANON_KEY = 'hnoyepxbpvntzuzrdvzm';
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  console.log('Supabase ተገናኝቷል!', supabaseClient);
+</script>
 </body>
 </html>
